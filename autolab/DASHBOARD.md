@@ -35,3 +35,5 @@ Etapa 10 en curso: [ensayo Release ARM con referencia limpia](https://github.com
 Ensayo etapa 10: compilación debug de referencia limpia aprobada y artefacto verificado; laboratorio en curso al consultar. Release ARM descartable pendiente de gate.
 
 Etapa 10 aprobada: [ejecución 52619974083](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52619974083), 7/7 jobs. [Artefacto Release de ensayo NO-INSTALAR](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52619974083/artifacts/18187588160). Etapa 11 pendiente; no es APK definitivo.
+
+Etapa 11: [validación de firma y actualización](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52641239784). Certificado histórico de versiones 157 y 158 verificado; almacenamiento y actualización sintética en ejecución. Producción no autorizada. Ver UPGRADE_VALIDATION.md.
