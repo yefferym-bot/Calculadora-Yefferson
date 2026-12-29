@@ -41,3 +41,6 @@ LAB-165-JANK-DIAGNOSTIC sigue abierto: diagnóstico de informes reproducible, p9
 
 ## Actualización etapa 8
 Puerta técnica de calidad validada en rama aislada con evidencia fijada (run 52614172542). Falta integrarla al flujo de nuevos candidatos/entrega y establecer controles de producción autorizados. No se ha configurado como check obligatorio de main; producción permanece bloqueada por política y por falta de certificación ARM, conectividad, datos y diagnóstico de rendimiento. Referencia recuperada exactamente, no declarada versión estable certificada.
+
+## Pendientes posteriores a las nueve etapas experimentales
+Ciclo sintético 52615643614 aprobado, pero generalización a cambios de producto, integración persistente de corrección Perfetto, investigación de jank, pruebas físicas ARM, multiusuario, integridad/recuperación de datos y autorización de producción pendientes. El gate no es check obligatorio de main. Artefactos de entrega caducan a 7 días; el panel documental es persistente, no un servicio de actualización autónomo.
