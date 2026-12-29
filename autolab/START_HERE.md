@@ -34,3 +34,5 @@ Nueve etapas demostradas en alcance experimental. Run final 52615643614, 8/8 tra
 El usuario solicitó etapas 10, 11 y 12. Leer PRODUCTION_BRIDGE.md, consultar run 52619974083 y verificar ensayo Release antes de avanzar. No utilizar firma permanente ni fusionar main sin autorización específica. El conector no expone workflow_dispatch. Las etapas 10–12 se registran separadamente en PROJECT_STATE.json.
 
 Etapa 10 cerrada en alcance de ensayo Release ARM32/64: run 52619974083, artefacto 18187588160. Siguiente etapa 11. Leer PRODUCTION_BRIDGE.md; no instalar APK descartable ni usar firma permanente sin autorización específica.
+
+Etapa 11 en curso: leer UPGRADE_VALIDATION.md y recuperar run 52641239784. Firma histórica 157/158 verificada, ensayo 161 con firma distinta; comprobar job de actualización y almacenamiento. No instalar el ensayo ni firmar producción sin autorización específica.
