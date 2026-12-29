@@ -3,7 +3,7 @@
 **Corte verificado: 29 de diciembre de 2026.** Este panel es un índice persistente de GitHub; el estado en tiempo real se consulta en las ejecuciones de Actions. Los archivos de evidencia de Actions caducan.
 
 ## Estado actual
-- 8 de 9 etapas completadas en sus alcances experimentales. Etapa 9: ejecución integral de validación en curso.
+- 9 de 9 etapas demostradas en sus alcances experimentales. Ciclo final 8/8 trabajos aprobados y paquete verificado. No equivale a certificación de producción.
 - Android versionCode 161 · versionName 4.16.99 · laboratorio rev.165. Sin nueva versión de producción.
 - Ramas main y autolab/baseline-165 protegidas, conservan el commit 19c412c82c21fd99b54f2eb0749eca40a18f076c.
 - Infraestructura adicional contratada: S/0.00.
@@ -12,7 +12,7 @@
 ## Consultar desde el celular
 | Área | Estado registrado | Abrir |
 |---|---|---|
-| Flujo completo de entrega | Compilación y Chromium aprobados; Android en ejecución al consultar | [Ejecución 52615643614](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52615643614) |
+| Flujo completo de entrega | Aprobado: 8/8 trabajos, paquete verificado | [Ejecución 52615643614](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52615643614) |
 | Compilación aislada etapa 5 | Aprobada | [Ejecución 52607610203](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52607610203) |
 | Laboratorio integral etapa 6 | 4 entornos aprobados | [Ejecución 52609551627](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52609551627) |
 | Diagnóstico etapa 7 | Aprobado en prueba controlada | [Ejecución 52612957059](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52612957059) |
@@ -25,3 +25,6 @@ En la ejecución integral, consultar el resumen de trabajos. Si delivery y statu
 
 ## Límites
 El flujo actual autoriza solo el candidato sintético de laboratorio fijado por SHA-256; no habilita todavía cualquier modificación de producto. Rendimiento, ARM físico, conectividad multiusuario, recuperación de datos reales y producción no certificados. El asistente razona durante una interacción activa; GitHub ejecuta reglas y pruebas independientemente. No se fusiona ni firma una versión real sin autorización humana.
+
+## Última entrega verificada
+[Artefacto final 18186221628](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52615643614/artifacts/18186221628): 16 archivos, 15 huellas verificadas, 4 entornos y 52 interacciones aprobadas. Retención 7 días. Producción bloqueada. Diagnóstico de fluidez pendiente. Para nuevas tareas, utilizar START_HERE.md y validar una modificación real autorizada antes de generalizar el flujo.
