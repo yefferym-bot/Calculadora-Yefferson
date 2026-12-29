@@ -1,0 +1,10 @@
+# Registro verificable
+## 2026-12-29 — TruchApp / laboratorio Android
+- ZIP de la base main: código Android 161, versionName 4.16.99; revisión laboratorio 165. ZIP y workflow aportados coinciden internamente; blob ZIP en main coincide con archivo aportado. Ver PROJECT_STATE.json.
+- README del ZIP documenta rev. 161 compatibilidad WebView antiguo; 162 interacción ADB y Playwright; 163 formularios; 164 rendimiento con Perfetto/dumpsys; 165 sonda 5 s, configuración por stdin, adaptación API 29 y perfilado 120 s. No implica aprobación de todas las pruebas.
+- Ejecución 10: build-lab, browser-interactions, API 33 y 35 exitosos; API 29 falló por limpieza Perfetto tras capturar traza. Ver KNOWN_ISSUES.md.
+## AutoLab etapa 1
+- Rama autolab/connection-check, commits 37be75e9f2dea673c2fc9f89f3baa9248db35fab y b8513bed695f79aea186114d554d61adfc7e607a: escritura y actualización con relectura exacta. Diff: solo autolab/CONNECTION_CHECK.txt.
+- Consulta de ejecución 52588442247, trabajos y logs; descarga del artefacto 18174031548 API 29. ZIP de artefacto: 108 entradas, integridad correcta mediante testzip.
+## AutoLab etapa 2
+- Rama autolab/project-memory: crear memoria documental pública sin secretos ni cambios de aplicación. Validar relectura de archivos y comparación de ramas antes de declarar completada. La memoria no modifica el versionCode, revisión Android ni el estado CI.
