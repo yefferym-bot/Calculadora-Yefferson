@@ -31,3 +31,5 @@ El flujo actual autoriza solo el candidato sintético de laboratorio fijado por 
 
 ## Complementos para APK instalable
 Etapa 10 en curso: [ensayo Release ARM con referencia limpia](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52619974083). Firma descartable, NO-INSTALAR. Etapas 11 y 12 pendientes. [Plan de producción](PRODUCTION_BRIDGE.md). Las nueve etapas del piloto no significan una versión definitiva firmada.
+
+Ensayo etapa 10: compilación debug de referencia limpia aprobada y artefacto verificado; laboratorio en curso al consultar. Release ARM descartable pendiente de gate.
