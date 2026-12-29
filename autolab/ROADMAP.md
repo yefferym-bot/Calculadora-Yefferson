@@ -21,3 +21,11 @@ Etapa 8: implementar gate técnico y recuperación con evidencia; mantener bloqu
 Etapa 9: conectar entrega y panel con candidato e informes del mismo ciclo; gate obligatorio en ese flujo y autorización humana para producción. Ver QUALITY_GATE_VALIDATION.md.
 
 Cierre de las nueve etapas experimentales: adaptar el flujo a una mejora real autorizada. No certificar producción ni afirmar autonomía de IA. Ver DELIVERY.md y DASHBOARD.md.
+
+## Complementos de producción autorizados
+| Etapa | Estado | Criterio |
+|---|---|---|
+| 10 Integración con Release | En curso | Gate de referencia limpia y build ARM Release descartable |
+| 11 Validación del APK definitivo | Pendiente | Firma permanente autorizada, identidad, compatibilidad y datos |
+| 12 Entrega automática | Pendiente | Promoción autorizada, build confiable, recuperación y entrega verificada |
+Ver PRODUCTION_BRIDGE.md. El piloto anterior 9/9 sigue completado en su alcance; complementos no equivalen a producción certificada.
