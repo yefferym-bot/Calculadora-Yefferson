@@ -473,7 +473,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage11_verify_production_certificate_and_authorize_exact_release",
+    "stage11_verify_storage_upgrade_ci_and_authorize_exact_release",
     "adapt_pipeline_to_real_authorized_product_change",
     "physical_ARM_multidevice_data_and_release_validation",
     "LAB-165-JANK-DIAGNOSTIC",
@@ -522,7 +522,7 @@
       10
     ],
     "next_stage": 11,
-    "status": "stage10_rehearsal_verified_stage11_pending",
+    "status": "stage11_signature_reference_verified_upgrade_running",
     "stage10": {
       "branch": "autolab/release-check",
       "commit": "bb6cb760c72865828d2d6e863048d53ec1ce44c2",
@@ -597,10 +597,58 @@
       "clean_js_and_storage_boot_verified": true
     },
     "stage11": {
-      "status": "pending",
+      "status": "historical_signature_verified_synthetic_upgrade_running",
+      "branch": "autolab/upgrade-check",
+      "commit": "d014cfb94f4a2b560eb7415fafd25a9bc3735460",
+      "run_id": 52641239784,
+      "job_ids": {
+        "signature_reference": 162903303020,
+        "upgrade_and_storage": 162903302373
+      },
+      "signature_artifact_id": 18196120764,
+      "signature_report_local_crc": "pass",
+      "previous_certificate_reference_verified": true,
+      "reference_certificate_sha256": "4e9e5117da74ce74896871d87a2b679489eb633da158d90711b4d9d057750733",
+      "previous_releases": [
+        {
+          "run_id": 52431837431,
+          "artifact_id": 18106568674,
+          "version_code": 158,
+          "version_name": "4.16.97",
+          "apk_sha256": "ff0a49ca8d2c321d52d258622a58e7e91645bf3d164aae9a4cfb3929333f3ff3",
+          "signature_v2_verified": true
+        },
+        {
+          "run_id": 52406661484,
+          "artifact_id": 18096846646,
+          "version_code": 157,
+          "version_name": "4.16.96",
+          "apk_sha256": "4dfb039f3fa11880c07174d38dcacec3fc5dcfe8eeff8b23e976910c1e753fbd",
+          "signature_v2_verified": true
+        }
+      ],
+      "reference_package": "com.yefferson.calculadora",
+      "candidate_version_code": 161,
+      "candidate_version_name": "4.16.99",
+      "rehearsal_certificate_different": true,
       "production_signature_authorization": false,
-      "previous_certificate_reference_verified": false,
-      "physical_upgrade_data_validation": "pending"
+      "production_key_used": false,
+      "installed_phone_certificate_verified": false,
+      "physical_upgrade_data_validation": "pending",
+      "planned_storage_tests": 24,
+      "upgrade_fixture_versions": [
+        160,
+        161
+      ],
+      "upgrade_fixture_same_source_schema": true,
+      "upgrade_fixture_abi": "x86_64",
+      "pending": [
+        "storage_unit_tests",
+        "synthetic_update_retention_and_wrong_signer_rejection",
+        "physical_ARM_and_real_upgrade_validation",
+        "specific_production_authorization"
+      ],
+      "documentation": "autolab/UPGRADE_VALIDATION.md"
     },
     "stage12": {
       "status": "pending",
