@@ -25,10 +25,11 @@
     "total_stages": 9,
     "completed": [
       1,
-      2
+      2,
+      3
     ],
     "stage2": "verified_readback_and_diff",
-    "next_stage": 3,
+    "next_stage": 4,
     "stage1_evidence_branch": "autolab/connection-check",
     "stage2_validation": {
       "files": 8,
@@ -37,7 +38,7 @@
       "fresh_chat_test": "pending_user_in_new_chat",
       "validated_base": "19c412c82c21fd99b54f2eb0749eca40a18f076c"
     },
-    "stage3": "partial_main_protected_recovery_verified_baseline_protection_pending",
+    "stage3": "verified_isolation_recovery_and_branch_protection",
     "stage3_validation": {
       "baseline_branch": "autolab/baseline-165",
       "development_branch": "autolab/development",
@@ -49,10 +50,12 @@
       "main_unchanged": true,
       "main_protected": true,
       "rulesets_count": 0,
-      "technical_protection": "main_verified_baseline_pending",
+      "technical_protection": "both_branches_protected_verified",
       "main_protection_detail_api": "403",
       "main_rule_settings_evidence": "user_screenshot",
-      "baseline_protected": false
+      "baseline_protected": true,
+      "baseline_rule_evidence": "user_screenshot_and_branch_list",
+      "baseline_detail_api": "not_individually_verified"
     }
   },
   "latest_observed_ci": {
@@ -65,7 +68,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage3_protect_baseline_branch",
+    "stage4_validate_binary_zip_transfer",
     "resolve_LAB-165-API29-CLEANUP_separately",
     "validate_zip_upload_and_ci_trigger_in_later_stages",
     "optional_fresh_chat_recovery_test"
