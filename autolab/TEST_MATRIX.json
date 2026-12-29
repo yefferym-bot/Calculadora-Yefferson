@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "run_number": 10,
+    "run_id": 52588442247,
+    "head_sha": "19c412c82c21fd99b54f2eb0749eca40a18f076c",
+    "conclusion": "failure",
+    "jobs": [
+      {
+        "name": "build-lab",
+        "id": 162723355041,
+        "status": "success"
+      },
+      {
+        "name": "browser-interactions",
+        "id": 162723355460,
+        "status": "success"
+      },
+      {
+        "name": "android-smoke",
+        "api": 35,
+        "id": 162724784878,
+        "status": "success"
+      },
+      {
+        "name": "android-smoke",
+        "api": 33,
+        "id": 162724784896,
+        "status": "success"
+      },
+      {
+        "name": "android-smoke",
+        "api": 29,
+        "id": 162724784990,
+        "status": "failure",
+        "issue": "LAB-165-API29-CLEANUP"
+      }
+    ],
+    "artifact_ids": {
+      "api29": 18174031548,
+      "api33": 18173802116,
+      "api35": 18171884570,
+      "playwright": 18173071947,
+      "build": 18172348866
+    }
+  },
+  "required_for_future_application_changes": [
+    "zip_integrity_and_source_identity",
+    "build_and_static_checks",
+    "browser_interactions",
+    "android_api_29",
+    "android_api_33",
+    "android_api_35",
+    "perfetto_capture_and_cleanup",
+    "change_specific_regression"
+  ],
+  "additional_pending": [
+    "ARM32_ARM64_physical_validation",
+    "local_network_multiuser",
+    "persistence_recovery",
+    "production_signing_and_install_upgrade_when_authorized"
+  ],
+  "notes": "Resultados de CI son evidencia del commit probado, no de cambios futuros. Las métricas del emulador son diagnósticas, no umbrales de producción. Artefactos pueden caducar."
+}
