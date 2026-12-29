@@ -1,0 +1,119 @@
+name: AutoLab - Quality gate and recovery
+on:
+  push:
+    branches: ['autolab/quality-check']
+    paths:
+      - 'autolab/quality/**'
+      - '.github/workflows/autolab-quality.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: autolab-quality-check
+  cancel-in-progress: true
+jobs:
+  evaluate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Fetch immutable run evidence metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence quality-results
+          for entry in lab:52609551627 diagnosis:52612957059; do
+            label="${entry%:*}"; run="${entry#*:}"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "evidence/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" > "evidence/$label-jobs.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > "evidence/$label-artifacts.json"
+          done
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-candidate-build-NO-INSTALAR
+          run-id: 52609551627
+          github-token: ${{ github.token }}
+          path: evidence/build
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Android-API-29
+          run-id: 52609551627
+          github-token: ${{ github.token }}
+          path: evidence/29
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Android-API-33
+          run-id: 52609551627
+          github-token: ${{ github.token }}
+          path: evidence/33
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Android-API-35
+          run-id: 52609551627
+          github-token: ${{ github.token }}
+          path: evidence/35
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Playwright
+          run-id: 52609551627
+          github-token: ${{ github.token }}
+          path: evidence/browser
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-diagnosis-NO-INSTALAR
+          run-id: 52612957059
+          github-token: ${{ github.token }}
+          path: evidence/diagnosis
+      - name: Evaluate quality and reject invalid evidence
+        run: python3 autolab/quality/gate.py evidence Calculadora-Yefferson-Proyecto.zip autolab/quality/policy.json quality-results/gate.json
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: AutoLab-laboratory-gate
+          path: quality-results/gate.json
+          retention-days: 3
+          if-no-files-found: error
+  recovery:
+    needs: evaluate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 19c412c82c21fd99b54f2eb0749eca40a18f076c
+          path: recovery-reference
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-laboratory-gate
+          path: gate
+      - name: Recover exact reference only after gate
+        run: |
+          set -euo pipefail
+          mkdir recovery-results
+          test "$(git -C recovery-reference rev-parse HEAD)" = 19c412c82c21fd99b54f2eb0749eca40a18f076c
+          test "$(git -C recovery-reference rev-parse HEAD^{tree})" = ee34d9ac0128ed60c98e6898da9b3141cda9aec5
+          cp recovery-reference/Calculadora-Yefferson-Proyecto.zip recovery-results/reference-NO-INSTALAR.zip
+          python3 - <<'PY'
+          import json, hashlib, os, pathlib, zipfile
+          gate=json.loads(pathlib.Path('gate/gate.json').read_text())
+          assert gate['status']=='passed' and gate['gate_commit']==os.environ['GITHUB_SHA'] and gate['laboratory_allowed'] is True
+          assert gate['release_allowed'] is False and gate['main_merge_allowed'] is False
+          p=pathlib.Path('recovery-results/reference-NO-INSTALAR.zip')
+          h=hashlib.sha256(p.read_bytes()).hexdigest()
+          assert h=='240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76'
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None and len(z.namelist())==418
+          r={'status':'reference_recovered','commit':'19c412c82c21fd99b54f2eb0749eca40a18f076c','tree':'ee34d9ac0128ed60c98e6898da9b3141cda9aec5','sha256':h,'entries':418,'crc':'pass','release':False,'reference_not_certified':True,'repository_write':False}
+          pathlib.Path('recovery-results/recovery.json').write_text(json.dumps(r,indent=2)+'\n')
+          print(json.dumps(r))
+          PY
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-recovered-reference-NO-INSTALAR
+          path: recovery-results/
+          retention-days: 3
+          if-no-files-found: error

@@ -1,0 +1,33 @@
+{
+  "repository": "yefferym-bot/Calculadora-Yefferson",
+  "mode": "pinned_lab_replay",
+  "base_commit": "19c412c82c21fd99b54f2eb0749eca40a18f076c",
+  "base_tree": "ee34d9ac0128ed60c98e6898da9b3141cda9aec5",
+  "base_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
+  "lab_commit": "a22eec2bbdc68110f4b7fb0d3a5933fae98146d4",
+  "lab_run": 52609551627,
+  "diagnosis_commit": "00a67e4422c317fea6a00ded82d09281f3cb924d",
+  "diagnosis_run": 52612957059,
+  "candidate_sha256": "2991994a5861fcd1d475d226f27a6fc069659f5082b35928724fc3b9781aea78",
+  "apk_sha256": "ab8e2530b036932273c27da15eb9a650007c15dd37d9b3c57a37729e146290ee",
+  "allowed_changes": [
+    "app/src/main/assets/ui/menu/bottom-nav.js"
+  ],
+  "artifacts": {
+    "29": 18183975010,
+    "33": 18183053010,
+    "35": 18183835043,
+    "build": 18182821672,
+    "browser": 18183505121,
+    "diagnosis": 18183882590
+  },
+  "jobs": [
+    "candidate-build",
+    "android-smoke (29, 2048M)",
+    "android-smoke (33, 3072M)",
+    "android-smoke (35, 4096M)",
+    "browser-interactions"
+  ],
+  "release_allowed": false,
+  "max_corrections": 3
+}
