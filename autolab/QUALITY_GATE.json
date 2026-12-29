@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "enforced": false,
-  "status": "isolated_technical_gate_verified_not_required_on_main",
+  "status": "isolated_gate_verified_same_run_delivery_integration_running",
   "required": [
     "authorized_scope",
     "verified_source_identity",
@@ -18,7 +18,7 @@
   "allow_paid_services": false,
   "allow_test_expectation_weakening": false,
   "production_debug_artifacts_allowed": false,
-  "notes": "Puerta técnica validada sobre evidencia fijada en etapa 8. No obligatoria en main ni genérica para nuevos candidatos; release y merge bloqueados por la decisión experimental. Integración de entrega pendiente.",
+  "notes": "Gate aislado verificado en etapa 8; integrado en flujo de entrega del candidato sintético, ejecución de etapa 9 pendiente de validación. No es check obligatorio de main ni gate genérico para cualquier cambio.",
   "branch_protection": {
     "main_observed_protected": true,
     "rulesets_observed": 0,
@@ -39,5 +39,13 @@
     "main_merge_allowed": false,
     "negative_tests_rejected": 11,
     "reference_recovered": true
+  },
+  "delivery_integration": {
+    "branch": "autolab/delivery-check",
+    "commit": "4bc4b30c78515651f7d1c0f6fc10cb9366cf3d67",
+    "run_id": 52615643614,
+    "ci_status": "in_progress",
+    "requires_quality_job": true,
+    "release_allowed": false
   }
 }
