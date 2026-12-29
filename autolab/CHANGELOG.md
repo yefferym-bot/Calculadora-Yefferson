@@ -22,3 +22,6 @@
 
 ## AutoLab etapa 4 (parcial)
 Se verificó rama autolab/transfer-check, commit 1544030b6b865450296df01182f61255232afafa, workflow aislado y script de reconstrucción por parche. Run 52605091744 exitoso, artefacto 18178683955. Reporte: 418 entradas, CRC pass, único cambio tools/test-lab/baseline.md, candidato SHA-256 2349f09a22db2302e8c17318bc61aab5230c8706dd5374ed84805aacfcb3e3e8, 5253074 bytes, Android 161/4.16.99, lab 165. Subida directa completa falló por h2; falta validar cambio real y publicación de candidato. Main y baseline intactas.
+
+## AutoLab etapa 4
+- Verificada lectura del ZIP completo y SHA-256; subida binaria completa falló por conexión. Alternativa incremental implementada en autolab/transfer-check. Prueba local y CI exitosas; candidato cloud descargado idéntico byte por byte, 418 entradas, CRC OK, solo un documento de prueba modificado. Seis pruebas negativas locales aprobadas. Ejecución 52605091744 y detalles en TRANSFER.md. main, baseline y desarrollo intactos. No APK nuevo. Siguiente: etapa 5.
