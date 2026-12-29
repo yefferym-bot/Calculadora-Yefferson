@@ -2,7 +2,7 @@
 | Etapa | Estado al corte 2026-12-29 | Criterio |
 |---|---|---|
 | 1 Comunicación bidireccional | Completada | Rama aislada, escritura y relectura, logs y descarga de artefacto |
-| 2 Memoria permanente | Implementación en este commit; validar relectura y diff | Archivos coherentes, recuperación desde GitHub, main intacta |
+| 2 Memoria permanente | Completada (validación documental de lectura y diff) | Archivos coherentes, recuperación desde GitHub, main intacta |
 | 3 Control de versiones y seguridad | Pendiente | Aislar versiones y verificar recuperación; reglas técnicas de protección sin gastos |
 | 4 Transferencia automática | Pendiente | Validar subida de ZIP completo o flujo fuente, SHA-256, integridad |
 | 5 Compilación automática | Pendiente | Disparadores autorizados, evitar duplicados, prueba CI |
