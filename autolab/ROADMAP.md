@@ -11,3 +11,5 @@
 | 8 Calidad y recuperación | Pendiente | Gate bloquea fallos, restaura versión estable sin cambios no autorizados |
 | 9 Entrega y panel | Pendiente | Ciclo completo, APK/ZIP/informe y panel desde celular |
 No confundir con plan previo del laboratorio Android de siete etapas: la etapa 3 de interacciones y etapa 4 de rendimiento requieren consolidación. Revisión 165 de ese laboratorio es independiente de AutoLab.
+
+Etapa 4: prueba adicional de transferencia de fuente JS aprobada en GitHub y descarga exacta del candidato experimental. Etapa 5: conectar candidato verificado a compilación debug automática; no publicar ni fusionar en main sin pruebas y autorización.
