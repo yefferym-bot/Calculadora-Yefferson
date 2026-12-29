@@ -9,7 +9,7 @@
 | 6 Laboratorio integral | Completada: build, Android 29/33/35 y Chromium aprobados; evidencias recuperadas | Validación integrada del mismo candidato, métricas diagnósticas |
 | 7 Diagnóstico y correcciones | Completada en alcance de diagnóstico reproducible y recuperación sintética acotada | Error controlado, corrección y reintento verificados |
 | 8 Calidad y recuperación | Completada en alcance de puerta técnica aislada y recuperación exacta de referencia | Validar evidencia, bloquear fallos, recuperar sin modificar ramas |
-| 9 Entrega y panel | Pendiente | Ciclo completo, APK/ZIP/informe y panel desde celular |
+| 9 Entrega y panel | En curso: flujo integral y panel implementados; validación final pendiente | Ciclo completo del mismo run, Quality Gate, APK/ZIP/informe y panel |
 No confundir con plan previo del laboratorio Android de siete etapas: la etapa 3 de interacciones y etapa 4 de rendimiento requieren consolidación. Revisión 165 de ese laboratorio es independiente de AutoLab.
 
 Etapa 4: prueba adicional de transferencia de fuente JS aprobada en GitHub y descarga exacta del candidato experimental. Etapa 5: conectar candidato verificado a compilación debug automática; no publicar ni fusionar en main sin pruebas y autorización.
