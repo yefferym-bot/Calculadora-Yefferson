@@ -28,3 +28,6 @@ Se verificó rama autolab/transfer-check, commit 1544030b6b865450296df01182f6125
 
 ## Etapa 4 — verificación adicional de fuente
 Rama autolab/transfer-code-check, commit 1fd638787d6a013a809873ad109d86719896c1ee; run 52606463932, job 162785336740, artefacto 18179793457. Cambio sintético y no destinado a release en bottom-nav.js: atributo de prueba, accesibilidad previa conservada en prueba Node con DOM simulado. 418 entradas, 417 idénticas, CRC correcto; candidato SHA-256 2991994a5861fcd1d475d226f27a6fc069659f5082b35928724fc3b9781aea78 (5253105 bytes). Descarga coincide byte a byte con reconstrucción local. Publicado como artefacto de prueba, no como ZIP permanente en rama de desarrollo. Main y baseline intactas. Siguiente etapa 5, compilación automática.
+
+## AutoLab etapa 5 — primera compilación automática (en curso)
+Rama autolab/build-check, commit cc000c6700e8035ab0e3be886e5ade46c923684d. Workflow .github/workflows/autolab-build-check.yml con push limitado a rama y rutas, permisos de lectura, firma descartable y concurrencia. Run 52607359052, job 162788467428. Disparo automático, reconstrucción y rechazo de manifiesto con base incorrecta aprobados. Compilación en curso al registrar; falta comprobar APK y artefactos. No se modifica main ni baseline; no es release.
