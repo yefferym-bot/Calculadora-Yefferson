@@ -28,3 +28,6 @@ El flujo actual autoriza solo el candidato sintético de laboratorio fijado por 
 
 ## Última entrega verificada
 [Artefacto final 18186221628](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52615643614/artifacts/18186221628): 16 archivos, 15 huellas verificadas, 4 entornos y 52 interacciones aprobadas. Retención 7 días. Producción bloqueada. Diagnóstico de fluidez pendiente. Para nuevas tareas, utilizar START_HERE.md y validar una modificación real autorizada antes de generalizar el flujo.
+
+## Complementos para APK instalable
+Etapa 10 en curso: [ensayo Release ARM con referencia limpia](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52619974083). Firma descartable, NO-INSTALAR. Etapas 11 y 12 pendientes. [Plan de producción](PRODUCTION_BRIDGE.md). Las nueve etapas del piloto no significan una versión definitiva firmada.
