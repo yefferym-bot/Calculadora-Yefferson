@@ -19,3 +19,6 @@
 - Usuario creó regla clásica para main; API confirma protected:true, commit original sin cambios. Detalle de regla API devuelve 403; ajustes observados en captura. Baseline-165 aún no protegida; falta regla de solo lectura.
 
 - Cierre etapa 3: usuario creó regla de autolab/baseline-165; listado de ramas confirma protected:true para main y baseline-165, ambas en 19c412c82c21fd99b54f2eb0749eca40a18f076c. Development disponible sin cambios. Detalles individuales de protección no comprobados por API. Siguiente etapa: 4, transferencia automática.
+
+## AutoLab etapa 4 (parcial)
+Se verificó rama autolab/transfer-check, commit 1544030b6b865450296df01182f61255232afafa, workflow aislado y script de reconstrucción por parche. Run 52605091744 exitoso, artefacto 18178683955. Reporte: 418 entradas, CRC pass, único cambio tools/test-lab/baseline.md, candidato SHA-256 2349f09a22db2302e8c17318bc61aab5230c8706dd5374ed84805aacfcb3e3e8, 5253074 bytes, Android 161/4.16.99, lab 165. Subida directa completa falló por h2; falta validar cambio real y publicación de candidato. Main y baseline intactas.
