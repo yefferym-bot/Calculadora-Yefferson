@@ -35,3 +35,6 @@ LAB-165-API29-CLEANUP: corrección experimental implementada y pruebas simuladas
 Resuelto en el harness aislado de etapa 6 (run 52609551627, API 29 success, cleanup=emulator_root_then_unroot). ZIP original no modificado: aún falta integración permanente autorizada de la corrección. No declarar resuelto en workflow original.
 ## LAB-165-JANK-DIAGNOSTIC (abierto)
 Muestras debug x86_64: API 29 54/55, API 33 15/28, API 35 9/40 fotogramas janky; investigar metodología y trazas antes de atribuir causas o fijar umbrales. Tiempos de disponibilidad también requieren análisis. No es fallo del workflow, no es certificación de rendimiento. Ver LAB_INTEGRATION.md.
+
+## Actualización etapa 7
+LAB-165-JANK-DIAGNOSTIC sigue abierto: diagnóstico de informes reproducible, p95 53/150/150 ms, legacy jank separado, ready incluye comprobaciones posteriores al lanzamiento. No causa demostrada ni mejora de rendimiento aplicada; falta análisis semántico de trazas y repetición comparable. Recuperación automática demostrada exclusivamente con fixture sintético, no errores arbitrarios; clasificación de fallos reales adicionales y gate técnico pendientes.
