@@ -18,13 +18,14 @@
   "allow_paid_services": false,
   "allow_test_expectation_weakening": false,
   "production_debug_artifacts_allowed": false,
-  "notes": "Quality gate documental, aún no automatizado. Protección de main activa; baseline pendiente.",
+  "notes": "Quality gate documental, aún no automatizado. Protección de main y baseline activa según listado de ramas.",
   "branch_protection": {
     "main_observed_protected": true,
     "rulesets_observed": 0,
-    "status": "main_verified_baseline_pending",
+    "status": "both_branches_protected_verified",
     "policy_document": "autolab/VERSION_CONTROL.md",
-    "baseline_observed_protected": false,
-    "detail_api": "403"
+    "baseline_observed_protected": true,
+    "detail_api": "403",
+    "baseline_detail_api": "not_individually_verified"
   }
 }
