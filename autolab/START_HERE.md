@@ -4,13 +4,13 @@ Fecha de corte: 2026-12-29 (Perú). Esta memoria es documentación del proyecto,
 
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
-2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json VERSION_CONTROL.md y TRANSFER.md.
+2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
 3. Consultar el HEAD actual de main, la identidad del ZIP y el workflow; contrastar con PROJECT_STATE.json. Si difieren, reconciliar antes de modificar. No deducir la última versión solo del historial.
 4. Mostrar código Android, revisión del laboratorio, etapa AutoLab, último resultado CI, pendientes y límites; continuar solo la tarea autorizada.
 5. Al concluir cada etapa o cambio, actualizar los documentos pertinentes y el estado (último), registrar commit y evidencias; releer y verificar. No declarar aprobaciones sin evidencia.
 GitHub conserva archivos y commits, no recuerdos automáticos de chats. No publicar conversaciones privadas, secretos, claves, datos reales de granjas, capturas sensibles ni credenciales. El repositorio es público.
 No fusionar cambios en main sin aprobación expresa. Etapa 3 completada: main y baseline-165 protegidas según API.
 
-Etapa 3: consultar VERSION_CONTROL.md; aislamiento y restauración verificados, protección de main y baseline-165 activa. Siguiente etapa: 4, transferencia automática. No integrar sin autorización y pruebas.
+Etapa 3: consultar VERSION_CONTROL.md; aislamiento y restauración verificados, protección de main y baseline-165 activa. No integrar sin autorización y pruebas.
 
 Etapa 4 completada mediante transferencia incremental y reconstrucción cloud verificada. Consultar TRANSFER.md. Siguiente: etapa 5 (compilación automática aislada). Subida directa de ZIP grande no verificada.
