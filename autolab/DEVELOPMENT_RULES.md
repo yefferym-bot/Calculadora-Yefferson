@@ -10,3 +10,5 @@
 - Actualizar memoria documental después de cada avance verificado, anotando decisiones, límites y pendientes. Un error CI no se transforma en éxito por actualizar documentación.
 
 - Consultar VERSION_CONTROL.md antes de cualquier cambio. Baseline-165 es referencia no certificada; development es base para candidatos; recovery-check solo para pruebas. Protección de main activa; no escribir directamente en ella. Baseline protegida; no escribir en ella. Recuperar por commit y verificar árbol/huellas, no force-push.
+
+- Preferir transferencia incremental (TRANSFER.md) cuando los cambios sean reemplazos de entradas existentes; revisar manifiesto, hashes y alcance. Reconstruir en rama aislada, comparar contenidos y no usar artefactos de prueba como versión estable. No asumir que la subida directa de ZIP grande está habilitada.
