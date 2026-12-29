@@ -26,10 +26,11 @@
     "completed": [
       1,
       2,
-      3
+      3,
+      4
     ],
     "stage2": "verified_readback_and_diff",
-    "next_stage": 4,
+    "next_stage": 5,
     "stage1_evidence_branch": "autolab/connection-check",
     "stage2_validation": {
       "files": 8,
@@ -57,7 +58,7 @@
       "baseline_rule_evidence": "user_screenshot_and_branch_list",
       "baseline_detail_api": "not_individually_verified"
     },
-    "stage4": "partial_patch_reconstruction_verified_full_binary_upload_failed",
+    "stage4": "verified_incremental_transfer_cloud_roundtrip",
     "stage4_validation": {
       "branch": "autolab/transfer-check",
       "commit": "1544030b6b865450296df01182f61255232afafa",
@@ -66,14 +67,26 @@
       "entries": 418,
       "crc": "pass",
       "candidate_sha256": "2349f09a22db2302e8c17318bc61aab5230c8706dd5374ed84805aacfcb3e3e8",
-      "direct_upload": "h2 protocol error",
+      "direct_upload": "failed_h2_protocol_error_not_verified",
       "changed": [
         "tools/test-lab/baseline.md"
       ],
       "pending": [
-        "validate_real_source_change",
-        "validate_candidate_publication"
-      ]
+        "validate_real_application_change",
+        "connect_candidate_to_build_and_delivery",
+        "extend_patch_for_new_deleted_or_large_files_if_required"
+      ],
+      "script_blob": "5e1d5e5c10851dd6e4b2a113ce5177abda41c9e6",
+      "manifest_blob": "c1a0a9074e5d0f8fd7dba5fac9776f16f2e424a9",
+      "job_id": 162780648502,
+      "cloud_conclusion": "success",
+      "readback_exact_local": true,
+      "source_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
+      "unchanged_entries": 417,
+      "negative_tests_local_passed": 6,
+      "main_unchanged": true,
+      "baseline_unchanged": true,
+      "original_workflows_unchanged": true
     }
   },
   "latest_observed_ci": {
@@ -86,10 +99,10 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage4_validate_binary_zip_transfer",
+    "stage5_automatic_build_from_verified_candidate",
     "resolve_LAB-165-API29-CLEANUP_separately",
-    "validate_zip_upload_and_ci_trigger_in_later_stages",
-    "optional_fresh_chat_recovery_test"
+    "optional_fresh_chat_recovery_test",
+    "direct_large_zip_upload_not_verified_use_incremental_for_supported_changes"
   ],
   "limits": {
     "repository_public": true,
@@ -97,5 +110,10 @@
     "main_merge_requires_user_approval": true,
     "background_ai_available_in_temporary_chat": false
   },
-  "entrypoint": "autolab/START_HERE.md"
+  "entrypoint": "autolab/START_HERE.md",
+  "latest_transfer_ci": {
+    "run_id": 52605091744,
+    "conclusion": "success",
+    "scope": "transfer_only_not_android_or_build"
+  }
 }
