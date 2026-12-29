@@ -30,10 +30,11 @@
       4,
       5,
       6,
-      7
+      7,
+      8
     ],
     "stage2": "verified_readback_and_diff",
-    "next_stage": 8,
+    "next_stage": 9,
     "stage1_evidence_branch": "autolab/connection-check",
     "stage2_validation": {
       "files": 8,
@@ -325,6 +326,45 @@
         "additional_real_failure_rules",
         "quality_gate_and_persistent_delivery"
       ]
+    },
+    "stage8": "verified_pinned_evidence_quality_gate_and_reference_recovery",
+    "stage8_validation": {
+      "branch": "autolab/quality-check",
+      "commit": "ea424c89f20a26b0c926149615ca4bbebded186d",
+      "run_id": 52614172542,
+      "job_ids": {
+        "evaluate": 162811812257,
+        "recovery": 162811978195
+      },
+      "ci_status": "success",
+      "gate_artifact_id": 18183037953,
+      "recovery_artifact_id": 18184003607,
+      "artifact_crc": "pass",
+      "evidence_lab_run": 52609551627,
+      "evidence_diagnosis_run": 52612957059,
+      "negative_tests_rejected": 11,
+      "laboratory_allowed": true,
+      "release_allowed": false,
+      "main_merge_allowed": false,
+      "reference_recovered": {
+        "commit": "19c412c82c21fd99b54f2eb0749eca40a18f076c",
+        "tree": "ee34d9ac0128ed60c98e6898da9b3141cda9aec5",
+        "sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
+        "entries": 418,
+        "crc": "pass",
+        "byte_equal_original": true,
+        "certified": false
+      },
+      "main_unchanged": true,
+      "baseline_unchanged": true,
+      "development_unchanged": true,
+      "required_check_on_main": false,
+      "generic_candidate_gate": false,
+      "pending": [
+        "integrate_gate_into_new_candidate_delivery",
+        "persistent_delivery_and_panel",
+        "production_authorization_and_physical_validation"
+      ]
     }
   },
   "latest_observed_ci": {
@@ -337,7 +377,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage8_quality_gate_and_recovery",
+    "stage9_delivery_and_panel_with_candidate_gate",
     "LAB-165-JANK-DIAGNOSTIC",
     "persist_cleanup_fix_when_authorized",
     "optional_fresh_chat_recovery_test",
