@@ -526,7 +526,7 @@
       "commit": "bb6cb760c72865828d2d6e863048d53ec1ce44c2",
       "run_id": 52619974083,
       "build_job_id": 162831713604,
-      "ci_status": "in_progress",
+      "ci_status": "build_success_lab_running",
       "reference_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
       "reference_only": true,
       "clean_source_marker_absent": true,
@@ -543,7 +543,22 @@
         "complete_lab",
         "verify_gate",
         "verify_ARM_release_rehearsal_artifact"
-      ]
+      ],
+      "build_artifact_id": 18186696394,
+      "build_artifact_local_verification": "pass",
+      "candidate_byte_equal_original": true,
+      "debug_apk_sha256": "d314d82b23e82411cb0fe1930f93ef8e4975435eac689c2082776f824ce66e16",
+      "debug_apk_bytes": 23335212,
+      "debug_apk_entries": 255,
+      "debug_apk_crc": "pass",
+      "packaged_js_byte_match": true,
+      "job_ids": {
+        "build": 162831713604,
+        "api29": 162832688147,
+        "browser": 162832688166,
+        "api35": 162832688168,
+        "api33": 162832688220
+      }
     },
     "stage11": {
       "status": "pending",
