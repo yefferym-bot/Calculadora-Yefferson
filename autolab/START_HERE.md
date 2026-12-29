@@ -9,6 +9,6 @@ Fecha de corte: 2026-12-29 (Perú). Esta memoria es documentación del proyecto,
 4. Mostrar código Android, revisión del laboratorio, etapa AutoLab, último resultado CI, pendientes y límites; continuar solo la tarea autorizada.
 5. Al concluir cada etapa o cambio, actualizar los documentos pertinentes y el estado (último), registrar commit y evidencias; releer y verificar. No declarar aprobaciones sin evidencia.
 GitHub conserva archivos y commits, no recuerdos automáticos de chats. No publicar conversaciones privadas, secretos, claves, datos reales de granjas, capturas sensibles ni credenciales. El repositorio es público.
-No fusionar cambios en main sin aprobación expresa. Etapa 3 parcialmente verificada; main protegida según API.
+No fusionar cambios en main sin aprobación expresa. Etapa 3 completada: main y baseline-165 protegidas según API.
 
-Etapa 3: consultar VERSION_CONTROL.md; aislamiento y restauración verificados, protección de main activa, protección de baseline-165 pendiente. No avanzar a integración automática sin resolverla.
+Etapa 3: consultar VERSION_CONTROL.md; aislamiento y restauración verificados, protección de main y baseline-165 activa. Siguiente etapa: 4, transferencia automática. No integrar sin autorización y pruebas.
