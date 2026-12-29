@@ -24,11 +24,19 @@
     "version": "2.0",
     "total_stages": 9,
     "completed": [
-      1
+      1,
+      2
     ],
-    "stage2": "documents_written_pending_readback_and_diff",
+    "stage2": "verified_readback_and_diff",
     "next_stage": 3,
-    "stage1_evidence_branch": "autolab/connection-check"
+    "stage1_evidence_branch": "autolab/connection-check",
+    "stage2_validation": {
+      "files": 8,
+      "valid_json": 3,
+      "main_unchanged": true,
+      "fresh_chat_test": "pending_user_in_new_chat",
+      "validated_base": "19c412c82c21fd99b54f2eb0749eca40a18f076c"
+    }
   },
   "latest_observed_ci": {
     "run_id": 52588442247,
@@ -40,10 +48,10 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "verify_stage2_readback_and_diff",
     "stage3_version_control_and_security",
     "resolve_LAB-165-API29-CLEANUP_separately",
-    "validate_zip_upload_and_ci_trigger_in_later_stages"
+    "validate_zip_upload_and_ci_trigger_in_later_stages",
+    "optional_fresh_chat_recovery_test"
   ],
   "limits": {
     "repository_public": true,
