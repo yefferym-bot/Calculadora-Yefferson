@@ -1,4 +1,4 @@
 TruchApp AutoLab - Etapa 1
 Prueba aislada de comunicacion GitHub.
-Estado: escritura inicial.
+Estado: actualizacion y lectura verificadas.
 Este archivo no modifica la aplicacion, el ZIP ni los workflows.
