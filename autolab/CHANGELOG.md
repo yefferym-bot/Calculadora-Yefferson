@@ -15,3 +15,5 @@
 - Ramas autolab/baseline-165, autolab/development y autolab/recovery-check creadas desde 19c412c82c21fd99b54f2eb0749eca40a18f076c. ZIP y ambos workflows coinciden con base.
 - Simulación y reversión de cambio documental; mismo árbol Git ee34d9ac0128ed60c98e6898da9b3141cda9aec5. main intacta, sin cambios de aplicación. Evidencias y procedimiento en VERSION_CONTROL.md.
 - GET confirma main protected:false y lista de rulesets vacía. Pendiente activación manual y verificación. No declarar etapa 3 completa ni release certificado.
+
+- Usuario creó regla clásica para main; API confirma protected:true, commit original sin cambios. Detalle de regla API devuelve 403; ajustes observados en captura. Baseline-165 aún no protegida; falta regla de solo lectura.
