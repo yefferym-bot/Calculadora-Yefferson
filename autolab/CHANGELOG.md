@@ -8,3 +8,5 @@
 - Consulta de ejecución 52588442247, trabajos y logs; descarga del artefacto 18174031548 API 29. ZIP de artefacto: 108 entradas, integridad correcta mediante testzip.
 ## AutoLab etapa 2
 - Rama autolab/project-memory: crear memoria documental pública sin secretos ni cambios de aplicación. Validar relectura de archivos y comparación de ramas antes de declarar completada. La memoria no modifica el versionCode, revisión Android ni el estado CI.
+
+- Verificación: ocho archivos recuperados desde GitHub, tres JSON válidos, coherencia de la ejecución 10 y comparación contra main: exclusivamente ocho archivos nuevos en autolab/. Etapa 2 completada documentalmente; falta probar recuperación en un chat nuevo real. Siguiente: etapa 3.
