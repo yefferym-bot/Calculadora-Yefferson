@@ -1,0 +1,12 @@
+# Problemas abiertos — no ocultar fallos
+## LAB-165-API29-CLEANUP (abierto)
+Ejecución 10, run 52588442247, job 162724784990, artefacto 18174031548. En API 29, performance/report.json indica lab_revision 165 y status failed. Sonda Perfetto capturó 715065 bytes; traza principal 55431955 bytes, 16042 paquetes, 120.41 s y estado captured_structural_check. Cleanup falla con Permission denied en rm de /data/misc/perfetto-traces/truchapp-lab-165.pftrace y truchapp-lab-165-probe.pftrace. No es evidencia de fallo de captura. Revisar mecanismo de limpieza autorizado y comportamiento en API 29; mantener puerta de calidad y comprobar nueva ejecución en todas las API. No corregido todavía.
+Evidencia: https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52588442247
+## AUTOLAB-UPLOAD
+Descarga del artefacto verificada; subida del ZIP binario completo sin intervención pendiente (etapa 4).
+## AUTOLAB-TRIGGER
+Workflows actuales con workflow_dispatch; disparo automático pendiente (etapa 5).
+## AUTOLAB-SECURITY
+Repositorio público, no subir secretos o datos personales. Protección técnica de rama y recuperación por verificar (etapa 3); no confundir reglas de trabajo con protección aplicada.
+## COBERTURA
+ARM físico, conectividad local multiusuario, datos reales y recuperación integral no certificados. No declarar producción lista solo por emuladores x86_64.
