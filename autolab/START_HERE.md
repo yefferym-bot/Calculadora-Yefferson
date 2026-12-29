@@ -29,3 +29,6 @@ Etapa 9 en curso: consultar [DASHBOARD.md](DASHBOARD.md), DELIVERY.md y run 5261
 
 ## Cierre del piloto AutoLab 2.0
 Nueve etapas demostradas en alcance experimental. Run final 52615643614, 8/8 trabajos aprobados y artefacto 18186221628 verificado. Abrir DASHBOARD.md, DELIVERY.md y PROJECT_STATE.json para recuperar el estado. Próximo trabajo: adaptar el flujo a una modificación real autorizada, revisar base y manifiesto y verificar los resultados; no usar el APK debug de laboratorio en producción. No hay agente autónomo ni entrega productiva certificada. Main y baseline intactas.
+
+## Complemento de producción en curso
+El usuario solicitó etapas 10, 11 y 12. Leer PRODUCTION_BRIDGE.md, consultar run 52619974083 y verificar ensayo Release antes de avanzar. No utilizar firma permanente ni fusionar main sin autorización específica. El conector no expone workflow_dispatch. Las etapas 10–12 se registran separadamente en PROJECT_STATE.json.
