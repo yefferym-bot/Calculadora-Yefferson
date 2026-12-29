@@ -31,3 +31,5 @@ Rama autolab/transfer-code-check, commit 1fd638787d6a013a809873ad109d86719896c1e
 
 ## AutoLab etapa 5 — primera compilación automática (en curso)
 Rama autolab/build-check, commit cc000c6700e8035ab0e3be886e5ade46c923684d. Workflow .github/workflows/autolab-build-check.yml con push limitado a rama y rutas, permisos de lectura, firma descartable y concurrencia. Run 52607359052, job 162788467428. Disparo automático, reconstrucción y rechazo de manifiesto con base incorrecta aprobados. Compilación en curso al registrar; falta comprobar APK y artefactos. No se modifica main ni baseline; no es release.
+
+- Run 52607359052 falló antes de Gradle: prepare.py requiere RUNNER_TEMP/truchapp-lab-src. Se conservó la protección y se corrigió únicamente la ruta del workflow en c9da04d13a3dba17300d78bc21eeb93e5e3fbcc2. Registro de fallo disponible en artefacto 18181213239. Pendiente comprobar la ejecución corregida.
