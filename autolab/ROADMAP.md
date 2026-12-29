@@ -3,7 +3,7 @@
 |---|---|---|
 | 1 Comunicación bidireccional | Completada | Rama aislada, escritura y relectura, logs y descarga de artefacto |
 | 2 Memoria permanente | Completada (validación documental de lectura y diff) | Archivos coherentes, recuperación desde GitHub, main intacta |
-| 3 Control de versiones y seguridad | Parcial: aislamiento y recuperación verificados; main protegida; protección de baseline pendiente | Aislar versiones y verificar recuperación; reglas técnicas de protección sin gastos |
+| 3 Control de versiones y seguridad | Completada: aislamiento, recuperación y protección de main y baseline verificados | Aislar versiones y verificar recuperación; reglas técnicas de protección sin gastos |
 | 4 Transferencia automática | Pendiente | Validar subida de ZIP completo o flujo fuente, SHA-256, integridad |
 | 5 Compilación automática | Pendiente | Disparadores autorizados, evitar duplicados, prueba CI |
 | 6 Laboratorio integral | Pendiente | Pruebas web, Android 29/33/35, rendimiento, persistencia según cobertura |
