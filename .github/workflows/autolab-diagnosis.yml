@@ -1,0 +1,59 @@
+name: AutoLab - Diagnosis and bounded correction
+on:
+  push:
+    branches: ['autolab/diagnosis-check']
+    paths:
+      - 'autolab/diagnosis/**'
+      - '.github/workflows/autolab-diagnosis.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: autolab-diagnosis-check
+  cancel-in-progress: true
+jobs:
+  diagnosis:
+    if: github.ref == 'refs/heads/autolab/diagnosis-check'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Android-API-29
+          run-id: 52609551627
+          github-token: ${{ github.token }}
+          path: evidence/29
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Android-API-33
+          run-id: 52609551627
+          github-token: ${{ github.token }}
+          path: evidence/33
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Android-API-35
+          run-id: 52609551627
+          github-token: ${{ github.token }}
+          path: evidence/35
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Playwright
+          run-id: 52609551627
+          github-token: ${{ github.token }}
+          path: evidence/browser
+      - name: Verify raw evidence and generate diagnosis
+        run: |
+          mkdir -p diagnosis-results
+          python3 autolab/diagnosis/analyze.py evidence diagnosis-results/diagnosis.json
+      - name: Exercise bounded recovery with actual ZIP patcher
+        run: python3 autolab/diagnosis/recovery_probe.py diagnosis-results/recovery.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: AutoLab-diagnosis-NO-INSTALAR
+          path: diagnosis-results/
+          retention-days: 3
+          if-no-files-found: warn
