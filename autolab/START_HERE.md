@@ -18,3 +18,5 @@ Etapa 4 completada mediante transferencia incremental y reconstrucción cloud ve
 Estado al cierre de etapa 5: compilación automática aislada y recuperación del APK verificadas (run 52607610203). Siguiente: etapa 6, laboratorio integral del mismo candidato. No confundir éxito de build con pruebas Android aprobadas ni release. Consultar PROJECT_STATE.json y CHANGELOG.md.
 
 Etapa 6: consultar autolab/LAB_INTEGRATION.md, ejecución 52609551627, recuperar resultados Android y Chromium y contrastar identidad del candidato. Pruebas locales aprobadas, CI en curso al registrar. No confundir implementación con validación integral.
+
+Cierre etapa 6: run 52609551627 con cinco jobs aprobados, cuatro entornos y artefactos verificados. Siguiente etapa 7 (diagnóstico y correcciones limitadas). Consultar LAB_INTEGRATION.md y PROJECT_STATE.json. Jank pendiente de diagnóstico; no release.
