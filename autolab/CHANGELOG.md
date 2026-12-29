@@ -25,3 +25,6 @@ Se verificó rama autolab/transfer-check, commit 1544030b6b865450296df01182f6125
 
 ## AutoLab etapa 4
 - Verificada lectura del ZIP completo y SHA-256; subida binaria completa falló por conexión. Alternativa incremental implementada en autolab/transfer-check. Prueba local y CI exitosas; candidato cloud descargado idéntico byte por byte, 418 entradas, CRC OK, solo un documento de prueba modificado. Seis pruebas negativas locales aprobadas. Ejecución 52605091744 y detalles en TRANSFER.md. main, baseline y desarrollo intactos. No APK nuevo. Siguiente: etapa 5.
+
+## Etapa 4 — verificación adicional de fuente
+Rama autolab/transfer-code-check, commit 1fd638787d6a013a809873ad109d86719896c1ee; run 52606463932, job 162785336740, artefacto 18179793457. Cambio sintético y no destinado a release en bottom-nav.js: atributo de prueba, accesibilidad previa conservada en prueba Node con DOM simulado. 418 entradas, 417 idénticas, CRC correcto; candidato SHA-256 2991994a5861fcd1d475d226f27a6fc069659f5082b35928724fc3b9781aea78 (5253105 bytes). Descarga coincide byte a byte con reconstrucción local. Publicado como artefacto de prueba, no como ZIP permanente en rama de desarrollo. Main y baseline intactas. Siguiente etapa 5, compilación automática.
