@@ -3,9 +3,9 @@
 Ejecución 10, run 52588442247, job 162724784990, artefacto 18174031548. En API 29, performance/report.json indica lab_revision 165 y status failed. Sonda Perfetto capturó 715065 bytes; traza principal 55431955 bytes, 16042 paquetes, 120.41 s y estado captured_structural_check. Cleanup falla con Permission denied en rm de /data/misc/perfetto-traces/truchapp-lab-165.pftrace y truchapp-lab-165-probe.pftrace. No es evidencia de fallo de captura. Revisar mecanismo de limpieza autorizado y comportamiento en API 29; mantener puerta de calidad y comprobar nueva ejecución en todas las API. No corregido todavía.
 Evidencia: https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52588442247
 ## AUTOLAB-UPLOAD
-Descarga del artefacto verificada; subida del ZIP binario completo sin intervención pendiente (etapa 4).
+Transferencia incremental y descarga del ZIP reconstruido verificadas; subida binaria directa de ZIP grande falló. Ampliación para cambios fuera del alcance actual pendiente si se requiere.
 ## AUTOLAB-TRIGGER
-Workflows actuales con workflow_dispatch; disparo automático pendiente (etapa 5).
+Workflows originales de compilación y laboratorio siguen con workflow_dispatch; disparo automático de compilación pendiente (etapa 5). El workflow aislado de transferencia sí se disparó con push.
 ## AUTOLAB-SECURITY
 Repositorio público, no subir secretos o datos personales. Protección de main y baseline y recuperación verificadas (etapa 3); no confundir reglas de trabajo con protección aplicada.
 ## COBERTURA
@@ -15,7 +15,7 @@ ARM físico, conectividad local multiusuario, datos reales y recuperación integ
 Etapa 3: main protected:true tras configuración del usuario. API de detalle devuelve 403. Baseline-165 protected:true tras creación de regla por el usuario; opciones individuales no comprobadas por API. La conexión no escribe configuraciones de protección. Ramas y recuperación verificadas. Ver VERSION_CONTROL.md. No se ha cambiado la visibilidad ni los permisos.
 
 ## Etapa 4 — transferencia
-Subida directa del ZIP completo por create_blob falló con error de protocolo h2. Rama autolab/transfer-check contiene alternativa de reconstrucción por parche; ejecución 52605091744 exitosa. Pendiente validar transferencia de un cambio real de código y entrega/actualización del ZIP candidato en rama de desarrollo. No afirmar subida binaria completa verificada.
+Subida directa del ZIP completo por create_blob falló con error de protocolo h2. Rama autolab/transfer-check contiene alternativa de reconstrucción por parche; ejecución 52605091744 exitosa. Validación de un cambio real de código y conexión del candidato a compilación/desarrollo pendientes de etapas posteriores. No afirmar subida binaria completa verificada.
 
 ## AUTOLAB-TRANSFER
 Flujo incremental verificado en GitHub Actions; subida directa de ZIP grande falló por conexión y no se necesita para cambios existentes de tamaño admitido. Añadir/eliminar/renombrar entradas y cambios grandes requieren ampliar y probar el método. Consultar TRANSFER.md. El resultado Android de ejecución 10 no cambia.
