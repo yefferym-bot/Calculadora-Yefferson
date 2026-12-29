@@ -31,10 +31,11 @@
       5,
       6,
       7,
-      8
+      8,
+      9
     ],
     "stage2": "verified_readback_and_diff",
-    "next_stage": 9,
+    "next_stage": null,
     "stage1_evidence_branch": "autolab/connection-check",
     "stage2_validation": {
       "files": 8,
@@ -366,14 +367,14 @@
         "production_authorization_and_physical_validation"
       ]
     },
-    "stage9": "integrated_delivery_implemented_local_packaging_fixture_passed_ci_running",
+    "stage9": "verified_end_to_end_synthetic_lab_delivery_and_panel",
     "stage9_validation": {
       "branch": "autolab/delivery-check",
       "commit": "4bc4b30c78515651f7d1c0f6fc10cb9366cf3d67",
       "workflow_blob": "4e53cbb351dcb5f27fa85b0399e02343ab8aba53",
       "run_id": 52615643614,
       "build_job_id": 162816863015,
-      "ci_status": "build_browser_success_android_running",
+      "ci_status": "success",
       "trigger_verified": true,
       "gate_same_run_required": true,
       "synthetic_candidate_only": true,
@@ -393,10 +394,9 @@
       "development_unchanged": true,
       "release_allowed": false,
       "pending": [
-        "verify_complete_run",
-        "retrieve_and_verify_delivery_artifact",
         "generalize_for_authorized_product_changes",
-        "physical_and_release_validation"
+        "physical_and_release_validation",
+        "durable_binary_delivery_if_needed"
       ],
       "build_artifact_id": 18184082859,
       "browser_artifact_id": 18185950776,
@@ -410,7 +410,56 @@
         "browser": 162818472027,
         "api29": 162818472156,
         "api33": 162818472113,
-        "api35": 162818472122
+        "api35": 162818472122,
+        "quality": 162824530511,
+        "delivery": 162824694592,
+        "panel": 162824857096
+      },
+      "jobs_passed": 8,
+      "jobs_total": 8,
+      "delivery_artifact_id": 18186221628,
+      "delivery_artifact_bytes": 17525884,
+      "delivery_artifact_entries": 16,
+      "delivery_artifact_crc": "pass",
+      "manifest_hashes_verified": 15,
+      "artifact_download_verified": true,
+      "zip_entries": 418,
+      "apk_entries": 255,
+      "zip_crc": "pass",
+      "apk_crc": "pass",
+      "packaged_js_byte_match": true,
+      "environments": 4,
+      "interactions": 52,
+      "trace_checks_ci": 6,
+      "gate_negative_tests": 11,
+      "delivery_negative_tests": 4,
+      "synthetic_recovery_corrections": 1,
+      "synthetic_recovery_attempts": 2,
+      "lab_allowed": true,
+      "main_merge_allowed": false,
+      "quality_artifact_id": 18184884913,
+      "android_artifacts": {
+        "api29": 18184248983,
+        "api33": 18183329870,
+        "api35": 18185846304
+      },
+      "performance_diagnostic": {
+        "api29": {
+          "jank": 50,
+          "frames": 53,
+          "p95_ms": 73
+        },
+        "api33": {
+          "jank": 10,
+          "frames": 37,
+          "p95_ms": 150
+        },
+        "api35": {
+          "jank": 10,
+          "frames": 45,
+          "p95_ms": 117
+        },
+        "certified": false
       }
     }
   },
@@ -424,7 +473,8 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage9_verify_same_run_ci_delivery",
+    "adapt_pipeline_to_real_authorized_product_change",
+    "physical_ARM_multidevice_data_and_release_validation",
     "LAB-165-JANK-DIAGNOSTIC",
     "persist_cleanup_fix_when_authorized",
     "optional_fresh_chat_recovery_test",
@@ -453,5 +503,11 @@
     "jobs_passed": 5,
     "jobs_total": 5,
     "scope": "isolated_candidate_debug_lab_not_production"
+  },
+  "latest_delivery_ci": {
+    "run_id": 52615643614,
+    "conclusion": "success",
+    "scope": "synthetic_lab_end_to_end_not_production",
+    "artifact_id": 18186221628
   }
 }
