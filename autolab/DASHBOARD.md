@@ -1,0 +1,27 @@
+# TruchApp AutoLab 2.0 — Panel de control
+
+**Corte verificado: 29 de diciembre de 2026.** Este panel es un índice persistente de GitHub; el estado en tiempo real se consulta en las ejecuciones de Actions. Los archivos de evidencia de Actions caducan.
+
+## Estado actual
+- 8 de 9 etapas completadas en sus alcances experimentales. Etapa 9: ejecución integral de validación en curso.
+- Android versionCode 161 · versionName 4.16.99 · laboratorio rev.165. Sin nueva versión de producción.
+- Ramas main y autolab/baseline-165 protegidas, conservan el commit 19c412c82c21fd99b54f2eb0749eca40a18f076c.
+- Infraestructura adicional contratada: S/0.00.
+- No instalar APK debug x86_64. Producción y fusión automática bloqueadas.
+
+## Consultar desde el celular
+| Área | Estado registrado | Abrir |
+|---|---|---|
+| Flujo completo de entrega | En ejecución | [Ejecución 52615643614](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52615643614) |
+| Compilación aislada etapa 5 | Aprobada | [Ejecución 52607610203](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52607610203) |
+| Laboratorio integral etapa 6 | 4 entornos aprobados | [Ejecución 52609551627](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52609551627) |
+| Diagnóstico etapa 7 | Aprobado en prueba controlada | [Ejecución 52612957059](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52612957059) |
+| Quality Gate etapa 8 | 11 casos negativos rechazados | [Ejecución 52614172542](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52614172542) |
+
+[Historial de Actions](https://github.com/yefferym-bot/Calculadora-Yefferson/actions) · [Workflow de entrega](https://github.com/yefferym-bot/Calculadora-Yefferson/blob/autolab/delivery-check/.github/workflows/autolab-delivery.yml) · [Estado del proyecto](PROJECT_STATE.json) · [Pendientes](KNOWN_ISSUES.md) · [Reglas](DEVELOPMENT_RULES.md)
+
+## Cómo recuperar resultados
+En la ejecución integral, consultar el resumen de trabajos. Si delivery y status-panel aprueban, abrir Artifacts y descargar AutoLab-ENTREGA-LAB-NO-INSTALAR. Incluye APK debug y ZIP candidato, panel.html, informes JSON, gradle.log, SHA256SUMS.txt. Retención 7 días desde su generación. Descomprimir en una carpeta y abrir panel.html. Si no hay aprobación, no usar artefactos intermedios como entrega validada. Si el artefacto expira, se necesita una nueva ejecución; este panel no almacena binarios ni refresca automáticamente el estado documental.
+
+## Límites
+El flujo actual autoriza solo el candidato sintético de laboratorio fijado por SHA-256; no habilita todavía cualquier modificación de producto. Rendimiento, ARM físico, conectividad multiusuario, recuperación de datos reales y producción no certificados. El asistente razona durante una interacción activa; GitHub ejecuta reglas y pruebas independientemente. No se fusiona ni firma una versión real sin autorización humana.
