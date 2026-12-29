@@ -27,3 +27,6 @@ Primera ejecución automática 52607359052: prepare.py rechazó directorio tempo
 
 ## Pendientes tras etapa 5
 Compilación automática aislada aprobada. Pendientes: prueba de cancelación de ejecuciones concurrentes, integración del mismo candidato al laboratorio Android/web (etapa 6), publicación persistente y entrega controlada (etapas posteriores), compatibilidad ARM y pruebas en teléfono real. El APK x86_64 debug es exclusivamente experimental; no se aprobó una versión de producción. Firma apksigner v1/v2 verificada en CI con advertencias META-INF.
+
+## Etapa 6 en curso
+LAB-165-API29-CLEANUP: corrección experimental implementada y pruebas simuladas aprobadas; falta confirmar en API 29 real. Run integrado 52609551627 en curso. No marcar resuelto hasta comprobar captura, limpieza, retorno a permisos normales y resultado CI. Persistencia prolongada, ARM físico, conectividad local y publicación persistente siguen pendientes.
