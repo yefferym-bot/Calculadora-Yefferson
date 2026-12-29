@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "enforced": false,
-  "status": "isolated_gate_verified_same_run_delivery_integration_running",
+  "status": "same_run_synthetic_delivery_gate_verified_not_required_on_main",
   "required": [
     "authorized_scope",
     "verified_source_identity",
@@ -18,7 +18,7 @@
   "allow_paid_services": false,
   "allow_test_expectation_weakening": false,
   "production_debug_artifacts_allowed": false,
-  "notes": "Gate aislado verificado en etapa 8; integrado en flujo de entrega del candidato sintético, ejecución de etapa 9 pendiente de validación. No es check obligatorio de main ni gate genérico para cualquier cambio.",
+  "notes": "Gate obligatorio dentro del flujo experimental de entrega del candidato sintético, verificado en CI. No obligatorio de main, ni generalizado a mejoras de producto. Producción y merge no autorizados.",
   "branch_protection": {
     "main_observed_protected": true,
     "rulesets_observed": 0,
@@ -44,8 +44,15 @@
     "branch": "autolab/delivery-check",
     "commit": "4bc4b30c78515651f7d1c0f6fc10cb9366cf3d67",
     "run_id": 52615643614,
-    "ci_status": "in_progress",
+    "ci_status": "success",
     "requires_quality_job": true,
-    "release_allowed": false
+    "release_allowed": false,
+    "delivery_artifact_id": 18186221628,
+    "quality_job_id": 162824530511,
+    "delivery_job_id": 162824694592,
+    "gate_negative_tests": 11,
+    "delivery_negative_tests": 4,
+    "laboratory_allowed": true,
+    "main_merge_allowed": false
   }
 }
