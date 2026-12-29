@@ -1,52 +1,63 @@
-name: AutoLab - Transfer check (isolated)
+name: AutoLab - Source transfer check (isolated)
 on:
   push:
-    branches: ['autolab/transfer-check']
+    branches: ['autolab/transfer-code-check']
     paths:
       - 'autolab/transfer/**'
       - '.github/workflows/autolab-transfer-check.yml'
-  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: autolab-transfer-check
+  group: autolab-transfer-code-check
   cancel-in-progress: true
 jobs:
-  verify-transfer:
-    if: github.ref == 'refs/heads/autolab/transfer-check'
+  verify-source-transfer:
+    if: github.ref == 'refs/heads/autolab/transfer-code-check'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Reconstruct isolated candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reconstruct and inspect source candidate
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/autolab-transfer"
           python3 autolab/transfer/apply_zip_patch.py Calculadora-Yefferson-Proyecto.zip autolab/transfer/transfer-probe.json "$RUNNER_TEMP/autolab-transfer/candidate-NO-INSTALAR.zip" | tee "$RUNNER_TEMP/autolab-transfer/report.json"
           python3 - "$RUNNER_TEMP/autolab-transfer" <<'PY'
-          import hashlib, json, pathlib, re, sys, zipfile
+          import hashlib, json, pathlib, sys, zipfile
           p = pathlib.Path(sys.argv[1])
           report = json.loads((p / 'report.json').read_text())
-          assert report['base_sha256'] == '240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76'
-          assert report['entries'] == 418 and report['changed'] == ['tools/test-lab/baseline.md'] and report['crc'] == 'pass'
-          with zipfile.ZipFile(p / 'candidate-NO-INSTALAR.zip') as z:
-              assert z.testzip() is None
-              g = z.read('app/build.gradle').decode()
-              s = z.read('tools/test-lab/android/smoke.py').decode()
-              versions = {'versionCode': int(re.search(r'\bversionCode\s+(\d+)', g)[1]),
-                          'versionName': re.search(r"\bversionName\s+['\"]([^'\"]+)['\"]", g)[1],
-                          'lab_revision': int(re.search(r'\bLAB_REVISION\s*=\s*(\d+)', s)[1])}
-              assert versions == {'versionCode': 161, 'versionName': '4.16.99', 'lab_revision': 165}
-          report.update(versions)
-          (p / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
-          print(json.dumps(report))
+          target = 'app/src/main/assets/ui/menu/bottom-nav.js'
+          assert report['entries'] == 418 and report['crc'] == 'pass' and report['changed'] == [target]
+          with zipfile.ZipFile('Calculadora-Yefferson-Proyecto.zip') as base, zipfile.ZipFile(p / 'candidate-NO-INSTALAR.zip') as z:
+              assert z.testzip() is None and z.namelist() == base.namelist()
+              assert [n for n in base.namelist() if base.read(n) != z.read(n)] == [target]
+              for name, archive in [('base.js', base), ('candidate.js', z)]:
+                  (p / name).write_bytes(archive.read(target))
           PY
+          node --check "$RUNNER_TEMP/autolab-transfer/candidate.js"
+          node - "$RUNNER_TEMP/autolab-transfer" <<'JS'
+          const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict'), p=process.argv[2];
+          for(const [name,expected] of [['base.js',undefined],['candidate.js','verified']]){
+            const attributes={}, buttonAttributes={};
+            const button={classList:{contains:()=>true},setAttribute:(k,v)=>buttonAttributes[k]=v,removeAttribute:k=>delete buttonAttributes[k]};
+            const nav={querySelectorAll:()=>[button],setAttribute:(k,v)=>attributes[k]=v};
+            const ctx={document:{getElementById:()=>nav},MutationObserver:class{observe(){}}};
+            vm.runInNewContext(fs.readFileSync(p+'/'+name,'utf8'),ctx);
+            assert.equal(attributes['data-autolab-probe'],expected);
+            assert.equal(buttonAttributes['aria-current'],'page');
+          }
+          console.log('Synthetic application source probe and existing accessibility behavior: PASS');
+          JS
+          rm "$RUNNER_TEMP/autolab-transfer/base.js" "$RUNNER_TEMP/autolab-transfer/candidate.js"
       - uses: actions/upload-artifact@v4
         with:
-          name: AutoLab-transfer-probe-NO-INSTALAR
+          name: AutoLab-source-probe-NO-INSTALAR
           path: ${{ runner.temp }}/autolab-transfer/
           retention-days: 1
           if-no-files-found: error

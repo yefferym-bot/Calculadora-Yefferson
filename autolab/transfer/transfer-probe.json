@@ -3,10 +3,10 @@
   "base_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
   "changes": [
     {
-      "path": "tools/test-lab/baseline.md",
-      "before_sha256": "dbf78317892afa57cf21a7f69386686a795ef7dab107927f87f72603e7296594",
-      "after_sha256": "5aaaead6d672d598d0f738acacbd30a05e268472f5eedbb640d9035975304058",
-      "append_utf8": "\n<!-- AutoLab stage 4 isolated transfer probe. Not a release. -->\n"
+      "path": "app/src/main/assets/ui/menu/bottom-nav.js",
+      "before_sha256": "f5aa17f41b8aec66312c407eb6fa81a97f8efd22ecb197d158b37fee90219607",
+      "after_sha256": "41853db5da12dd33cb32d545b9e30a95e440bd5c98be11585c497330d1db21d6",
+      "append_utf8": "\n/* AutoLab isolated test only; never release this candidate. */\n(function(){var n=document.getElementById('bottomNav');if(n)n.setAttribute('data-autolab-probe','verified');})();\n"
     }
   ]
 }
