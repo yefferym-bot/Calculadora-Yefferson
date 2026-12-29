@@ -38,3 +38,6 @@ Muestras debug x86_64: API 29 54/55, API 33 15/28, API 35 9/40 fotogramas janky;
 
 ## Actualización etapa 7
 LAB-165-JANK-DIAGNOSTIC sigue abierto: diagnóstico de informes reproducible, p95 53/150/150 ms, legacy jank separado, ready incluye comprobaciones posteriores al lanzamiento. No causa demostrada ni mejora de rendimiento aplicada; falta análisis semántico de trazas y repetición comparable. Recuperación automática demostrada exclusivamente con fixture sintético, no errores arbitrarios; clasificación de fallos reales adicionales y gate técnico pendientes.
+
+## Actualización etapa 8
+Puerta técnica de calidad validada en rama aislada con evidencia fijada (run 52614172542). Falta integrarla al flujo de nuevos candidatos/entrega y establecer controles de producción autorizados. No se ha configurado como check obligatorio de main; producción permanece bloqueada por política y por falta de certificación ARM, conectividad, datos y diagnóstico de rendimiento. Referencia recuperada exactamente, no declarada versión estable certificada.
