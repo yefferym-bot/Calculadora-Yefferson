@@ -29,10 +29,11 @@
       3,
       4,
       5,
-      6
+      6,
+      7
     ],
     "stage2": "verified_readback_and_diff",
-    "next_stage": 7,
+    "next_stage": 8,
     "stage1_evidence_branch": "autolab/connection-check",
     "stage2_validation": {
       "files": 8,
@@ -276,6 +277,54 @@
           "resume_ready_mean_s": 10.4
         }
       ]
+    },
+    "stage7": "verified_reproducible_diagnosis_and_bounded_synthetic_recovery",
+    "stage7_validation": {
+      "branch": "autolab/diagnosis-check",
+      "commit": "00a67e4422c317fea6a00ded82d09281f3cb924d",
+      "workflow_blob": "88c0532a785b728778c7d3f7858e35cf06bed6c9",
+      "run_id": 52612957059,
+      "job_id": 162807645129,
+      "artifact_id": 18183882590,
+      "ci_status": "success",
+      "artifact_crc": "pass",
+      "artifact_entries": 2,
+      "source_run": 52609551627,
+      "evidence_environments": 4,
+      "trace_sha256_verified": 6,
+      "semantic_trace_analysis": false,
+      "p95_ms": {
+        "api29": 53,
+        "api33": 150,
+        "api35": 150
+      },
+      "legacy_jank_pct": {
+        "api29": null,
+        "api33": 100,
+        "api35": 100
+      },
+      "ready_metric_scope": "post_launch_visual_and_adb_verification",
+      "recovery": {
+        "synthetic_only": true,
+        "initial_failure": "synthetic_wrong_base",
+        "attempts": 2,
+        "corrections": 1,
+        "max_corrections": 3,
+        "policy_tests_passed": 4,
+        "unknown_failure_blocked_test": true,
+        "candidate_sha256": "2991994a5861fcd1d475d226f27a6fc069659f5082b35928724fc3b9781aea78",
+        "original_unchanged": true
+      },
+      "main_unchanged": true,
+      "baseline_unchanged": true,
+      "development_unchanged": true,
+      "product_optimization_applied": false,
+      "autonomous_ai": false,
+      "pending": [
+        "semantic_trace_and_repeatable_performance_diagnosis",
+        "additional_real_failure_rules",
+        "quality_gate_and_persistent_delivery"
+      ]
     }
   },
   "latest_observed_ci": {
@@ -288,7 +337,8 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage7_diagnosis_and_bounded_correction",
+    "stage8_quality_gate_and_recovery",
+    "LAB-165-JANK-DIAGNOSTIC",
     "persist_cleanup_fix_when_authorized",
     "optional_fresh_chat_recovery_test",
     "direct_large_zip_upload_not_verified_use_incremental_for_supported_changes"
