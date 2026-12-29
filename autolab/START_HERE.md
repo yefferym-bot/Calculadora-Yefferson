@@ -32,3 +32,5 @@ Nueve etapas demostradas en alcance experimental. Run final 52615643614, 8/8 tra
 
 ## Complemento de producción en curso
 El usuario solicitó etapas 10, 11 y 12. Leer PRODUCTION_BRIDGE.md, consultar run 52619974083 y verificar ensayo Release antes de avanzar. No utilizar firma permanente ni fusionar main sin autorización específica. El conector no expone workflow_dispatch. Las etapas 10–12 se registran separadamente en PROJECT_STATE.json.
+
+Etapa 10 cerrada en alcance de ensayo Release ARM32/64: run 52619974083, artefacto 18187588160. Siguiente etapa 11. Leer PRODUCTION_BRIDGE.md; no instalar APK descartable ni usar firma permanente sin autorización específica.
