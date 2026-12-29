@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           D="$RUNNER_TEMP/autolab-build"
-          mkdir -p "$D" "$RUNNER_TEMP/autolab-src"
+          mkdir -p "$D" "$RUNNER_TEMP/truchapp-lab-src"
           python3 autolab/transfer/apply_zip_patch.py Calculadora-Yefferson-Proyecto.zip autolab/transfer/transfer-probe.json "$D/candidate-NO-INSTALAR.zip" | tee "$D/transfer.json"
           python3 - "$D" <<'PY'
           import hashlib, json, pathlib, subprocess, sys, zipfile
@@ -46,7 +46,7 @@ jobs:
               target = 'app/src/main/assets/ui/menu/bottom-nav.js'
               assert b'data-autolab-probe' in z.read(target)
               report['candidate_js_sha256'] = hashlib.sha256(z.read(target)).hexdigest()
-              z.extractall(pathlib.Path(d.parent) / 'autolab-src')
+              z.extractall(pathlib.Path(d.parent) / 'truchapp-lab-src')
           report['wrong_base_rejected'] = True
           report['commit'] = __import__('os').environ['GITHUB_SHA']
           (d / 'transfer.json').write_text(json.dumps(report, indent=2) + '\n')
@@ -75,7 +75,7 @@ jobs:
         run: |
           set -euo pipefail
           D="$RUNNER_TEMP/autolab-build"
-          cd "$RUNNER_TEMP/autolab-src"
+          cd "$RUNNER_TEMP/truchapp-lab-src"
           python3 tools/test-lab/android/prepare.py "$PWD"
           keytool -genkeypair -keystore "$RUNNER_TEMP/autolab-disposable.jks" -storetype JKS -storepass android -keypass android -alias labonly -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=Disposable CI'
           export KEYSTORE_FILE="$RUNNER_TEMP/autolab-disposable.jks" KEYSTORE_PASSWORD=android KEY_ALIAS=labonly KEY_PASSWORD=android
