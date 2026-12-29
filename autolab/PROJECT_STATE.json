@@ -373,7 +373,7 @@
       "workflow_blob": "4e53cbb351dcb5f27fa85b0399e02343ab8aba53",
       "run_id": 52615643614,
       "build_job_id": 162816863015,
-      "ci_status": "in_progress",
+      "ci_status": "build_browser_success_android_running",
       "trigger_verified": true,
       "gate_same_run_required": true,
       "synthetic_candidate_only": true,
@@ -397,7 +397,21 @@
         "retrieve_and_verify_delivery_artifact",
         "generalize_for_authorized_product_changes",
         "physical_and_release_validation"
-      ]
+      ],
+      "build_artifact_id": 18184082859,
+      "browser_artifact_id": 18185950776,
+      "apk_sha256": "c6a49b6b00cd7232d717181a16578809a39a3398e59b2593206a4b210d798478",
+      "candidate_sha256": "2991994a5861fcd1d475d226f27a6fc069659f5082b35928724fc3b9781aea78",
+      "build_and_browser_local_verification": "pass",
+      "browser_cases": 13,
+      "browser_page_errors": 0,
+      "job_ids": {
+        "build": 162816863015,
+        "browser": 162818472027,
+        "api29": 162818472156,
+        "api33": 162818472113,
+        "api35": 162818472122
+      }
     }
   },
   "latest_observed_ci": {
