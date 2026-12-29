@@ -56,6 +56,24 @@
       "baseline_protected": true,
       "baseline_rule_evidence": "user_screenshot_and_branch_list",
       "baseline_detail_api": "not_individually_verified"
+    },
+    "stage4": "partial_patch_reconstruction_verified_full_binary_upload_failed",
+    "stage4_validation": {
+      "branch": "autolab/transfer-check",
+      "commit": "1544030b6b865450296df01182f61255232afafa",
+      "run_id": 52605091744,
+      "artifact_id": 18178683955,
+      "entries": 418,
+      "crc": "pass",
+      "candidate_sha256": "2349f09a22db2302e8c17318bc61aab5230c8706dd5374ed84805aacfcb3e3e8",
+      "direct_upload": "h2 protocol error",
+      "changed": [
+        "tools/test-lab/baseline.md"
+      ],
+      "pending": [
+        "validate_real_source_change",
+        "validate_candidate_publication"
+      ]
     }
   },
   "latest_observed_ci": {
