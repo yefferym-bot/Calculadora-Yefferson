@@ -16,3 +16,5 @@ Etapa 3: consultar VERSION_CONTROL.md; aislamiento y restauración verificados, 
 Etapa 4 completada mediante transferencia incremental y reconstrucción cloud verificada. Consultar TRANSFER.md. Siguiente: etapa 5 (compilación automática aislada). Subida directa de ZIP grande no verificada.
 
 Estado al cierre de etapa 5: compilación automática aislada y recuperación del APK verificadas (run 52607610203). Siguiente: etapa 6, laboratorio integral del mismo candidato. No confundir éxito de build con pruebas Android aprobadas ni release. Consultar PROJECT_STATE.json y CHANGELOG.md.
+
+Etapa 6: consultar autolab/LAB_INTEGRATION.md, ejecución 52609551627, recuperar resultados Android y Chromium y contrastar identidad del candidato. Pruebas locales aprobadas, CI en curso al registrar. No confundir implementación con validación integral.
