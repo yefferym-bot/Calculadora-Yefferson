@@ -37,7 +37,7 @@
       "fresh_chat_test": "pending_user_in_new_chat",
       "validated_base": "19c412c82c21fd99b54f2eb0749eca40a18f076c"
     },
-    "stage3": "partial_isolation_and_recovery_verified_protection_pending",
+    "stage3": "partial_main_protected_recovery_verified_baseline_protection_pending",
     "stage3_validation": {
       "baseline_branch": "autolab/baseline-165",
       "development_branch": "autolab/development",
@@ -47,9 +47,12 @@
       "recovery_commit": "c8f34387dbb9c87f9189c61b2a7106838b7c3e6d",
       "identical_tree": "ee34d9ac0128ed60c98e6898da9b3141cda9aec5",
       "main_unchanged": true,
-      "main_protected": false,
+      "main_protected": true,
       "rulesets_count": 0,
-      "technical_protection": "pending"
+      "technical_protection": "main_verified_baseline_pending",
+      "main_protection_detail_api": "403",
+      "main_rule_settings_evidence": "user_screenshot",
+      "baseline_protected": false
     }
   },
   "latest_observed_ci": {
@@ -62,7 +65,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage3_enable_and_verify_branch_protection",
+    "stage3_protect_baseline_branch",
     "resolve_LAB-165-API29-CLEANUP_separately",
     "validate_zip_upload_and_ci_trigger_in_later_stages",
     "optional_fresh_chat_recovery_test"
