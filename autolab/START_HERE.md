@@ -24,3 +24,5 @@ Cierre etapa 6: run 52609551627 con cinco jobs aprobados, cuatro entornos y arte
 Cierre etapa 7: run 52612957059 exitoso, diagnóstico de evidencia y recuperación sintética acotada verificados. Consultar DIAGNOSIS.md. Siguiente etapa 8, control de calidad y recuperación. No atribuir causas de jank ni prometer IA autónoma.
 
 Cierre etapa 8: run 52614172542 exitoso, puerta técnica aislada y recuperación de referencia verificadas. Consultar QUALITY_GATE_VALIDATION.md y QUALITY_GATE.json; no confundir aprobación de laboratorio con producción. Siguiente etapa 9: entrega y panel, conectar gate a nuevos candidatos. No publicar ni fusionar sin autorización.
+
+Etapa 9 en curso: consultar [DASHBOARD.md](DASHBOARD.md), DELIVERY.md y run 52615643614; verificar resultado completo y paquete de entrega antes de cerrar. El flujo solo autoriza el candidato sintético. Mantener aprobación humana, no usar debug en producción.
