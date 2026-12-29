@@ -27,10 +27,11 @@
       1,
       2,
       3,
-      4
+      4,
+      5
     ],
     "stage2": "verified_readback_and_diff",
-    "next_stage": 5,
+    "next_stage": 6,
     "stage1_evidence_branch": "autolab/connection-check",
     "stage2_validation": {
       "files": 8,
@@ -107,7 +108,7 @@
         "publication": "temporary_artifact_only"
       }
     },
-    "stage5": "automatic_trigger_verified_first_failure_diagnosed_corrected_run_pending",
+    "stage5": "verified_automatic_isolated_debug_build_and_artifact_roundtrip",
     "stage5_validation": {
       "branch": "autolab/build-check",
       "commit": "c9da04d13a3dba17300d78bc21eeb93e5e3fbcc2",
@@ -117,14 +118,14 @@
       "event": "push",
       "trigger_verified": true,
       "reconstruction_and_wrong_base_rejection": "success",
-      "build_status": "in_progress",
+      "build_status": "success",
       "production_secrets_referenced": false,
       "concurrency_policy": "cancel_in_progress",
       "pending": [
-        "build_result",
-        "apk_candidate_identity",
-        "artifact_recovery",
-        "negative_build_and_integration"
+        "verify_concurrency_if_needed",
+        "integrate_same_candidate_into_android_web_lab",
+        "persistent_development_delivery",
+        "real_product_changes_and_release_validation"
       ],
       "first_run": {
         "commit": "cc000c6700e8035ab0e3be886e5ade46c923684d",
@@ -137,7 +138,31 @@
       "main_unchanged": true,
       "baseline_unchanged": true,
       "development_unchanged": true,
-      "correction": "use required temporary path; retain prepare.py safety check"
+      "correction": "use required temporary path; retain prepare.py safety check",
+      "artifact_id": 18180957335,
+      "artifact_download_verified": true,
+      "outer_crc": "pass",
+      "artifact_entries": 6,
+      "gradle_duration_seconds": 82,
+      "candidate_sha256": "2991994a5861fcd1d475d226f27a6fc069659f5082b35928724fc3b9781aea78",
+      "candidate_bytes": 5253105,
+      "candidate_entries": 418,
+      "apk_sha256": "3e4506219713c973e101480304e03fbf62b15490bd8e5298b03469b660e51b5c",
+      "apk_bytes": 23335288,
+      "apk_crc": "pass",
+      "apk_entries": 255,
+      "apk_abis": [
+        "x86_64"
+      ],
+      "candidate_js_byte_match": true,
+      "signature_ci": {
+        "v1": true,
+        "v2": true,
+        "meta_inf_warnings": true
+      },
+      "release": false,
+      "wrong_base_rejected": true,
+      "concurrency_tested": false
     }
   },
   "latest_observed_ci": {
@@ -150,7 +175,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage5_automatic_build_from_verified_candidate",
+    "stage6_integrate_lab_with_verified_candidate",
     "resolve_LAB-165-API29-CLEANUP_separately",
     "optional_fresh_chat_recovery_test",
     "direct_large_zip_upload_not_verified_use_incremental_for_supported_changes"
@@ -166,5 +191,10 @@
     "run_id": 52606463932,
     "conclusion": "success",
     "scope": "synthetic_source_transfer_not_android_build"
+  },
+  "latest_build_ci": {
+    "run_id": 52607610203,
+    "conclusion": "success",
+    "scope": "isolated_debug_build_not_android_execution_or_release"
   }
 }
