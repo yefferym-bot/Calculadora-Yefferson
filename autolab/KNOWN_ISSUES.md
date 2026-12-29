@@ -21,3 +21,6 @@ Subida directa del ZIP completo por create_blob falló con error de protocolo h2
 Flujo incremental verificado en GitHub Actions; subida directa de ZIP grande falló por conexión y no se necesita para cambios existentes de tamaño admitido. Añadir/eliminar/renombrar entradas y cambios grandes requieren ampliar y probar el método. Consultar TRANSFER.md. El resultado Android de ejecución 10 no cambia.
 
 Actualización etapa 4: transferencia sintética de código real JS aprobada localmente y en GitHub Actions (run 52606463932), candidato publicado como artefacto temporal y recuperado byte a byte. Sigue pendiente integrar el candidato a compilación y publicación persistente en desarrollo (etapa 5), probar mejoras reales y soportar altas/bajas o archivos grandes según necesidad. No se ha validado subida directa de ZIP completo.
+
+## AutoLab etapa 5
+Primera ejecución automática 52607359052: prepare.py rechazó directorio temporal incorrecto. Corrección de ruta aplicada en c9da04d13a3dba17300d78bc21eeb93e5e3fbcc2, sin desactivar la protección. Revalidación pendiente. No se ha verificado APK de esta etapa.
