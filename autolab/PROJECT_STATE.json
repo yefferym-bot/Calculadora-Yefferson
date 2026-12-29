@@ -163,6 +163,38 @@
       "release": false,
       "wrong_base_rejected": true,
       "concurrency_tested": false
+    },
+    "stage6": "integrated_lab_implemented_local_checks_passed_ci_running",
+    "stage6_validation": {
+      "branch": "autolab/lab-check",
+      "commit": "a22eec2bbdc68110f4b7fb0d3a5933fae98146d4",
+      "workflow_blob": "760c12a3a71bfcc939b29f8a8ceaca7a874b9e71",
+      "run_id": 52609551627,
+      "job_id": 162795950817,
+      "ci_status": "in_progress",
+      "trigger_verified": true,
+      "source_candidate_sha256": "2991994a5861fcd1d475d226f27a6fc069659f5082b35928724fc3b9781aea78",
+      "same_run_artifact_for_all_jobs": true,
+      "apis": [
+        29,
+        33,
+        35
+      ],
+      "browser": "Chromium",
+      "cleanup_patch_scope": "temporary_harness_only",
+      "local_performance_tests": 17,
+      "local_cleanup_tests": 6,
+      "local_identity_verifier": "pass",
+      "local_wrong_commit_rejected": true,
+      "main_unchanged": true,
+      "baseline_unchanged": true,
+      "release": false,
+      "pending": [
+        "build_result",
+        "browser_and_android_reports",
+        "api29_perfetto_cleanup",
+        "verify_same_run_artifact_identity"
+      ]
     }
   },
   "latest_observed_ci": {
@@ -175,7 +207,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage6_integrate_lab_with_verified_candidate",
+    "stage6_recover_and_verify_integrated_ci",
     "resolve_LAB-165-API29-CLEANUP_separately",
     "optional_fresh_chat_recovery_test",
     "direct_large_zip_upload_not_verified_use_incremental_for_supported_changes"
