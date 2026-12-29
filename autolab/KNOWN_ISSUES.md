@@ -13,3 +13,6 @@ ARM físico, conectividad local multiusuario, datos reales y recuperación integ
 
 ## AUTOLAB-BRANCH-PROTECTION (cerrado en alcance etapa 3)
 Etapa 3: main protected:true tras configuración del usuario. API de detalle devuelve 403. Baseline-165 protected:true tras creación de regla por el usuario; opciones individuales no comprobadas por API. La conexión no escribe configuraciones de protección. Ramas y recuperación verificadas. Ver VERSION_CONTROL.md. No se ha cambiado la visibilidad ni los permisos.
+
+## Etapa 4 — transferencia
+Subida directa del ZIP completo por create_blob falló con error de protocolo h2. Rama autolab/transfer-check contiene alternativa de reconstrucción por parche; ejecución 52605091744 exitosa. Pendiente validar transferencia de un cambio real de código y entrega/actualización del ZIP candidato en rama de desarrollo. No afirmar subida binaria completa verificada.
