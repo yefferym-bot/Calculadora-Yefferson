@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "updated_date": "2026-12-29",
+  "repository": "yefferym-bot/Calculadora-Yefferson",
+  "memory_branch": "autolab/project-memory",
+  "production_branch": "main",
+  "baseline": {
+    "main_commit": "19c412c82c21fd99b54f2eb0749eca40a18f076c",
+    "source_path": "Calculadora-Yefferson-Proyecto.zip",
+    "source_git_blob": "2eb31b3dbb357b0b285410e474d3e0b0da845c8a",
+    "source_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
+    "source_zip_entries": 418,
+    "source_zip_integrity": "pass",
+    "version_code": 161,
+    "version_name": "4.16.99",
+    "android_lab_revision": 165,
+    "workflow_path": ".github/workflows/truchapp-test-lab.yml",
+    "workflow_git_blob": "213bde627b4e990a6408b54617bdbc7478c4e3d9",
+    "workflow_uploaded_sha256": "2439d8408c27a2d835cef32b3796ac865abc0607ebc122c1a7f4318008d82ab9",
+    "workflow_trigger": "manual",
+    "release_status": "not_certified_by_run_10"
+  },
+  "autolab": {
+    "version": "2.0",
+    "total_stages": 9,
+    "completed": [
+      1
+    ],
+    "stage2": "documents_written_pending_readback_and_diff",
+    "next_stage": 3,
+    "stage1_evidence_branch": "autolab/connection-check"
+  },
+  "latest_observed_ci": {
+    "run_id": 52588442247,
+    "run_number": 10,
+    "status": "failure",
+    "jobs_passed": 4,
+    "jobs_total": 5,
+    "failed_api": 29,
+    "issue": "LAB-165-API29-CLEANUP"
+  },
+  "pending": [
+    "verify_stage2_readback_and_diff",
+    "stage3_version_control_and_security",
+    "resolve_LAB-165-API29-CLEANUP_separately",
+    "validate_zip_upload_and_ci_trigger_in_later_stages"
+  ],
+  "limits": {
+    "repository_public": true,
+    "additional_paid_infrastructure_authorized": false,
+    "main_merge_requires_user_approval": true,
+    "background_ai_available_in_temporary_chat": false
+  },
+  "entrypoint": "autolab/START_HERE.md"
+}
