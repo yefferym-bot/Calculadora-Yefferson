@@ -473,7 +473,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage10_verify_clean_reference_release_rehearsal",
+    "stage11_verify_production_certificate_and_authorize_exact_release",
     "adapt_pipeline_to_real_authorized_product_change",
     "physical_ARM_multidevice_data_and_release_validation",
     "LAB-165-JANK-DIAGNOSTIC",
@@ -518,15 +518,17 @@
       11,
       12
     ],
-    "completed": [],
-    "next_stage": 10,
-    "status": "stage10_release_rehearsal_running",
+    "completed": [
+      10
+    ],
+    "next_stage": 11,
+    "status": "stage10_rehearsal_verified_stage11_pending",
     "stage10": {
       "branch": "autolab/release-check",
       "commit": "bb6cb760c72865828d2d6e863048d53ec1ce44c2",
       "run_id": 52619974083,
       "build_job_id": 162831713604,
-      "ci_status": "build_success_lab_running",
+      "ci_status": "success",
       "reference_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
       "reference_only": true,
       "clean_source_marker_absent": true,
@@ -539,11 +541,7 @@
       "main_unchanged": true,
       "baseline_unchanged": true,
       "development_unchanged": true,
-      "pending": [
-        "complete_lab",
-        "verify_gate",
-        "verify_ARM_release_rehearsal_artifact"
-      ],
+      "pending": [],
       "build_artifact_id": 18186696394,
       "build_artifact_local_verification": "pass",
       "candidate_byte_equal_original": true,
@@ -557,8 +555,46 @@
         "api29": 162832688147,
         "browser": 162832688166,
         "api35": 162832688168,
-        "api33": 162832688220
-      }
+        "api33": 162832688220,
+        "gate": 162838819602,
+        "release": 162839104373
+      },
+      "jobs_passed": 7,
+      "jobs_total": 7,
+      "gate_artifact_id": 18185164785,
+      "release_artifact_id": 18187588160,
+      "release_artifact_entries": 7,
+      "release_artifact_crc": "pass",
+      "release_apk_sha256": "c15efff21d9f0103b1466f76b06cd11ac281af66f0dcbd3d6c453eedba4cad76",
+      "release_apk_bytes": 17531815,
+      "release_apk_entries": 252,
+      "release_apk_crc": "pass",
+      "abis": [
+        "armeabi-v7a",
+        "arm64-v8a"
+      ],
+      "elf_verified_locally": true,
+      "application_id": "com.yefferson.calculadora",
+      "version_code": 161,
+      "version_name": "4.16.99",
+      "min_sdk": 23,
+      "target_sdk": 35,
+      "debuggable": false,
+      "disposable_certificate_sha256": "66a01036b0f93e8d076146035a44fe4b303f9d04a1d5a7d920d8c3245e67bc32",
+      "signature_ci": {
+        "v1": true,
+        "v2": true,
+        "meta_inf_warnings": true
+      },
+      "production_signature": false,
+      "release_allowed": false,
+      "gate_negative_tests": 6,
+      "authorization_negative_tests": 4,
+      "environments": 4,
+      "interactions": 52,
+      "trace_checks_ci": 6,
+      "source_and_gate_chain_local": "pass",
+      "clean_js_and_storage_boot_verified": true
     },
     "stage11": {
       "status": "pending",
