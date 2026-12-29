@@ -171,7 +171,7 @@
       "workflow_blob": "760c12a3a71bfcc939b29f8a8ceaca7a874b9e71",
       "run_id": 52609551627,
       "job_id": 162795950817,
-      "ci_status": "build_success_lab_jobs_in_progress",
+      "ci_status": "build_and_browser_success_android_in_progress",
       "trigger_verified": true,
       "source_candidate_sha256": "2991994a5861fcd1d475d226f27a6fc069659f5082b35928724fc3b9781aea78",
       "same_run_artifact_for_all_jobs": true,
@@ -190,9 +190,9 @@
       "baseline_unchanged": true,
       "release": false,
       "pending": [
-        "browser_and_android_reports",
+        "android_reports",
         "api29_perfetto_cleanup",
-        "verify_same_run_report_identity"
+        "verify_android_report_identity"
       ],
       "build_status": "success",
       "build_artifact_id": 18182821672,
@@ -204,6 +204,23 @@
         "api33": 162796991214,
         "api35": 162796991161,
         "chromium": 162796991187
+      },
+      "browser_result": {
+        "status": "passed",
+        "artifact_id": 18183505121,
+        "artifact_entries": 34,
+        "crc": "pass",
+        "cases_passed": 13,
+        "verifier_tests_passed": 12,
+        "page_errors": 0,
+        "blocked_external_requests": 0,
+        "chromium": "143.0.7499.4",
+        "candidate_identity": "match"
+      },
+      "android_preflight": {
+        "api29": "success",
+        "api33": "success",
+        "api35": "success"
       }
     }
   },
