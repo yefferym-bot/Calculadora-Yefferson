@@ -23,4 +23,7 @@ Flujo incremental verificado en GitHub Actions; subida directa de ZIP grande fal
 Actualización etapa 4: transferencia sintética de código real JS aprobada localmente y en GitHub Actions (run 52606463932), candidato publicado como artefacto temporal y recuperado byte a byte. Sigue pendiente integrar el candidato a compilación y publicación persistente en desarrollo (etapa 5), probar mejoras reales y soportar altas/bajas o archivos grandes según necesidad. No se ha validado subida directa de ZIP completo.
 
 ## AutoLab etapa 5
-Primera ejecución automática 52607359052: prepare.py rechazó directorio temporal incorrecto. Corrección de ruta aplicada en c9da04d13a3dba17300d78bc21eeb93e5e3fbcc2, sin desactivar la protección. Revalidación pendiente. No se ha verificado APK de esta etapa.
+Primera ejecución automática 52607359052: prepare.py rechazó directorio temporal incorrecto. Corrección de ruta aplicada en c9da04d13a3dba17300d78bc21eeb93e5e3fbcc2, sin desactivar la protección. Revalidación exitosa en run 52607610203. APK debug recuperado y verificado byte a byte contra el reporte y el JS candidato. Problema de ruta cerrado.
+
+## Pendientes tras etapa 5
+Compilación automática aislada aprobada. Pendientes: prueba de cancelación de ejecuciones concurrentes, integración del mismo candidato al laboratorio Android/web (etapa 6), publicación persistente y entrega controlada (etapas posteriores), compatibilidad ARM y pruebas en teléfono real. El APK x86_64 debug es exclusivamente experimental; no se aprobó una versión de producción. Firma apksigner v1/v2 verificada en CI con advertencias META-INF.
