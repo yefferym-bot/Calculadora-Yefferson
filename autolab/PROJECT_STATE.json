@@ -171,7 +171,7 @@
       "workflow_blob": "760c12a3a71bfcc939b29f8a8ceaca7a874b9e71",
       "run_id": 52609551627,
       "job_id": 162795950817,
-      "ci_status": "in_progress",
+      "ci_status": "build_success_lab_jobs_in_progress",
       "trigger_verified": true,
       "source_candidate_sha256": "2991994a5861fcd1d475d226f27a6fc069659f5082b35928724fc3b9781aea78",
       "same_run_artifact_for_all_jobs": true,
@@ -190,11 +190,21 @@
       "baseline_unchanged": true,
       "release": false,
       "pending": [
-        "build_result",
         "browser_and_android_reports",
         "api29_perfetto_cleanup",
-        "verify_same_run_artifact_identity"
-      ]
+        "verify_same_run_report_identity"
+      ],
+      "build_status": "success",
+      "build_artifact_id": 18182821672,
+      "build_artifact_local_verification": "pass",
+      "apk_sha256": "ab8e2530b036932273c27da15eb9a650007c15dd37d9b3c57a37729e146290ee",
+      "apk_bytes": 23335287,
+      "job_ids": {
+        "api29": 162796991250,
+        "api33": 162796991214,
+        "api35": 162796991161,
+        "chromium": 162796991187
+      }
     }
   },
   "latest_observed_ci": {
