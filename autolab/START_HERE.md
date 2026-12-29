@@ -26,3 +26,6 @@ Cierre etapa 7: run 52612957059 exitoso, diagnóstico de evidencia y recuperaci�
 Cierre etapa 8: run 52614172542 exitoso, puerta técnica aislada y recuperación de referencia verificadas. Consultar QUALITY_GATE_VALIDATION.md y QUALITY_GATE.json; no confundir aprobación de laboratorio con producción. Siguiente etapa 9: entrega y panel, conectar gate a nuevos candidatos. No publicar ni fusionar sin autorización.
 
 Etapa 9 en curso: consultar [DASHBOARD.md](DASHBOARD.md), DELIVERY.md y run 52615643614; verificar resultado completo y paquete de entrega antes de cerrar. El flujo solo autoriza el candidato sintético. Mantener aprobación humana, no usar debug en producción.
+
+## Cierre del piloto AutoLab 2.0
+Nueve etapas demostradas en alcance experimental. Run final 52615643614, 8/8 trabajos aprobados y artefacto 18186221628 verificado. Abrir DASHBOARD.md, DELIVERY.md y PROJECT_STATE.json para recuperar el estado. Próximo trabajo: adaptar el flujo a una modificación real autorizada, revisar base y manifiesto y verificar los resultados; no usar el APK debug de laboratorio en producción. No hay agente autónomo ni entrega productiva certificada. Main y baseline intactas.
