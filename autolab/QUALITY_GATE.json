@@ -18,5 +18,11 @@
   "allow_paid_services": false,
   "allow_test_expectation_weakening": false,
   "production_debug_artifacts_allowed": false,
-  "notes": "Política documental, no comprobación automática ni protección técnica. Implementación prevista en etapas 3 y 8."
+  "notes": "Política documental, no comprobación automática ni protección técnica. Implementación prevista en etapas 3 y 8.",
+  "branch_protection": {
+    "main_observed_protected": false,
+    "rulesets_observed": 0,
+    "status": "pending_manual_configuration_and_verification",
+    "policy_document": "autolab/VERSION_CONTROL.md"
+  }
 }
