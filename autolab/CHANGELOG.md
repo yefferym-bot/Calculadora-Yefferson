@@ -10,3 +10,8 @@
 - Rama autolab/project-memory: crear memoria documental pública sin secretos ni cambios de aplicación. Validar relectura de archivos y comparación de ramas antes de declarar completada. La memoria no modifica el versionCode, revisión Android ni el estado CI.
 
 - Verificación: ocho archivos recuperados desde GitHub, tres JSON válidos, coherencia de la ejecución 10 y comparación contra main: exclusivamente ocho archivos nuevos en autolab/. Etapa 2 completada documentalmente; falta probar recuperación en un chat nuevo real. Siguiente: etapa 3.
+
+## AutoLab etapa 3 (parcial)
+- Ramas autolab/baseline-165, autolab/development y autolab/recovery-check creadas desde 19c412c82c21fd99b54f2eb0749eca40a18f076c. ZIP y ambos workflows coinciden con base.
+- Simulación y reversión de cambio documental; mismo árbol Git ee34d9ac0128ed60c98e6898da9b3141cda9aec5. main intacta, sin cambios de aplicación. Evidencias y procedimiento en VERSION_CONTROL.md.
+- GET confirma main protected:false y lista de rulesets vacía. Pendiente activación manual y verificación. No declarar etapa 3 completa ni release certificado.
