@@ -1,0 +1,123 @@
+name: TruchApp Test Lab - Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar copia aislada (ZIP o fuentes)
+        shell: bash
+        run: |
+          set -euo pipefail
+          LAB="$RUNNER_TEMP/truchapp-lab-src"
+          mkdir "$LAB"
+          if [[ -f Calculadora-Yefferson-Proyecto.zip ]]; then
+            unzip -q Calculadora-Yefferson-Proyecto.zip -d "$LAB"
+            sha256sum Calculadora-Yefferson-Proyecto.zip > "$RUNNER_TEMP/source-id.txt"
+          else
+            git archive HEAD | tar -xf - -C "$LAB"
+            git rev-parse HEAD > "$RUNNER_TEMP/source-id.txt"
+          fi
+          test -f "$LAB/settings.gradle"
+          python3 "$LAB/tools/test-lab/android/selftest.py"
+          python3 "$LAB/tools/test-lab/android/prepare.py" "$LAB"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Instalar SDK y NDK
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Compilar APK debug exclusivo del laboratorio
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/truchapp-lab-src"
+          # El Gradle existente exige configurar release incluso al solicitar debug.
+          # Firma descartable, nunca los secretos de producción.
+          keytool -genkeypair -keystore "$RUNNER_TEMP/lab-only.jks" -storetype JKS -storepass android -keypass android -alias labonly -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=Disposable CI'
+          export KEYSTORE_FILE="$RUNNER_TEMP/lab-only.jks" KEYSTORE_PASSWORD=android KEY_ALIAS=labonly KEY_PASSWORD=android
+          mkdir -p "$RUNNER_TEMP/lab-build"
+          gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/lab-build/gradle.log"
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          cp "$APK" "$RUNNER_TEMP/lab-build/TruchApp-LAB-x86_64-debug.apk"
+          cp tools/test-lab/android/smoke.py "$RUNNER_TEMP/lab-build/"
+          cp "$RUNNER_TEMP/source-id.txt" "$RUNNER_TEMP/lab-build/"
+          sha256sum "$APK" > "$RUNNER_TEMP/lab-build/apk-sha256.txt"
+      - name: Retirar clave temporal
+        if: always()
+        run: rm -f "$RUNNER_TEMP/lab-only.jks"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TruchApp-LAB-build-NO-INSTALAR
+          path: ${{ runner.temp }}/lab-build/
+          retention-days: 7
+          if-no-files-found: warn
+
+  android-smoke:
+    needs: build-lab
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 29
+            ram: 2048M
+          - api: 33
+            ram: 3072M
+          - api: 35
+            ram: 4096M
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: TruchApp-LAB-build-NO-INSTALAR
+          path: lab-build
+      - name: Habilitar aceleración KVM
+        shell: bash
+        run: |
+          test -c /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          test -r /dev/kvm && test -w /dev/kvm
+      - name: Crear carpeta de resultados
+        run: mkdir -p lab-results
+      - name: Ejecutar Android real virtualizado
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          cores: 2
+          ram-size: ${{ matrix.ram }}
+          emulator-boot-timeout: 600
+          disable-linux-hw-accel: false
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 lab-build/smoke.py --apk lab-build/TruchApp-LAB-x86_64-debug.apk --out lab-results --api ${{ matrix.api }}
+      - name: Guardar evidencias aunque falle la prueba
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TruchApp-LAB-Android-API-${{ matrix.api }}
+          path: lab-results/
+          retention-days: 7
+          if-no-files-found: warn
