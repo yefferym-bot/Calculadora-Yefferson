@@ -12,7 +12,7 @@
 ## Consultar desde el celular
 | Área | Estado registrado | Abrir |
 |---|---|---|
-| Flujo completo de entrega | En ejecución | [Ejecución 52615643614](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52615643614) |
+| Flujo completo de entrega | Compilación y Chromium aprobados; Android en ejecución al consultar | [Ejecución 52615643614](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52615643614) |
 | Compilación aislada etapa 5 | Aprobada | [Ejecución 52607610203](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52607610203) |
 | Laboratorio integral etapa 6 | 4 entornos aprobados | [Ejecución 52609551627](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52609551627) |
 | Diagnóstico etapa 7 | Aprobado en prueba controlada | [Ejecución 52612957059](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52612957059) |
