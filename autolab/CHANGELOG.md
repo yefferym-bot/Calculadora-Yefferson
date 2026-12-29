@@ -17,3 +17,5 @@
 - GET confirma main protected:false y lista de rulesets vacía. Pendiente activación manual y verificación. No declarar etapa 3 completa ni release certificado.
 
 - Usuario creó regla clásica para main; API confirma protected:true, commit original sin cambios. Detalle de regla API devuelve 403; ajustes observados en captura. Baseline-165 aún no protegida; falta regla de solo lectura.
+
+- Cierre etapa 3: usuario creó regla de autolab/baseline-165; listado de ramas confirma protected:true para main y baseline-165, ambas en 19c412c82c21fd99b54f2eb0749eca40a18f076c. Development disponible sin cambios. Detalles individuales de protección no comprobados por API. Siguiente etapa: 4, transferencia automática.
