@@ -7,7 +7,7 @@
 | 4 Transferencia automática | Completada en alcance incremental: reconstrucción cloud y descarga verificados | Validar subida de ZIP completo o flujo fuente, SHA-256, integridad |
 | 5 Compilación automática | Completada en alcance de prueba aislada: disparo, build debug, identidad APK y recuperación verificados | Compilación automática desde candidato verificado |
 | 6 Laboratorio integral | Completada: build, Android 29/33/35 y Chromium aprobados; evidencias recuperadas | Validación integrada del mismo candidato, métricas diagnósticas |
-| 7 Diagnóstico y correcciones | Pendiente | Error controlado, análisis, corrección y reintento limitado |
+| 7 Diagnóstico y correcciones | Completada en alcance de diagnóstico reproducible y recuperación sintética acotada | Error controlado, corrección y reintento verificados |
 | 8 Calidad y recuperación | Pendiente | Gate bloquea fallos, restaura versión estable sin cambios no autorizados |
 | 9 Entrega y panel | Pendiente | Ciclo completo, APK/ZIP/informe y panel desde celular |
 No confundir con plan previo del laboratorio Android de siete etapas: la etapa 3 de interacciones y etapa 4 de rendimiento requieren consolidación. Revisión 165 de ese laboratorio es independiente de AutoLab.
@@ -15,3 +15,5 @@ No confundir con plan previo del laboratorio Android de siete etapas: la etapa 3
 Etapa 4: prueba adicional de transferencia de fuente JS aprobada en GitHub y descarga exacta del candidato experimental. Etapa 5: conectar candidato verificado a compilación debug automática; no publicar ni fusionar en main sin pruebas y autorización.
 
 Etapa 7: diagnosticar señales de jank y tiempos de disponibilidad; validar correcciones limitadas, sin rebajar pruebas. Ver LAB_INTEGRATION.md.
+
+Etapa 8: implementar gate técnico y recuperación con evidencia; mantener bloqueo de errores desconocidos. Ver DIAGNOSIS.md.
