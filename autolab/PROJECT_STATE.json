@@ -365,6 +365,39 @@
         "persistent_delivery_and_panel",
         "production_authorization_and_physical_validation"
       ]
+    },
+    "stage9": "integrated_delivery_implemented_local_packaging_fixture_passed_ci_running",
+    "stage9_validation": {
+      "branch": "autolab/delivery-check",
+      "commit": "4bc4b30c78515651f7d1c0f6fc10cb9366cf3d67",
+      "workflow_blob": "4e53cbb351dcb5f27fa85b0399e02343ab8aba53",
+      "run_id": 52615643614,
+      "build_job_id": 162816863015,
+      "ci_status": "in_progress",
+      "trigger_verified": true,
+      "gate_same_run_required": true,
+      "synthetic_candidate_only": true,
+      "local_packaging_fixture": {
+        "stale_gate_rejected": true,
+        "negative_tests": 4,
+        "files": 16,
+        "hashes_verified": 15,
+        "missing_approval_blocked_before_output": true,
+        "not_live_ci_approval": true
+      },
+      "dashboard": "autolab/DASHBOARD.md",
+      "documentation": "autolab/DELIVERY.md",
+      "delivery_retention_days": 7,
+      "main_unchanged": true,
+      "baseline_unchanged": true,
+      "development_unchanged": true,
+      "release_allowed": false,
+      "pending": [
+        "verify_complete_run",
+        "retrieve_and_verify_delivery_artifact",
+        "generalize_for_authorized_product_changes",
+        "physical_and_release_validation"
+      ]
     }
   },
   "latest_observed_ci": {
@@ -377,7 +410,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage9_delivery_and_panel_with_candidate_gate",
+    "stage9_verify_same_run_ci_delivery",
     "LAB-165-JANK-DIAGNOSTIC",
     "persist_cleanup_fix_when_authorized",
     "optional_fresh_chat_recovery_test",
