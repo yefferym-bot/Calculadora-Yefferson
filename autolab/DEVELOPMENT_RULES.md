@@ -8,3 +8,5 @@
 - Conservar entregables: APK de producción solo por build firmado autorizado, ZIP fuente si corresponde, evidencia y resultado. Los artefactos debug NO-INSTALAR no son APK de entrega.
 - Chat temporal: razonamiento y correcciones solo durante interacciones activas; CI puede ejecutar pruebas independientemente. No prometer agente autónomo ni trabajo en segundo plano.
 - Actualizar memoria documental después de cada avance verificado, anotando decisiones, límites y pendientes. Un error CI no se transforma en éxito por actualizar documentación.
+
+- Consultar VERSION_CONTROL.md antes de cualquier cambio. Baseline-165 es referencia no certificada; development es base para candidatos; recovery-check solo para pruebas. Protección técnica de main pendiente; no escribir en ella. Recuperar por commit y verificar árbol/huellas, no force-push.
