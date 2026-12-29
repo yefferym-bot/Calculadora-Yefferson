@@ -7,9 +7,9 @@ Descarga del artefacto verificada; subida del ZIP binario completo sin intervenc
 ## AUTOLAB-TRIGGER
 Workflows actuales con workflow_dispatch; disparo automático pendiente (etapa 5).
 ## AUTOLAB-SECURITY
-Repositorio público, no subir secretos o datos personales. Protección técnica de rama y recuperación por verificar (etapa 3); no confundir reglas de trabajo con protección aplicada.
+Repositorio público, no subir secretos o datos personales. Protección de main y recuperación verificadas; baseline pendiente (etapa 3); no confundir reglas de trabajo con protección aplicada.
 ## COBERTURA
 ARM físico, conectividad local multiusuario, datos reales y recuperación integral no certificados. No declarar producción lista solo por emuladores x86_64.
 
 ## AUTOLAB-BRANCH-PROTECTION (abierto)
-Etapa 3: main protected:false y rulesets vacíos al verificar. La conexión no escribe configuraciones de protección. Ramas y recuperación verificadas; falta activar protección y comprobarla. Ver VERSION_CONTROL.md. No se ha cambiado la visibilidad ni los permisos.
+Etapa 3: main protected:true tras configuración del usuario. API de detalle devuelve 403. Baseline-165 protected:false; falta su protección. La conexión no escribe configuraciones de protección. Ramas y recuperación verificadas. Ver VERSION_CONTROL.md. No se ha cambiado la visibilidad ni los permisos.
