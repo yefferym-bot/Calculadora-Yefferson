@@ -106,6 +106,26 @@
         "node_mock_dom": "pass",
         "publication": "temporary_artifact_only"
       }
+    },
+    "stage5": "automatic_trigger_and_reconstruction_verified_build_running",
+    "stage5_validation": {
+      "branch": "autolab/build-check",
+      "commit": "cc000c6700e8035ab0e3be886e5ade46c923684d",
+      "workflow_blob": "e5272cca770655f0c160f04873bb08c218a4d66b",
+      "run_id": 52607359052,
+      "job_id": 162788467428,
+      "event": "push",
+      "trigger_verified": true,
+      "reconstruction_and_wrong_base_rejection": "success",
+      "build_status": "in_progress",
+      "production_secrets_referenced": false,
+      "concurrency_policy": "cancel_in_progress",
+      "pending": [
+        "build_result",
+        "apk_candidate_identity",
+        "artifact_recovery",
+        "negative_build_and_integration"
+      ]
     }
   },
   "latest_observed_ci": {
