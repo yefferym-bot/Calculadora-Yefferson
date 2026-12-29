@@ -30,3 +30,8 @@ Compilación automática aislada aprobada. Pendientes: prueba de cancelación de
 
 ## Etapa 6 en curso
 LAB-165-API29-CLEANUP: corrección experimental implementada y pruebas simuladas aprobadas; falta confirmar en API 29 real. Run integrado 52609551627 en curso. No marcar resuelto hasta comprobar captura, limpieza, retorno a permisos normales y resultado CI. Persistencia prolongada, ARM físico, conectividad local y publicación persistente siguen pendientes.
+
+## Actualización LAB-165-API29-CLEANUP
+Resuelto en el harness aislado de etapa 6 (run 52609551627, API 29 success, cleanup=emulator_root_then_unroot). ZIP original no modificado: aún falta integración permanente autorizada de la corrección. No declarar resuelto en workflow original.
+## LAB-165-JANK-DIAGNOSTIC (abierto)
+Muestras debug x86_64: API 29 54/55, API 33 15/28, API 35 9/40 fotogramas janky; investigar metodología y trazas antes de atribuir causas o fijar umbrales. Tiempos de disponibilidad también requieren análisis. No es fallo del workflow, no es certificación de rendimiento. Ver LAB_INTEGRATION.md.
