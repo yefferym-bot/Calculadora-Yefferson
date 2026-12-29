@@ -16,3 +16,6 @@ Etapa 3: main protected:true tras configuración del usuario. API de detalle dev
 
 ## Etapa 4 — transferencia
 Subida directa del ZIP completo por create_blob falló con error de protocolo h2. Rama autolab/transfer-check contiene alternativa de reconstrucción por parche; ejecución 52605091744 exitosa. Pendiente validar transferencia de un cambio real de código y entrega/actualización del ZIP candidato en rama de desarrollo. No afirmar subida binaria completa verificada.
+
+## AUTOLAB-TRANSFER
+Flujo incremental verificado en GitHub Actions; subida directa de ZIP grande falló por conexión y no se necesita para cambios existentes de tamaño admitido. Añadir/eliminar/renombrar entradas y cambios grandes requieren ampliar y probar el método. Consultar TRANSFER.md. El resultado Android de ejecución 10 no cambia.
