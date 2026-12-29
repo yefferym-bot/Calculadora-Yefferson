@@ -28,10 +28,11 @@
       2,
       3,
       4,
-      5
+      5,
+      6
     ],
     "stage2": "verified_readback_and_diff",
-    "next_stage": 6,
+    "next_stage": 7,
     "stage1_evidence_branch": "autolab/connection-check",
     "stage2_validation": {
       "files": 8,
@@ -164,14 +165,14 @@
       "wrong_base_rejected": true,
       "concurrency_tested": false
     },
-    "stage6": "integrated_lab_implemented_local_checks_passed_ci_running",
+    "stage6": "verified_integrated_lab_four_environments_and_artifacts",
     "stage6_validation": {
       "branch": "autolab/lab-check",
       "commit": "a22eec2bbdc68110f4b7fb0d3a5933fae98146d4",
       "workflow_blob": "760c12a3a71bfcc939b29f8a8ceaca7a874b9e71",
       "run_id": 52609551627,
       "job_id": 162795950817,
-      "ci_status": "build_and_browser_success_android_in_progress",
+      "ci_status": "success",
       "trigger_verified": true,
       "source_candidate_sha256": "2991994a5861fcd1d475d226f27a6fc069659f5082b35928724fc3b9781aea78",
       "same_run_artifact_for_all_jobs": true,
@@ -190,9 +191,9 @@
       "baseline_unchanged": true,
       "release": false,
       "pending": [
-        "android_reports",
-        "api29_perfetto_cleanup",
-        "verify_android_report_identity"
+        "diagnose_jank_and_readiness_metrics",
+        "persistent_integration_of_cleanup_fix",
+        "physical_ARM_and_multidevice_tests"
       ],
       "build_status": "success",
       "build_artifact_id": 18182821672,
@@ -221,7 +222,60 @@
         "api29": "success",
         "api33": "success",
         "api35": "success"
-      }
+      },
+      "jobs_passed": 5,
+      "jobs_total": 5,
+      "environments_passed": 4,
+      "android_artifacts_verified": true,
+      "all_report_identities_match": true,
+      "api29_cleanup": "emulator_root_then_unroot_verified_isolated_harness",
+      "android_results": [
+        {
+          "api": 29,
+          "artifact_id": 18183975010,
+          "interactions": 13,
+          "faults": 0,
+          "cleanup": "emulator_root_then_unroot",
+          "trace_bytes": 62689332,
+          "trace_sha256_verified": true,
+          "janky_frames": 54,
+          "total_frames": 55,
+          "pss_before_kb": 89385,
+          "pss_after_kb": 91190,
+          "cold_ready_mean_s": 13.96,
+          "resume_ready_mean_s": 9.26
+        },
+        {
+          "api": 33,
+          "artifact_id": 18183053010,
+          "interactions": 13,
+          "faults": 0,
+          "cleanup": "shell",
+          "trace_bytes": 41628245,
+          "trace_sha256_verified": true,
+          "janky_frames": 15,
+          "total_frames": 28,
+          "pss_before_kb": 93848,
+          "pss_after_kb": 99908,
+          "cold_ready_mean_s": 18.41,
+          "resume_ready_mean_s": 9.52
+        },
+        {
+          "api": 35,
+          "artifact_id": 18183835043,
+          "interactions": 13,
+          "faults": 0,
+          "cleanup": "shell",
+          "trace_bytes": 13008991,
+          "trace_sha256_verified": true,
+          "janky_frames": 9,
+          "total_frames": 40,
+          "pss_before_kb": 87678,
+          "pss_after_kb": 87826,
+          "cold_ready_mean_s": 20.01,
+          "resume_ready_mean_s": 10.4
+        }
+      ]
     }
   },
   "latest_observed_ci": {
@@ -234,8 +288,8 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage6_recover_and_verify_integrated_ci",
-    "resolve_LAB-165-API29-CLEANUP_separately",
+    "stage7_diagnosis_and_bounded_correction",
+    "persist_cleanup_fix_when_authorized",
     "optional_fresh_chat_recovery_test",
     "direct_large_zip_upload_not_verified_use_incremental_for_supported_changes"
   ],
@@ -255,5 +309,12 @@
     "run_id": 52607610203,
     "conclusion": "success",
     "scope": "isolated_debug_build_not_android_execution_or_release"
+  },
+  "latest_integrated_ci": {
+    "run_id": 52609551627,
+    "conclusion": "success",
+    "jobs_passed": 5,
+    "jobs_total": 5,
+    "scope": "isolated_candidate_debug_lab_not_production"
   }
 }
