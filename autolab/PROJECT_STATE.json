@@ -473,6 +473,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
+    "stage10_verify_clean_reference_release_rehearsal",
     "adapt_pipeline_to_real_authorized_product_change",
     "physical_ARM_multidevice_data_and_release_validation",
     "LAB-165-JANK-DIAGNOSTIC",
@@ -509,5 +510,52 @@
     "conclusion": "success",
     "scope": "synthetic_lab_end_to_end_not_production",
     "artifact_id": 18186221628
+  },
+  "production_bridge": {
+    "total_stages": 3,
+    "stage_numbers": [
+      10,
+      11,
+      12
+    ],
+    "completed": [],
+    "next_stage": 10,
+    "status": "stage10_release_rehearsal_running",
+    "stage10": {
+      "branch": "autolab/release-check",
+      "commit": "bb6cb760c72865828d2d6e863048d53ec1ce44c2",
+      "run_id": 52619974083,
+      "build_job_id": 162831713604,
+      "ci_status": "in_progress",
+      "reference_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
+      "reference_only": true,
+      "clean_source_marker_absent": true,
+      "source_crc_local": "pass",
+      "source_entries_local": 418,
+      "release_signing": "disposable_only",
+      "same_run_gate_required": true,
+      "planned_gate_negatives": 6,
+      "planned_authorization_negatives": 4,
+      "main_unchanged": true,
+      "baseline_unchanged": true,
+      "development_unchanged": true,
+      "pending": [
+        "complete_lab",
+        "verify_gate",
+        "verify_ARM_release_rehearsal_artifact"
+      ]
+    },
+    "stage11": {
+      "status": "pending",
+      "production_signature_authorization": false,
+      "previous_certificate_reference_verified": false,
+      "physical_upgrade_data_validation": "pending"
+    },
+    "stage12": {
+      "status": "pending",
+      "connector_workflow_dispatch_available": false,
+      "production_delivery_authorized": false
+    },
+    "documentation": "autolab/PRODUCTION_BRIDGE.md"
   }
 }
