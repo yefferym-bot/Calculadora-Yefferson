@@ -22,3 +22,5 @@ Etapa 6: consultar autolab/LAB_INTEGRATION.md, ejecución 52609551627, recuperar
 Cierre etapa 6: run 52609551627 con cinco jobs aprobados, cuatro entornos y artefactos verificados. Siguiente etapa 7 (diagnóstico y correcciones limitadas). Consultar LAB_INTEGRATION.md y PROJECT_STATE.json. Jank pendiente de diagnóstico; no release.
 
 Cierre etapa 7: run 52612957059 exitoso, diagnóstico de evidencia y recuperación sintética acotada verificados. Consultar DIAGNOSIS.md. Siguiente etapa 8, control de calidad y recuperación. No atribuir causas de jank ni prometer IA autónoma.
+
+Cierre etapa 8: run 52614172542 exitoso, puerta técnica aislada y recuperación de referencia verificadas. Consultar QUALITY_GATE_VALIDATION.md y QUALITY_GATE.json; no confundir aprobación de laboratorio con producción. Siguiente etapa 9: entrega y panel, conectar gate a nuevos candidatos. No publicar ni fusionar sin autorización.
