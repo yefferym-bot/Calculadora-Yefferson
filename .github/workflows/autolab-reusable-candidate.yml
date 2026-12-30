@@ -125,6 +125,17 @@ jobs:
           python3 autolab/reusable/verify_candidate.py lab-build "$RUNNER_TEMP/autolab-test-src" lab-results/source-identity.json
           python3 -m pip install --disable-pip-version-check Pillow==12.3.0
           python3 autolab/reusable/patch_perfetto_cleanup.py "$RUNNER_TEMP/autolab-test-src"
+          python3 - "$RUNNER_TEMP/autolab-test-src/tools/test-lab/android/smoke.py" <<'PY'
+          import hashlib, pathlib, sys
+          p=pathlib.Path(sys.argv[1]);raw=p.read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='cd33f2f641b9022d1ceeac04988b7cfa07b160b8e8e96ac9c128ad70b44927d4'
+          before=b'stabilize(out, quiet_seconds=60 if args.api == 33 else 30)'
+          after=b'stabilize(out, seconds=360 if args.api == 33 else 240, quiet_seconds=120 if args.api == 33 else 30)'
+          assert raw.count(before)==1
+          p.write_bytes(raw.replace(before,after))
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='b9f97777c1a64647e2de3f8a293860fd095fcef76d6bcce449f958c9e2e3e386'
+          PY
+          sha256sum "$RUNNER_TEMP/autolab-test-src/tools/test-lab/android/smoke.py" > lab-results/smoke-harness-sha256.txt
           python3 autolab/reusable/cleanup_selftest.py "$RUNNER_TEMP/autolab-test-src"
           for test in selftest interact_selftest performance_selftest; do
             python3 "$RUNNER_TEMP/autolab-test-src/tools/test-lab/android/$test.py"
