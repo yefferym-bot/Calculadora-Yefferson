@@ -37,3 +37,6 @@ Etapa 12 siguiente: entrega firmada autorizada, validación del candidato exacto
 Etapa 12: PR #1 pendiente de autorización explícita. Ver PRODUCTION_DELIVERY.md.
 
 Primera entrega autorizada completada en run 52644674909. No certificar migraciones reales ni rendimiento. Ver PRODUCTION_DELIVERY.md.
+
+## AutoLab 2.1 — adaptación posterior a la primera entrega
+Candidato versionado 162 SOLO ENSAYO: build/Chromium aprobados, Android y actualización en curso (52646166956). Propuesta de promoción reutilizable: 9 pruebas de política simuladas aprobadas (52646711292), no fusionada. Pendiente ciclo completo, preflight integral sin secretos y revisión. Version 161 instalada con éxito según usuario, no certificación de todos los módulos. Ver REUSABLE_PIPELINE.md.
