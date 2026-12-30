@@ -817,7 +817,7 @@
   },
   "reusable_pipeline": {
     "version": "2.1",
-    "status": "candidate_pipeline_running_promotion_policy_selftests_passed",
+    "status": "candidate_external_provider_failure_retry_pending_promotion_selftest_passed",
     "documentation": "autolab/REUSABLE_PIPELINE.md",
     "scope": "existing_web_asset_replacements_and_increasing_version_only",
     "source_strategy": "immutable_base_plus_cumulative_reviewed_recipe",
@@ -830,7 +830,7 @@
       "branch": "autolab/next-candidate",
       "commit": "8958aa7fd8d385103d00bb4d11c6c5c9b7d529e7",
       "run_id": 52646166956,
-      "ci_status": "build_browser_passed_android_upgrade_running",
+      "ci_status": "initial_api33_failure_retry_pending",
       "version_code": 162,
       "version_name": "4.16.100",
       "test_only": true,
@@ -860,7 +860,26 @@
         "api29": 162921003517,
         "api33": 162921003504,
         "api35": 162921003493
-      }
+      },
+      "initial_failure": {
+        "job_id": 162921003504,
+        "artifact_id": 18197836334,
+        "artifact_entries": 17,
+        "artifact_crc": "pass",
+        "category": "external_provider_death",
+        "cases_completed": [
+          "install"
+        ],
+        "provider": "com.google.android.gms/.fonts.provider.FontsProvider",
+        "preflight_stable_seconds": 61.94
+      },
+      "corrections": 1,
+      "max_corrections": 3,
+      "active_commit": "ded7d4e4a85e2d3ced5fca6625152e7f670dd536",
+      "active_run_id": 52647304376,
+      "active_run_status": "pending",
+      "correction_scope": "temporary_smoke_harness_only_api33_quiet_120_deadline_360",
+      "source_recipe_unchanged": true
     },
     "promotion": {
       "branch": "autolab/reusable-promotion",
@@ -876,11 +895,13 @@
       "approval_json_exists": false,
       "production_authorized": false,
       "permanent_key_used": false,
-      "trusted_candidate_template_commit": "8958aa7fd8d385103d00bb4d11c6c5c9b7d529e7"
+      "trusted_candidate_template_commit": "8958aa7fd8d385103d00bb4d11c6c5c9b7d529e7",
+      "lock_update_required_after_candidate_validation": true
     },
     "pending": [
-      "verify_candidate_full_run",
+      "verify_retry_complete_run",
       "inspect_gate_and_ARM_release",
+      "update_trusted_harness_lock_and_retest",
       "validate_real_test_only_rejection_and_promotion_preflight_without_secrets",
       "review_and_authorize_framework_integration",
       "first_real_authorized_candidate",
