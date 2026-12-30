@@ -281,7 +281,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-release-rehearsal-gate
+          name: AutoLab-reusable-gate
           path: gate
       - uses: actions/download-artifact@v7
         with:
