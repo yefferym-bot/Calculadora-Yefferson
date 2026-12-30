@@ -1053,17 +1053,17 @@
     }
   },
   "optimization_3": {
-    "status": "stage_2_decision_preflight_passed_stage_3_pending",
+    "status": "stage_3_selective_retry_proof_passed_stage_4_pending",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
-    "commit": "d3aedb6f7e6ca0184e07d4f7d13e5253e7794e42",
-    "run_id": 52743335429,
-    "job_id": 163241790936,
-    "artifact_id": 18237596599,
+    "commit": "6801f4247320cfba109ce82f409f06ca770cde00",
+    "run_id": 52744695263,
+    "job_id": 163246796324,
+    "artifact_id": 18237089288,
     "artifact_downloaded": true,
-    "stage": 2,
+    "stage": 3,
     "total_stages": 8,
-    "tests_passed": 32,
+    "tests_passed": 24,
     "baseline": {
       "run_id": 52649781162,
       "wall_seconds": 1097,
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "stage_3_selective_recovery_with_identity_and_provenance",
+    "next": "stage_4_cache_and_build_optimization",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1114,6 +1114,45 @@
         "category": "spanish_finanzas_path",
         "commit": "d3aedb6f7e6ca0184e07d4f7d13e5253e7794e42"
       }
-    ]
+    ],
+    "stage_2": {
+      "commit": "d3aedb6f7e6ca0184e07d4f7d13e5253e7794e42",
+      "run_id": 52743335429,
+      "job_id": 163241790936,
+      "artifact_id": 18237596599,
+      "tests_passed": 32,
+      "decision_tests_passed": 24,
+      "audit_regression_tests_passed": 8
+    },
+    "recovery_tests_passed": 24,
+    "recovery": {
+      "scope": "synthetic_same_run_native_failed_jobs_retry_feedback_only",
+      "attempt_1": {
+        "conclusion": "failure_intentional",
+        "producer_job_id": 163246373325,
+        "failed_job_id": 163246451983
+      },
+      "attempt_2": {
+        "conclusion": "success",
+        "retried_job_id": 163246796324,
+        "retained_job_metadata_id": 163246841392,
+        "producer_reexecuted": false
+      },
+      "retained_jobs": 1,
+      "repeated_jobs": 1,
+      "source_artifact_id": 18238825074,
+      "source_archive_sha256": "d0b054d221375c5a8164884edec6c49c9f96dfc63ef4e731732aaba5379d55d4",
+      "payload_sha256": "3d50bdedabab1d5235de8b287424aecf90da8fa788d8266d2f38f27561e27648",
+      "report_archive_sha256": "8b876895cfcb689dd126443c4012e29b04930da8e198eeb543e5dd6bbdd4d65e",
+      "local_crc_and_sha256_passed": true,
+      "production_evidence_reuse_allowed": false,
+      "automatic_action": false,
+      "real_android_recovery_verified": false
+    },
+    "regression_runs": {
+      "audit": 52744695296,
+      "decision": 52744695203,
+      "status": "success"
+    }
   }
 }
