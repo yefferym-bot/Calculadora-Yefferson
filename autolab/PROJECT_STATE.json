@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_7_verified_integral_regression_passed",
+    "status": "stage_7_closed_stage_8_benchmark_in_progress",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "stage_8_controlled_performance_comparison",
+    "next": "verify_stage8_pair1_full_evidence_before_additional_repetitions",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1665,7 +1665,7 @@
       "main_unchanged": true
     },
     "stage_8": {
-      "status": "preliminary_observational_comparison_only",
+      "status": "paired_benchmark_round_1_started",
       "same_candidate_integral_runs": [
         {
           "run_id": 52649781162,
@@ -1686,7 +1686,41 @@
       "latest_delta_vs_2_1_seconds": 11,
       "savings_certified": false,
       "controlled_repetitions_pending": true,
-      "production_authorized": false
+      "production_authorized": false,
+      "protocol": "autolab/BENCHMARK_3.md",
+      "candidate_version": 162,
+      "source_sha256": "395354b81dfa17cf3d06171533e17a794d1850d33bd62d2a4d49cca0378a8162",
+      "candidate_recipe_blob": "8df0981daa6b876a14c7a38dc50405fca031212e",
+      "previous_recipe_blob": "9f4f3dd8ba41210a69606c2a1e5bc7b237bbb5a5",
+      "base_zip_blob": "2eb31b3dbb357b0b285410e474d3e0b0da845c8a",
+      "rounds_target": 3,
+      "rounds_started": 1,
+      "rounds_completed": 0,
+      "round_1": [
+        {
+          "framework": "2.1",
+          "branch": "autolab/benchmark-21",
+          "base": "aa1992cb3544579b78b74d7ea16f5d5cd05824c9",
+          "commit": "2daafa58459bcf4bb12bb67322dfa9bfd9fd1fca",
+          "run_id": 52790121429,
+          "expected_jobs": 8,
+          "status": "in_progress",
+          "attempt": 1
+        },
+        {
+          "framework": "3.0",
+          "branch": "autolab/benchmark-30",
+          "base": "bb68b0db81a241721bed7ba75450358869c61c1d",
+          "commit": "18ae5f952896708cf3584bccc592ddb5ad2cc9ac",
+          "run_id": 52790129893,
+          "expected_jobs": 10,
+          "expected_skipped": 1,
+          "status": "queued",
+          "attempt": 1
+        }
+      ],
+      "paid_infrastructure": false,
+      "physical_validation": false
     }
   }
 }
