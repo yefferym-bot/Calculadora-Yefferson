@@ -473,7 +473,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "adapt_pipeline_to_real_authorized_product_change",
+    "verify_reusable_pipeline_candidate_and_promotion",
     "physical_ARM_multidevice_data_and_release_validation",
     "LAB-165-JANK-DIAGNOSTIC",
     "persist_cleanup_fix_when_authorized",
@@ -810,6 +810,81 @@
     "version_code": 161,
     "version_name": "4.16.99",
     "apk_sha256": "48c96a7f9e9412e95aaf978e6ba441947e2198f104f1ef2bd8ea27cd8dc8fb8e",
-    "scope": "signed_delivery_verified_physical_testing_pending"
+    "scope": "signed_delivery_verified_user_reported_successful_installation_partial_physical_check",
+    "user_reported_install_success": true,
+    "user_reported_lot_screen_accessible": true,
+    "full_physical_validation": false
+  },
+  "reusable_pipeline": {
+    "version": "2.1",
+    "status": "candidate_pipeline_running_promotion_policy_selftests_passed",
+    "documentation": "autolab/REUSABLE_PIPELINE.md",
+    "scope": "existing_web_asset_replacements_and_increasing_version_only",
+    "source_strategy": "immutable_base_plus_cumulative_reviewed_recipe",
+    "base_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
+    "production_version_unchanged": 161,
+    "production_main_unchanged": true,
+    "baseline_unchanged": true,
+    "development_unchanged": true,
+    "candidate": {
+      "branch": "autolab/next-candidate",
+      "commit": "8958aa7fd8d385103d00bb4d11c6c5c9b7d529e7",
+      "run_id": 52646166956,
+      "ci_status": "build_browser_passed_android_upgrade_running",
+      "version_code": 162,
+      "version_name": "4.16.100",
+      "test_only": true,
+      "install_allowed": false,
+      "recipe_sha256": "1fa78db9ba7efc029ae6c8c41aee3cd4d6f300e757dbd5609df672ae6bf6ae8a",
+      "previous_recipe_sha256": "e5a0defb3f9d122dbdf6710ccf03c3dcb7dff6bcb74cfcc2d971bbbfb496d24d",
+      "source_sha256": "395354b81dfa17cf3d06171533e17a794d1850d33bd62d2a4d49cca0378a8162",
+      "source_bytes": 5253070,
+      "source_entries": 418,
+      "delta_paths": [
+        "app/build.gradle",
+        "app/src/main/assets/ui/menu/bottom-nav.js"
+      ],
+      "debug_apk_sha256": "6c126ac2f46ea745cecd9e0534adf11710263903fe4259c4904e2eacdfd3a7d1",
+      "debug_apk_bytes": 23335247,
+      "build_artifact_id": 18196598894,
+      "browser_artifact_id": 18197588212,
+      "build_local_crc": "pass",
+      "browser_local_crc": "pass",
+      "generated_assets_verified": 156,
+      "browser_cases": 13,
+      "browser_errors": 0,
+      "job_ids": {
+        "build": 162919888632,
+        "browser": 162921003440,
+        "upgrade": 162921003428,
+        "api29": 162921003517,
+        "api33": 162921003504,
+        "api35": 162921003493
+      }
+    },
+    "promotion": {
+      "branch": "autolab/reusable-promotion",
+      "commit": "7b1c76988e4f18eaf82efbb3d00145c69c812808",
+      "run_id": 52646711292,
+      "job_id": 162921678480,
+      "artifact_id": 18196902583,
+      "artifact_crc": "pass",
+      "policy_selftests_passed": 9,
+      "simulation_only": true,
+      "production_preflight_live_verified": false,
+      "merged": false,
+      "approval_json_exists": false,
+      "production_authorized": false,
+      "permanent_key_used": false,
+      "trusted_candidate_template_commit": "8958aa7fd8d385103d00bb4d11c6c5c9b7d529e7"
+    },
+    "pending": [
+      "verify_candidate_full_run",
+      "inspect_gate_and_ARM_release",
+      "validate_real_test_only_rejection_and_promotion_preflight_without_secrets",
+      "review_and_authorize_framework_integration",
+      "first_real_authorized_candidate",
+      "physical_ARM_multidevice_and_data_validation"
+    ]
   }
 }
