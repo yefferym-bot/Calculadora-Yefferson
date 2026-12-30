@@ -1053,10 +1053,10 @@
     }
   },
   "optimization_3": {
-    "status": "stage_6_technical_knowledge_passed_stage_7_pending",
+    "status": "stage_7_coordinated_flow_integral_validation_running",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
-    "commit": "eb105b1f9492b1a67533c149b6aee759970184fd",
+    "commit": "fb24a72467a7e1315c61110e4192448e1d67f69f",
     "run_id": 52752551904,
     "job_id": 163272872078,
     "artifact_id": 18240444798,
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "stage_7_integrate_optimized_feedback_workflows",
+    "next": "verify_stage_7_integral_run_then_validate_remaining_modes",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1312,6 +1312,43 @@
       "production_authorized": false,
       "operational_integration": false,
       "blind_validation": false
+    },
+    "stage_6": {
+      "commit": "eb105b1f9492b1a67533c149b6aee759970184fd",
+      "run_id": 52752551904,
+      "job_id": 163272872078,
+      "artifact_id": 18240444798,
+      "tests_passed": 44
+    },
+    "flow_integration": {
+      "status": "integral_validation_running",
+      "run_id": 52753954660,
+      "plan_job_id": 163277621898,
+      "plan_artifact_id": 18242256557,
+      "plan_archive_sha256": "b00d06456b56a1a67620a0a2bcf8630591d8c09ae89b4ca8be93eeb082feeabd",
+      "plan_crc_sha256_verified": true,
+      "coordinator_tests_passed": 16,
+      "mode": "integral",
+      "risk": "high",
+      "test_only": true,
+      "history_replay_cases": 6,
+      "preflight_passed": true,
+      "required_artifacts": 8,
+      "download_edges": 13,
+      "quick_skipped_expected": true,
+      "build_job_id": 163277780682,
+      "quick_real_validated": false,
+      "selective_real_validated": false,
+      "integral_completed": false,
+      "production_authorized": false,
+      "automatic_retry": false,
+      "production_gate_unchanged": true,
+      "required_followup": [
+        "verify_integral_reports_and_summary",
+        "verify_selective_artifacts_and_exact_quick_case_coverage_before_real_modes",
+        "run_quick_and_selective_eligible_fixture_feedback",
+        "review_local_gate_and_harness_lock"
+      ]
     }
   }
 }
