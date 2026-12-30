@@ -19,7 +19,7 @@ def verify_apk(a,b,expected_cert,version_code,version_name):
     sdk=Path(os.environ['ANDROID_HOME'])/'build-tools/35.0.0'
     sig=subprocess.check_output([str(sdk/'apksigner'),'verify','--verbose','--print-certs',str(b)],text=True,stderr=subprocess.STDOUT)
     certs=re.findall(r'Signer #\d+ certificate SHA-256 digest:\s*([0-9a-fA-F]{64})',sig)
-    req(len(certs)==1 and certs[0].lower()==expected_cert and 'Verifies' in sig and 'APK Signature Scheme v1): true' in sig and 'APK Signature Scheme v2): true' in sig,'Invalid final signer')
+    req(len(certs)==1 and certs[0].lower()==expected_cert and 'Verifies' in sig and 'Verified using v1 scheme (JAR signing): true' in sig and 'APK Signature Scheme v2): true' in sig,'Invalid final signer')
     badging=subprocess.check_output([str(sdk/'aapt'),'dump','badging',str(b)],text=True)
     m=re.search(r"package: name='([^']+)' versionCode='(\d+)' versionName='([^']+)'",badging)
     req(m is not None and (m[1],int(m[2]),m[3])==(APP,version_code,version_name) and 'application-debuggable' not in badging,'Wrong release metadata')
