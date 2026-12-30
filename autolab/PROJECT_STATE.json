@@ -1051,5 +1051,32 @@
       "production_version": 161,
       "experimental_version": 162
     }
+  },
+  "optimization_3": {
+    "status": "stage_1_audit_passed_stage_2_pending",
+    "branch": "autolab/optimization-3",
+    "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
+    "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
+    "run_id": 52740655822,
+    "job_id": 163232781882,
+    "artifact_id": 18234879868,
+    "artifact_downloaded": true,
+    "stage": 1,
+    "total_stages": 8,
+    "tests_passed": 8,
+    "baseline": {
+      "run_id": 52649781162,
+      "wall_seconds": 1097,
+      "summed_job_seconds": 2517,
+      "android_smoke_seconds": 1617,
+      "critical_dependency_seconds": 1083,
+      "pre_release_job_seconds": 2216,
+      "full_success_sample_count": 1
+    },
+    "savings_measured": false,
+    "production_unchanged": true,
+    "experimental_candidate_unchanged": true,
+    "paid_infrastructure": false,
+    "next": "stage_2_conservative_risk_classifier_and_static_preflight"
   }
 }
