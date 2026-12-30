@@ -1,0 +1,29 @@
+name: AutoLab - Promotion policy selftest
+on:
+  push:
+    branches: [autolab/reusable-promotion]
+    paths:
+      - 'autolab/promotion/**'
+      - '.github/workflows/autolab-promote-approved.yml'
+      - '.github/workflows/autolab-promotion-selftest.yml'
+permissions:
+  contents: read
+jobs:
+  policy-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify policy with simulated evidence
+        run: |
+          mkdir policy-results
+          set -o pipefail
+          python3 autolab/promotion/selftest.py 2>&1 | tee policy-results/tests.txt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-promotion-policy-selftest
+          path: policy-results/
+          retention-days: 7
+          if-no-files-found: error
