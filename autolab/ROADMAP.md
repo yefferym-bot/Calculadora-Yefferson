@@ -27,9 +27,11 @@ Cierre de las nueve etapas experimentales: adaptar el flujo a una mejora real au
 |---|---|---|
 | 10 Integración con Release | Completada en alcance de ensayo descartable | Gate de referencia limpia y build ARM Release descartable |
 | 11 Validación del APK definitivo | Ensayo completado: firma histórica y actualización sintética | Firma del candidato definitivo, ARM físico y actualización histórica real pendientes |
-| 12 Entrega automática | Pendiente | Promoción autorizada, build confiable, recuperación y entrega verificada |
+| 12 Entrega automática | Ensayo de firma aprobado; autorización y firma permanente pendientes | Fusión revisada, firma histórica, recuperación y validación del APK definitivo |
 Ver PRODUCTION_BRIDGE.md. El piloto anterior 9/9 sigue completado en su alcance; complementos no equivalen a producción certificada.
 
 Etapa 11 siguiente: firma permanente y actualización segura requieren autorización específica y evidencia. Ver PRODUCTION_BRIDGE.md.
 
 Etapa 12 siguiente: entrega firmada autorizada, validación del candidato exacto y recuperación. Ver UPGRADE_VALIDATION.md.
+
+Etapa 12: PR #1 pendiente de autorización explícita. Ver PRODUCTION_DELIVERY.md.
