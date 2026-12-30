@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_3_feedback_recovery_retry_running",
+    "status": "stage_3_android_api29_feedback_recovery_validated_stage_4_pending",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "6801f4247320cfba109ce82f409f06ca770cde00",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "verify_attempt_2_android_and_retained_evidence",
+    "next": "stage_4_cache_and_build_optimization_or_extend_feedback_coverage",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1160,14 +1160,14 @@
       "commit": "839d08d5035aeb5b1f1dbe7c978155d1c3a9e299",
       "run_id": 52745897350,
       "build_job_id": 163250421732,
-      "status": "attempt_2_in_progress",
+      "status": "attempt_2_completed_success",
       "scope": "experimental_debug_build_browser_android_api29",
       "controlled_failure": true,
       "test_only": true,
       "production_policy_unchanged": true,
       "production_authorized": false,
       "permanent_key_used": false,
-      "android_recovery_validated": false,
+      "android_recovery_validated": true,
       "automatic_retry": false,
       "attempt_1": {
         "build_job_id": 163250421732,
@@ -1182,8 +1182,41 @@
       "attempt_2": {
         "retry_api_success": true,
         "android_job_id": 163253364311,
-        "status": "in_progress"
-      }
+        "status": "completed_success",
+        "android_job_seconds": 533,
+        "retained_build_metadata_id": 163253454929,
+        "retained_browser_metadata_id": 163253366134,
+        "retained_job_timestamps_equal": true
+      },
+      "retained_jobs": 2,
+      "retried_jobs": 1,
+      "retained_job_seconds": 209,
+      "actual_wall_savings_measured": false,
+      "evidence": {
+        "android_artifact_id": 18240121091,
+        "build_artifact_id": 18237973956,
+        "browser_artifact_id": 18239307231,
+        "archives_downloaded": 3,
+        "archive_crc_sha256_verified": 3,
+        "retained_archive_digests_verified_ci": 2,
+        "source_identity_exact": true,
+        "interactions": 26,
+        "android_startup_cases": 7,
+        "trace_hash_checks": 2,
+        "android_faults": 0,
+        "browser_page_errors": 0,
+        "android_api": 29,
+        "abi": "x86_64",
+        "janky_frames": 54,
+        "total_frames": 58,
+        "physical_performance_certified": false
+      },
+      "limits": [
+        "controlled_failure_before_emulator",
+        "feedback_only",
+        "no_automatic_real_failure_retry",
+        "api33_api35_upgrade_arm_pending"
+      ]
     }
   }
 }
