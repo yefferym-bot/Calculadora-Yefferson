@@ -40,3 +40,6 @@ Primera entrega autorizada completada en run 52644674909. No certificar migracio
 
 ## AutoLab 2.1 — adaptación posterior a la primera entrega
 Candidato versionado 162 SOLO ENSAYO: build/Chromium aprobados, Android y actualización en curso (52646166956). Propuesta de promoción reutilizable: 9 pruebas de política simuladas aprobadas (52646711292), no fusionada. Pendiente ciclo completo, preflight integral sin secretos y revisión. Version 161 instalada con éxito según usuario, no certificación de todos los módulos. Ver REUSABLE_PIPELINE.md.
+
+## AutoLab 2.1 — tercer ciclo aprobado
+8/8 tareas exitosas, run 52649781162. Candidato 162 de ensayo, no instalar. 52 interacciones, 24 tests de almacenamiento, actualización sintética y APK ARM descartable aprobados. Ocho artefactos recuperados y CRC comprobado, seis trazas y hashes verificados localmente. Producción 161 intacta. Pendiente lock actualizado, preflight reutilizable sin secretos y revisión/autorización de integración. Ver REUSABLE_PIPELINE.md.
