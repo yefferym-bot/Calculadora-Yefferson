@@ -1,0 +1,33 @@
+name: AutoLab 3.0 - Intelligent diagnosis
+on:
+  push:
+    branches: [autolab/optimization-3]
+    paths:
+      - 'autolab/optimization/diagnosis.py'
+      - 'autolab/optimization/test_diagnosis.py'
+      - 'autolab/optimization/diagnosis-history.json'
+      - '.github/workflows/autolab-3-diagnosis.yml'
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    if: github.ref == 'refs/heads/autolab/optimization-3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Test diagnosis rules
+        run: |
+          set -o pipefail
+          mkdir -p diagnosis-results
+          python3 autolab/optimization/test_diagnosis.py 2>&1 | tee diagnosis-results/tests.txt
+      - name: Replay observed historical failures
+        run: python3 autolab/optimization/diagnosis.py autolab/optimization/diagnosis-history.json diagnosis-results/history-report.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-3-diagnosis-evidence
+          path: diagnosis-results/
+          retention-days: 7
+          if-no-files-found: error
