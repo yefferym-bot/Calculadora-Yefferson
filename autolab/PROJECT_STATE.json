@@ -522,7 +522,7 @@
       10
     ],
     "next_stage": 11,
-    "status": "stage11_signature_reference_verified_upgrade_running",
+    "status": "stage11_storage_passed_upgrade_harness_retry_running",
     "stage10": {
       "branch": "autolab/release-check",
       "commit": "bb6cb760c72865828d2d6e863048d53ec1ce44c2",
@@ -597,7 +597,7 @@
       "clean_js_and_storage_boot_verified": true
     },
     "stage11": {
-      "status": "historical_signature_verified_synthetic_upgrade_running",
+      "status": "signature_and_storage_verified_upgrade_retry_running",
       "branch": "autolab/upgrade-check",
       "commit": "d014cfb94f4a2b560eb7415fafd25a9bc3735460",
       "run_id": 52641239784,
@@ -643,12 +643,29 @@
       "upgrade_fixture_same_source_schema": true,
       "upgrade_fixture_abi": "x86_64",
       "pending": [
-        "storage_unit_tests",
-        "synthetic_update_retention_and_wrong_signer_rejection",
+        "verify_retry_storage_and_upgrade",
         "physical_ARM_and_real_upgrade_validation",
         "specific_production_authorization"
       ],
-      "documentation": "autolab/UPGRADE_VALIDATION.md"
+      "documentation": "autolab/UPGRADE_VALIDATION.md",
+      "initial_run_id": 52641239784,
+      "initial_run_status": "failure",
+      "initial_failure_artifact_id": 18194768978,
+      "initial_failure_artifact_crc": "pass",
+      "storage_tests": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "initial_seed_passed": true,
+      "initial_update_attempted": false,
+      "initial_failure": "missing_raw_instrumentation_result_code",
+      "corrections": 1,
+      "max_corrections": 3,
+      "active_run_id": 52642302141,
+      "active_commit": "7c18c3f550b6c52308e71869009819b20092bbe2",
+      "active_run_status": "in_progress"
     },
     "stage12": {
       "status": "pending",
