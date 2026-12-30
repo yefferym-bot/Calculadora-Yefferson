@@ -523,7 +523,7 @@
       11
     ],
     "next_stage": 12,
-    "status": "stage12_signing_rehearsal_verified_awaiting_owner_authorization",
+    "status": "stage12_owner_authorized_merged_production_running",
     "stage10": {
       "branch": "autolab/release-check",
       "commit": "bb6cb760c72865828d2d6e863048d53ec1ce44c2",
@@ -710,7 +710,7 @@
       "development_unchanged": true
     },
     "stage12": {
-      "status": "preflight_and_disposable_resigning_verified_production_pending",
+      "status": "production_authorized_merged_ci_running",
       "branch": "autolab/production-delivery",
       "commit": "89100f72da61cedeec6be62ce94a00ffb62b295d",
       "run_id": 52644020341,
@@ -744,24 +744,32 @@
       "pr": {
         "number": 1,
         "url": "https://github.com/yefferym-bot/Calculadora-Yefferson/pull/1",
-        "merged": false,
-        "head_sha": "89100f72da61cedeec6be62ce94a00ffb62b295d"
+        "merged": true,
+        "head_sha": "89100f72da61cedeec6be62ce94a00ffb62b295d",
+        "merge_commit": "665f75152fa95512f0aa63b45cd12a3b9c7d5e40"
       },
       "connector_workflow_dispatch_available": false,
-      "production_delivery_authorized": false,
+      "production_delivery_authorized": true,
       "production_key_used": false,
-      "main_unchanged": true,
+      "main_unchanged": false,
       "baseline_unchanged": true,
       "development_unchanged": true,
       "physical_ARM_validated": false,
       "real_upgrade_validated": false,
       "documentation": "autolab/PRODUCTION_DELIVERY.md",
       "pending": [
-        "explicit_owner_approval_exact_source_and_merge",
         "verify_production_signature_and_recover_artifact",
         "controlled_physical_validation_and_backup",
         "generalize_to_new_changes"
-      ]
+      ],
+      "production_run_id": 52644674909,
+      "production_commit": "665f75152fa95512f0aa63b45cd12a3b9c7d5e40",
+      "production_job_ids": {
+        "preflight": 162914826796,
+        "sign_production": 162914946762
+      },
+      "production_preflight_artifact_id": 18195014742,
+      "production_preflight_status": "success"
     },
     "documentation": "autolab/PRODUCTION_BRIDGE.md"
   }
