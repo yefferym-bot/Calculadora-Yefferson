@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "base_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
+  "version_code": 162,
+  "version_name": "4.16.100",
+  "test_only": true,
+  "changes": [
+    {
+      "path": "app/src/main/assets/ui/menu/bottom-nav.js",
+      "before_sha256": "f5aa17f41b8aec66312c407eb6fa81a97f8efd22ecb197d158b37fee90219607",
+      "after_sha256": "da37e4bdb5f5a5d59fc148070ba57bbc26cb894297bbe3bcd6f933f2604947da",
+      "append_utf8": "\n/* AutoLab reusable pipeline rehearsal: no functional change. */\n"
+    }
+  ]
+}
