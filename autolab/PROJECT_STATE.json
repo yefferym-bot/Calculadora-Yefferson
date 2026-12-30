@@ -473,7 +473,6 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage12_authorized_production_signing_and_delivery",
     "adapt_pipeline_to_real_authorized_product_change",
     "physical_ARM_multidevice_data_and_release_validation",
     "LAB-165-JANK-DIAGNOSTIC",
@@ -520,10 +519,11 @@
     ],
     "completed": [
       10,
-      11
+      11,
+      12
     ],
-    "next_stage": 12,
-    "status": "stage12_owner_authorized_merged_production_running",
+    "next_stage": null,
+    "status": "first_authorized_signed_delivery_verified",
     "stage10": {
       "branch": "autolab/release-check",
       "commit": "bb6cb760c72865828d2d6e863048d53ec1ce44c2",
@@ -710,7 +710,7 @@
       "development_unchanged": true
     },
     "stage12": {
-      "status": "production_authorized_merged_ci_running",
+      "status": "verified_first_production_delivery",
       "branch": "autolab/production-delivery",
       "commit": "89100f72da61cedeec6be62ce94a00ffb62b295d",
       "run_id": 52644020341,
@@ -750,7 +750,7 @@
       },
       "connector_workflow_dispatch_available": false,
       "production_delivery_authorized": true,
-      "production_key_used": false,
+      "production_key_used": true,
       "main_unchanged": false,
       "baseline_unchanged": true,
       "development_unchanged": true,
@@ -758,7 +758,6 @@
       "real_upgrade_validated": false,
       "documentation": "autolab/PRODUCTION_DELIVERY.md",
       "pending": [
-        "verify_production_signature_and_recover_artifact",
         "controlled_physical_validation_and_backup",
         "generalize_to_new_changes"
       ],
@@ -769,8 +768,48 @@
         "sign_production": 162914946762
       },
       "production_preflight_artifact_id": 18195014742,
-      "production_preflight_status": "success"
+      "production_preflight_status": "success",
+      "production_run_status": "success",
+      "production_job_results": {
+        "preflight": "success",
+        "sign_production": "success",
+        "sign_rehearsal": "skipped"
+      },
+      "production_artifact_id": 18196981063,
+      "production_artifact_crc": "pass",
+      "production_artifact_entries": 6,
+      "production_apk_sha256": "48c96a7f9e9412e95aaf978e6ba441947e2198f104f1ef2bd8ea27cd8dc8fb8e",
+      "production_apk_bytes": 17534224,
+      "production_apk_entries": 252,
+      "production_apk_crc": "pass",
+      "production_certificate_sha256": "4e9e5117da74ce74896871d87a2b679489eb633da158d90711b4d9d057750733",
+      "production_certificate_local_keytool_match": true,
+      "production_signature_ci": {
+        "v1": true,
+        "v2": true,
+        "meta_inf_warnings": true
+      },
+      "production_payload_entries_unchanged": 249,
+      "production_payload_comparison_local": "pass",
+      "production_abis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "production_elf_verified_locally": true,
+      "production_direct_apk_extracted": true,
+      "public_release_created": false,
+      "main_protected": true,
+      "production_artifact_retention_days": 7
     },
     "documentation": "autolab/PRODUCTION_BRIDGE.md"
+  },
+  "current_main_commit": "665f75152fa95512f0aa63b45cd12a3b9c7d5e40",
+  "latest_production_delivery": {
+    "run_id": 52644674909,
+    "artifact_id": 18196981063,
+    "version_code": 161,
+    "version_name": "4.16.99",
+    "apk_sha256": "48c96a7f9e9412e95aaf978e6ba441947e2198f104f1ef2bd8ea27cd8dc8fb8e",
+    "scope": "signed_delivery_verified_physical_testing_pending"
   }
 }
