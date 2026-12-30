@@ -1,9 +1,10 @@
 name: AutoLab 3.0 - Coordinated feedback
 on:
   push:
-    branches: [autolab/optimization-3, autolab/validation-quick, autolab/validation-selective]
+    branches: [autolab/performance-3, autolab/validation-quick, autolab/validation-selective]
     paths:
       - 'autolab/flow/**'
+      - 'autolab/performance/**'
       - 'autolab/optimization/**'
       - 'autolab/reusable/**'
       - '.github/workflows/autolab-3-flow.yml'
@@ -15,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   plan:
-    if: github.ref == 'refs/heads/autolab/optimization-3' || github.ref == 'refs/heads/autolab/validation-quick' || github.ref == 'refs/heads/autolab/validation-selective'
+    if: github.ref == 'refs/heads/autolab/performance-3' || github.ref == 'refs/heads/autolab/validation-quick' || github.ref == 'refs/heads/autolab/validation-selective'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -34,6 +35,8 @@ jobs:
           python3 autolab/flow/test_flow.py 2>&1 | tee plan-results/tests.txt
           python3 autolab/flow/test_dependency.py 2>&1 | tee plan-results/dependency-tests.txt
           python3 autolab/optimization/test_diagnosis.py 2>&1 | tee plan-results/diagnosis-tests.txt
+          python3 autolab/performance/test_performance.py 2>&1 | tee plan-results/performance-tests.txt
+          python3 autolab/performance/perf_candidate.py Calculadora-Yefferson-Proyecto.zip autolab/reusable/candidate.json autolab/reusable/candidate.json
           python3 autolab/flow/flow.py plan . plan-results
       - uses: actions/upload-artifact@v6
         with:
@@ -88,6 +91,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 autolab/performance/perf_candidate.py Calculadora-Yefferson-Proyecto.zip autolab/reusable/candidate.json autolab/reusable/candidate.json
           D="$RUNNER_TEMP/autolab-build"
           mkdir -p "$D" "$RUNNER_TEMP/truchapp-lab-src"
           python3 autolab/reusable/recipe.py Calculadora-Yefferson-Proyecto.zip autolab/reusable/previous.json autolab/reusable/candidate.json "$D"
@@ -226,14 +230,14 @@ jobs:
           api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
-          cores: 2
+          cores: ${{ matrix.api == 33 && 3 || 2 }}
           ram-size: ${{ matrix.ram }}
           emulator-boot-timeout: 600
           disable-linux-hw-accel: false
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
-            python3 lab-build/smoke.py --apk lab-build/TruchApp-AutoLab-debug-NO-INSTALAR.apk --out lab-results --api ${{ matrix.api }} --interactions && python3 lab-build/performance.py --out lab-results/performance --functional lab-results/report.json --api ${{ matrix.api }}
+            python3 autolab/performance/android_timing.py ${{ matrix.api }}
       - name: Verify Android reports
         shell: bash
         run: |
@@ -281,8 +285,7 @@ jobs:
           python3 autolab/reusable/verify_candidate.py lab-build "$RUNNER_TEMP/truchapp-browser-src" browser-results/source-identity.json
       - name: Install Playwright and Chromium
         run: |
-          python3 -m pip install --disable-pip-version-check playwright==1.57.0
-          python3 -m playwright install --with-deps chromium
+          python3 autolab/performance/browser_setup.py browser-results/browser-preparation.json
       - name: Verify expected cases
         run: python3 "$RUNNER_TEMP/truchapp-browser-src/tools/test-lab/interactions/selftest.py"
       - name: Run browser interactions
@@ -331,6 +334,7 @@ jobs:
       - name: Validate candidate and same-run laboratory and upgrade
         run: |
           mkdir -p release-gate
+          python3 autolab/performance/perf_candidate.py Calculadora-Yefferson-Proyecto.zip autolab/reusable/candidate.json autolab/reusable/candidate.json
           python3 autolab/reusable/gate_candidate.py evidence release-gate/decision.json
       - uses: actions/upload-artifact@v6
         with:

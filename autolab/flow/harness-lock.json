@@ -15,7 +15,11 @@
     "autolab/reusable/upgrade_test.py": "c9fd8a2439b2ab097b0c0ae62e4905b4111dbafd",
     "autolab/reusable/verify_candidate.py": "76dffa135ea9a3e181c9db99b42c5b8ee2dc20bc",
     "autolab/reusable/verify_release.py": "4c1067dbf275bf51290b4779d4e9639e3ce4d63a",
-    "autolab/reusable/gate_candidate.py": "0a8f44f3248efaf59a017d8c77faf3684364c3cd",
-    "autolab/flow/reference-workflow.yml": "4321e294f6f712749c09918ad8bd0d72312f0f25"
+    "autolab/reusable/gate_candidate.py": "4ee134ea680aaf2ca3d39678e2682e26963630c4",
+    "autolab/flow/reference-workflow.yml": "4321e294f6f712749c09918ad8bd0d72312f0f25",
+    "autolab/performance/perf_candidate.py": "38f31656a9b5f5111d3e55e167f8d8766b6ba25f",
+    "autolab/performance/browser_setup.py": "d9d463ff7f189b562d0ee915434063ef8042bcb1",
+    "autolab/performance/android_timing.py": "c31a873ab44d7c4de770409a8ca8129c246bf812",
+    "autolab/performance/test_performance.py": "7477b5a567c0dbf7b359c7eec0ab93910fdbcfc0"
   }
 }

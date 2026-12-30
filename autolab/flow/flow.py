@@ -12,7 +12,7 @@ from fixtures import branch,prepare,fixture_mode,NORMAL,FIXTURES
 from evidence import browser,verify
 from failure_evidence import storage_excerpt
 REPO='yefferym-bot/Calculadora-Yefferson'
-REF='refs/heads/autolab/optimization-3'
+REF='refs/heads/autolab/performance-3'
 FLOW='.github/workflows/autolab-3-flow.yml'
 MODES={'quick':{'quick-browser'},'selective':{'candidate-build','browser-interactions','android-smoke'},'integral':{'candidate-build','browser-interactions','android-smoke','upgrade-and-storage','release-gate','release-rehearsal'}}
 CORE=set.union(*MODES.values())
@@ -59,11 +59,36 @@ def check_workflow(root):
             original_cmd='gradle :app:testDebugUnitTest --tests com.yefferson.calculadora.data.StorageTest --no-daemon --stacktrace 2>&1 | tee "$D/storage-tests.log"'
             require(step['run'].count(wrapped)==1,'Wrong dependency retry wrapper')
             step['run']=step['run'].replace(wrapped,original_cmd);steps[index]=step;body['steps']=steps
+        # Only these exact experimental deltas are permitted. Normalize to the
+        # immutable original job body before comparing everything else.
+        gen='python3 autolab/performance/perf_candidate.py Calculadora-Yefferson-Proyecto.zip autolab/reusable/candidate.json autolab/reusable/candidate.json'
+        def edit_step(label,change):
+            steps=list(body['steps']);found=[i for i,s in enumerate(steps) if s.get('name')==label]
+            require(len(found)==1,'Missing experimental step '+label)
+            i=found[0];steps[i]=change(dict(steps[i]));body['steps']=steps
+        def remove_generation(step):
+            needle=gen+'\n'
+            require(step['run'].count(needle)==1,'Missing exact recipe generation')
+            step['run']=step['run'].replace(needle,'',1);return step
+        if name=='candidate-build':edit_step('Verify manifest and reconstruct candidate',remove_generation)
+        if name=='release-gate':edit_step('Validate candidate and same-run laboratory and upgrade',remove_generation)
+        if name=='android-smoke':
+            def android_delta(step):
+                opts=dict(step['with'])
+                require(opts['cores']=='${{ matrix.api == 33 && 3 || 2 }}' and opts['script']=='python3 autolab/performance/android_timing.py ${{ matrix.api }}\n','Wrong experimental Android setup')
+                opts['cores']=2;opts['script']='python3 lab-build/smoke.py --apk lab-build/TruchApp-AutoLab-debug-NO-INSTALAR.apk --out lab-results --api ${{ matrix.api }} --interactions && python3 lab-build/performance.py --out lab-results/performance --functional lab-results/report.json --api ${{ matrix.api }}\n';step['with']=opts;return step
+            edit_step('Run Android and performance against the same APK',android_delta)
+        if name=='browser-interactions':
+            def browser_delta(step):
+                require(step['run']=='python3 autolab/performance/browser_setup.py browser-results/browser-preparation.json\n','Wrong experimental Chromium setup')
+                step['run']='python3 -m pip install --disable-pip-version-check playwright==1.57.0\npython3 -m playwright install --with-deps chromium\n'
+                return step
+            edit_step('Install Playwright and Chromium',browser_delta)
         require(body=={k:v for k,v in j.items() if k not in ('if','needs')},'Original job body changed '+name)
     require(as_needs(w['jobs']['quick-browser']['needs'])=={'plan'} and w['jobs']['quick-browser']['if']=="needs.plan.outputs.mode == 'quick'",'Quick routing')
     require(as_needs(w['jobs']['summary']['needs'])==CORE|{'plan'} and w['jobs']['summary']['if']=='always()','Missing final reporting')
     lock=read(root/'autolab/flow/harness-lock.json')
-    require(lock['reference']=='aa1992cb3544579b78b74d7ea16f5d5cd05824c9' and set(lock['files'])=={p.relative_to(root).as_posix() for p in (root/'autolab/reusable').iterdir() if p.is_file() and p.name not in ('candidate.json','previous.json')}|{'autolab/flow/reference-workflow.yml'},'Incomplete harness lock')
+    require(lock['reference']=='aa1992cb3544579b78b74d7ea16f5d5cd05824c9' and set(lock['files'])=={p.relative_to(root).as_posix() for p in (root/'autolab/reusable').iterdir() if p.is_file() and p.name not in ('candidate.json','previous.json')}|{'autolab/flow/reference-workflow.yml'}|{'autolab/performance/'+name for name in ('perf_candidate.py','browser_setup.py','android_timing.py','test_performance.py')},'Incomplete harness lock')
     for path,h in lock['files'].items():require(blob(root/path)==h,'Harness blob mismatch '+path)
     return p
 def make_plan(root,out):

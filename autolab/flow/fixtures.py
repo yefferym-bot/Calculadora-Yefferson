@@ -1,7 +1,7 @@
 """Deterministic non-promotable visual fixtures. Never modify committed recipes."""
 import base64,hashlib,json,os,sys,zipfile
 from pathlib import Path
-NORMAL='autolab/optimization-3'
+NORMAL='autolab/performance-3'
 FIXTURES={
 'autolab/validation-quick':{'mode':'quick','risk':'low','path':'app/src/main/assets/ui/intro/intro.css','old':'#yb-ob .yb-welcome-sc .yb-welcome-fb .yb-welcome-ey{fill:#073b4c}','new':'#yb-ob .yb-welcome-sc .yb-welcome-fb .yb-welcome-ey{fill:#083c4d}','before':'730eac40e1a5fc2622574adc687ae069265963929c8c90a2692b1eba76ea262f','after':'91a230afb436119a07578cf2a1bf29839e51e01fcdc9d23a57c851b65263ecee'},
 'autolab/validation-selective':{'mode':'selective','risk':'medium','path':'app/src/main/assets/ui/menu/bottom-nav.css','old':'#bottomNav .nav-ico svg{display:block;width:25px;height:25px;','new':'#bottomNav .nav-ico svg{display:block;width:24px;height:24px;','before':'c496b4621023989e611eabaf4745774b60b2539d6b2a9506df28c08f7c7187c4','after':'900911b5fce8aef1f1e2d2c4ccebee8e6bdf8590d744838a3e7aa151115bfd3a'}}
