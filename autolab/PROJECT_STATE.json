@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_3_recovery_feedback_integration_validation_running",
+    "status": "stage_3_feedback_recovery_retry_running",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "6801f4247320cfba109ce82f409f06ca770cde00",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "verify_feedback_run_then_controlled_same_run_retry_and_android_evidence",
+    "next": "verify_attempt_2_android_and_retained_evidence",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1160,7 +1160,7 @@
       "commit": "839d08d5035aeb5b1f1dbe7c978155d1c3a9e299",
       "run_id": 52745897350,
       "build_job_id": 163250421732,
-      "status": "attempt_1_in_progress",
+      "status": "attempt_2_in_progress",
       "scope": "experimental_debug_build_browser_android_api29",
       "controlled_failure": true,
       "test_only": true,
@@ -1168,7 +1168,22 @@
       "production_authorized": false,
       "permanent_key_used": false,
       "android_recovery_validated": false,
-      "automatic_retry": false
+      "automatic_retry": false,
+      "attempt_1": {
+        "build_job_id": 163250421732,
+        "browser_job_id": 163251732035,
+        "android_job_id": 163251731973,
+        "controlled_failure_confirmed": true,
+        "build_artifact_id": 18237973956,
+        "browser_artifact_id": 18239307231,
+        "source_sha256": "395354b81dfa17cf3d06171533e17a794d1850d33bd62d2a4d49cca0378a8162",
+        "debug_apk_sha256": "0a0ff52ca5ad50c8d54533c185156b016fecc103f5f1ba0fcaf0837172ef7525"
+      },
+      "attempt_2": {
+        "retry_api_success": true,
+        "android_job_id": 163253364311,
+        "status": "in_progress"
+      }
     }
   }
 }
