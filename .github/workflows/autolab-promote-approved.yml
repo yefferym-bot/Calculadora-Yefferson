@@ -1,0 +1,139 @@
+name: AutoLab - Promote reviewed candidate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'autolab/promotion/approval.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: autolab-reviewed-production
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Resolve explicitly approved evidence
+        id: approval
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          python3 - <<'PY'
+          import json,os,re
+          a=json.load(open('autolab/promotion/approval.json'))
+          assert type(a['candidate_run']) is int and a['candidate_run']>0 and re.fullmatch('[0-9a-f]{40}',a['candidate_commit'])
+          assert set(a['artifacts'])=={'build','gate','release'} and all(type(i) is int and i>0 for i in a['artifacts'].values())
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              print('run='+str(a['candidate_run']),file=f)
+              print('commit='+a['candidate_commit'],file=f)
+              for k,i in a['artifacts'].items():print(k+'='+str(i),file=f)
+          PY
+          RUN=$(python3 -c "import json;print(json.load(open('autolab/promotion/approval.json'))['candidate_run'])")
+          COMMIT=$(python3 -c "import json;print(json.load(open('autolab/promotion/approval.json'))['candidate_commit'])")
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN" > evidence/run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/jobs?per_page=100" > evidence/jobs.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" > evidence/artifacts.json
+          TREE=$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$COMMIT" --jq .tree.sha)
+          gh api "repos/$GITHUB_REPOSITORY/git/trees/$TREE?recursive=1" > evidence/tree.json
+      - uses: actions/download-artifact@v7
+        with:
+          artifact-ids: ${{ steps.approval.outputs.build }}
+          run-id: ${{ steps.approval.outputs.run }}
+          github-token: ${{ github.token }}
+          path: evidence/build
+      - uses: actions/download-artifact@v7
+        with:
+          artifact-ids: ${{ steps.approval.outputs.gate }}
+          run-id: ${{ steps.approval.outputs.run }}
+          github-token: ${{ github.token }}
+          path: evidence/gate
+      - uses: actions/download-artifact@v7
+        with:
+          artifact-ids: ${{ steps.approval.outputs.release }}
+          run-id: ${{ steps.approval.outputs.run }}
+          github-token: ${{ github.token }}
+          path: evidence/release
+      - name: Enforce reviewed version and trusted candidate evidence
+        run: python3 autolab/promotion/approval.py evidence preflight
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-approved-promotion-input
+          path: preflight/
+          retention-days: 1
+          if-no-files-found: error
+
+  sign:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-approved-promotion-input
+          path: preflight
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install signature tools
+        run: sdkmanager 'build-tools;35.0.0'
+      - name: Verify preflight before accessing key
+        id: version
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,os,pathlib
+          p=json.load(open('autolab/promotion/approval.json'));d=json.load(open('preflight/decision.json'))
+          assert d['status']=='preflight_passed' and d['test_only'] is False and d['commit']==os.environ['GITHUB_SHA'] and d['run_id']==int(os.environ['GITHUB_RUN_ID']) and d['ref']==os.environ['GITHUB_REF']
+          assert hashlib.sha256(pathlib.Path('preflight/input.apk').read_bytes()).hexdigest()==d['input_apk_sha256']==p['apk_sha256']
+          assert hashlib.sha256(pathlib.Path('autolab/promotion/current.json').read_bytes()).hexdigest()==p['recipe_sha256']==d['recipe_sha256']
+          assert type(p['version_code']) is int and p['version_code']==d['version_code']
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('code='+str(d['version_code']),file=f)
+          PY
+      - name: Sign exact APK; do not run product build with secrets
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir production-results
+          K="$RUNNER_TEMP/autolab-promotion.jks"
+          trap 'rm -f "$K"' EXIT
+          test "$GITHUB_REF" = refs/heads/main
+          test -n "$KEYSTORE_BASE64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEY_PASSWORD"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$K"
+          unset KEYSTORE_BASE64
+          CERT=$(keytool -exportcert -keystore "$K" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" | sha256sum | cut -d' ' -f1)
+          test "$CERT" = 4e9e5117da74ce74896871d87a2b679489eb633da158d90711b4d9d057750733
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$K" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled false --v4-signing-enabled false --out production-results/TruchApp-FIRMADO.apk preflight/input.apk
+          rm -f "$K"
+          unset KEYSTORE_PASSWORD KEY_PASSWORD KEY_ALIAS
+          printf '%s\n' "$CERT" > production-results/certificate-sha256.txt
+      - name: Verify final signature and payload
+        run: |
+          python3 autolab/promotion/verify_signed.py preflight/input.apk production-results/TruchApp-FIRMADO.apk preflight/decision.json "$(cat production-results/certificate-sha256.txt)" production production-results
+          cp preflight/decision.json production-results/decision.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: TruchApp-${{ steps.version.outputs.code }}-RELEASE-FIRMADA
+          path: production-results/
+          retention-days: 7
+          if-no-files-found: error

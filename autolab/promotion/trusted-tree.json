@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "template_commit": "aa1992cb3544579b78b74d7ea16f5d5cd05824c9",
+  "files": [
+    {
+      "path": ".github/workflows/autolab-production-delivery.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0d5237572486f405c4f46b1a95df7500737810c"
+    },
+    {
+      "path": ".github/workflows/autolab-reusable-candidate.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4321e294f6f712749c09918ad8bd0d72312f0f25"
+    },
+    {
+      "path": ".github/workflows/build-from-zip.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8709822d626143d9596a38231c5904e5869d590"
+    },
+    {
+      "path": ".github/workflows/truchapp-test-lab.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "213bde627b4e990a6408b54617bdbc7478c4e3d9"
+    },
+    {
+      "path": "autolab/production/policy.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b52fbb2a1ce1a4f9b267f31a85db1ea57d796688"
+    },
+    {
+      "path": "autolab/production/preflight.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b2a3907853265cee3a7668017bcccdd97c3d23c"
+    },
+    {
+      "path": "autolab/production/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d87fa66e0057da5a9994d04096224e916c86449"
+    },
+    {
+      "path": "autolab/production/verify_signed.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a254fb3d577208489888f6a69a9c966b652ecec"
+    },
+    {
+      "path": "autolab/reusable/analyze.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9867cacc5dde2dd243d14ba0fd8d4f6032cd86a"
+    },
+    {
+      "path": "autolab/reusable/apply_zip_patch.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e1d5e5c10851dd6e4b2a113ce5177abda41c9e6"
+    },
+    {
+      "path": "autolab/reusable/assets.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fa0acc6926c00f1a4f0fc4c1f651b1954f0ed9b"
+    },
+    {
+      "path": "autolab/reusable/cleanup_selftest.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90380ad793dbeda5c749c1de4984efe2fd98cda5"
+    },
+    {
+      "path": "autolab/reusable/gate_candidate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80b3580c48dd2262773e3951b784c22c0ddb4a5a"
+    },
+    {
+      "path": "autolab/reusable/patch_perfetto_cleanup.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad4dbde995353e76b80199a2a135d521e282d48b"
+    },
+    {
+      "path": "autolab/reusable/prepare_release.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1851ff0fb96641bac2f80f3a45559da30a5bea69"
+    },
+    {
+      "path": "autolab/reusable/prepare_upgrade.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d88b65c57b8a2ab205da1e4622c4111af6f40be7"
+    },
+    {
+      "path": "autolab/reusable/quality_checks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45b025ac973164a91dcf004ae6fd8b6b2e6d6c3e"
+    },
+    {
+      "path": "autolab/reusable/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75217a5f07c6287ee274eab114054d6c0f381535"
+    },
+    {
+      "path": "autolab/reusable/recipe.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac641d44e56f2e316cc6818942875200ac471568"
+    },
+    {
+      "path": "autolab/reusable/upgrade_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9fd8a2439b2ab097b0c0ae62e4905b4111dbafd"
+    },
+    {
+      "path": "autolab/reusable/UpgradeProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e1e02b168dfa7d47fce0959881b7d8d46ddf842"
+    },
+    {
+      "path": "autolab/reusable/verify_candidate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76dffa135ea9a3e181c9db99b42c5b8ee2dc20bc"
+    },
+    {
+      "path": "autolab/reusable/verify_release.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c1067dbf275bf51290b4779d4e9639e3ce4d63a"
+    },
+    {
+      "path": "Calculadora-Yefferson-Proyecto.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2eb31b3dbb357b0b285410e474d3e0b0da845c8a"
+    }
+  ]
+}

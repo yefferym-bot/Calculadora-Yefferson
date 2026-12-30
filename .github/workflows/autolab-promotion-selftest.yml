@@ -1,0 +1,90 @@
+name: AutoLab - Promotion policy selftest
+on:
+  push:
+    branches: [autolab/reusable-promotion]
+    paths:
+      - 'autolab/promotion/**'
+      - '.github/workflows/autolab-promote-approved.yml'
+      - '.github/workflows/autolab-promotion-selftest.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  policy-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify policy with simulated evidence
+        run: |
+          mkdir policy-results
+          set -o pipefail
+          python3 autolab/promotion/selftest.py 2>&1 | tee policy-results/tests.txt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-promotion-policy-selftest
+          path: policy-results/
+          retention-days: 7
+          if-no-files-found: error
+
+  real-evidence-rehearsal:
+    needs: policy-tests
+    if: github.ref == 'refs/heads/autolab/reusable-promotion' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: aa1992cb3544579b78b74d7ea16f5d5cd05824c9
+          path: candidate-recipes
+          persist-credentials: false
+      - name: Retrieve real candidate evidence metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52649781162" > evidence/run.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52649781162/jobs?per_page=100" > evidence/jobs.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52649781162/artifacts?per_page=100" > evidence/artifacts.json
+          gh api "repos/$GITHUB_REPOSITORY/git/trees/8d47394f64425746948ac582c6d8d393006b0855?recursive=1" > evidence/tree.json
+      - uses: actions/download-artifact@v7
+        with:
+          artifact-ids: '18197379878'
+          run-id: 52649781162
+          github-token: ${{ github.token }}
+          path: evidence/build
+      - uses: actions/download-artifact@v7
+        with:
+          artifact-ids: '18200240467'
+          run-id: 52649781162
+          github-token: ${{ github.token }}
+          path: evidence/gate
+      - uses: actions/download-artifact@v7
+        with:
+          artifact-ids: '18198394751'
+          run-id: 52649781162
+          github-token: ${{ github.token }}
+          path: evidence/release
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install official Android verifier
+        run: sdkmanager 'build-tools;35.0.0'
+      - name: Verify real evidence and rehearse signing without permanent secrets
+        run: python3 autolab/promotion/rehearse.py evidence candidate-recipes rehearsal-results
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-reusable-promotion-rehearsal-report
+          path: rehearsal-results/
+          retention-days: 7
+          if-no-files-found: error
