@@ -1053,10 +1053,10 @@
     }
   },
   "optimization_3": {
-    "status": "stage_7_hardening_integrated_integral_regression_blocked_dependency_http429",
+    "status": "stage_7_dependency_429_fix_integrated_integral_regression_running",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
-    "commit": "2a23d1b28a521fa17a1358316d9734d60128f72c",
+    "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
     "run_id": 52752551904,
     "job_id": 163272872078,
     "artifact_id": 18240444798,
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "review_dependency_429_and_diagnostic_gap_then_fresh_integral_regression",
+    "next": "verify_integral_run_52773092677_and_dependency_retry_report_then_close_stage_7",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1321,7 +1321,7 @@
       "tests_passed": 44
     },
     "flow_integration": {
-      "status": "integral_regression_blocked_external_dependency",
+      "status": "dependency_recovery_integrated_regression_running",
       "run_id": 52753954660,
       "plan_job_id": 163277621898,
       "plan_artifact_id": 18242256557,
@@ -1344,8 +1344,8 @@
       "automatic_retry": false,
       "production_gate_unchanged": true,
       "required_followup": [
-        "review_dependency_http429_and_diagnostic_log_fallback",
-        "fresh_integral_validation_attempt_1",
+        "verify_new_integral_regression_and_storage_report",
+        "inspect_dependency_retry_report_and_evidence",
         "close_stage_7_after_full_success",
         "stage_8_controlled_comparative_validation"
       ],
@@ -1505,6 +1505,60 @@
           "automatic_retry": false,
           "correction_validated": false
         }
+      },
+      "dependency_recovery": {
+        "status": "policy_tests_passed_integral_running",
+        "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
+        "previous_commit": "2a23d1b28a521fa17a1358316d9734d60128f72c",
+        "prior_failed_run": 52767273905,
+        "prior_failed_job": 163324096989,
+        "dependency": "org.robolectric:nativeruntime-dist-compat:1.0.16",
+        "http_status": 429,
+        "maximum_attempts": 2,
+        "default_delay_seconds": 120,
+        "maximum_delay_seconds": 300,
+        "only_exact_pretest_resolution_failure": true,
+        "automatic_workflow_retry": false,
+        "dependency_version_changed": false,
+        "storage_tests_unchanged": true,
+        "artifact_fallback_verified_by_tests": true,
+        "real_server_retry_validated": false,
+        "coordinator_tests": 23,
+        "dependency_tests": 26,
+        "diagnosis_tests": 24,
+        "run_id": 52773092677,
+        "plan_job_id": 163342605393,
+        "plan_artifact_id": 18250176576,
+        "plan_archive_sha256": "f9bc215e808c25b27ea78c74863ff84b2752c9c24bbe58a7439b53a2ab4833ea",
+        "plan_archive_crc_sha256_verified": true,
+        "regression_runs": {
+          "audit": 52773092716,
+          "decision": 52773092752,
+          "diagnosis": 52773092720,
+          "status": "success"
+        },
+        "latest_jobs": [
+          {
+            "id": 163342605393,
+            "name": "plan",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 163342739111,
+            "name": "candidate-build",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "id": 163342742542,
+            "name": "quick-browser",
+            "status": "completed",
+            "conclusion": "skipped"
+          }
+        ],
+        "integral_completed": false,
+        "production_authorized": false
       }
     }
   }
