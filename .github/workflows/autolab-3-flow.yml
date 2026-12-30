@@ -4,6 +4,7 @@ on:
     branches: [autolab/optimization-3, autolab/validation-quick, autolab/validation-selective]
     paths:
       - 'autolab/flow/**'
+      - 'autolab/optimization/**'
       - 'autolab/reusable/**'
       - '.github/workflows/autolab-3-flow.yml'
 permissions:
