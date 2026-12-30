@@ -46,3 +46,6 @@ Etapa 12: [ensayo de firma aprobado](https://github.com/yefferym-bot/Calculadora
 
 ## Primera entrega definitiva firmada
 [Run 52644674909](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52644674909) aprobado. [TruchApp 161 / 4.16.99 firmado](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52644674909/artifacts/18196981063). Firma histórica y contenido comprobados. Retención 7 días. Validación física y adaptación a futuras mejoras pendientes. Las doce etapas se han demostrado para este candidato, en sus respectivos alcances.
+
+## AutoLab 2.1
+Usuario confirma instalación exitosa de 161 en teléfono y acceso al lote. [Candidato versionado 162 de ensayo](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52646166956): build y Chromium aprobados, otros jobs en curso al consultar. [Pruebas de política de promoción](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52646711292): 9/9 simuladas, sin firma. [Detalle](REUSABLE_PIPELINE.md). 162 no instalar; no nueva entrega firmada.
