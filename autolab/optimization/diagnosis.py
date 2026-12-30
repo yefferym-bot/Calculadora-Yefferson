@@ -15,6 +15,7 @@ RULES=[
  ('artifact_missing','high','review_producer_consumer_and_expiry',r'##\[error\]Unable to download artifact\(s\): Artifact not found for name: [A-Za-z0-9_.-]+\s*$'),
  ('external_provider_death','medium','review_environment_then_consider_feedback_retry',r'ActivityManager: Killing [^\r\n]+com\.yefferson\.calculadora[^\r\n]+depends on provider com\.google\.android\.gms/\.fonts\.provider\.FontsProvider in dying proc com\.google\.android\.gms\.persistent'),
  ('network_transient_candidate','medium','review_network_then_consider_feedback_retry',r'(?:##\[error\]|ERROR: )(?:(?:Connection timed out|Connection reset by peer|Temporary failure in name resolution)\s*|HTTP (?:502|503|504)\s*)$'),
+ ('dependency_rate_limited','high','review_dependency_rate_limit_and_bounded_retry',r"^(?:>\s*|Caused by: org\.gradle\.internal\.resource\.transport\.http\.HttpErrorStatusCodeException: )?Could not GET 'https://repo\.maven\.apache\.org/maven2/[^'\s]+'. Received status code 429 from server: Too Many Requests\s*$"),
  ('build_or_test_failure','high','inspect_first_failing_task',r'(?:^FAILURE: Build failed with an exception\.|^BUILD FAILED(?: in [^\r\n]+)?$|^FAIL: test_[A-Za-z0-9_]+(?: .*)?$)'),
 ]
 def require(ok,msg):

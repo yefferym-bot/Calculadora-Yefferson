@@ -32,6 +32,8 @@ jobs:
           set -euo pipefail
           mkdir plan-results
           python3 autolab/flow/test_flow.py 2>&1 | tee plan-results/tests.txt
+          python3 autolab/flow/test_dependency.py 2>&1 | tee plan-results/dependency-tests.txt
+          python3 autolab/optimization/test_diagnosis.py 2>&1 | tee plan-results/diagnosis-tests.txt
           python3 autolab/flow/flow.py plan . plan-results
       - uses: actions/upload-artifact@v6
         with:
@@ -455,7 +457,7 @@ jobs:
           cd "$RUNNER_TEMP/truchapp-lab-src"
           D="$GITHUB_WORKSPACE/upgrade-results"
           F="$GITHUB_WORKSPACE/fixtures"
-          gradle :app:testDebugUnitTest --tests com.yefferson.calculadora.data.StorageTest --no-daemon --stacktrace 2>&1 | tee "$D/storage-tests.log"
+          python3 "$GITHUB_WORKSPACE/autolab/flow/dependency_retry.py" "$D"
           cp app/build/test-results/testDebugUnitTest/TEST-com.yefferson.calculadora.data.StorageTest.xml "$D/"
           python3 - "$D" <<'PY'
           import pathlib,sys,xml.etree.ElementTree as ET,json

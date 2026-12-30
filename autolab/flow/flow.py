@@ -10,6 +10,7 @@ from knowledge import lookup,replay
 from recovery import recommendation
 from fixtures import branch,prepare,fixture_mode,NORMAL,FIXTURES
 from evidence import browser,verify
+from failure_evidence import storage_excerpt
 REPO='yefferym-bot/Calculadora-Yefferson'
 REF='refs/heads/autolab/optimization-3'
 FLOW='.github/workflows/autolab-3-flow.yml'
@@ -50,6 +51,14 @@ def check_workflow(root):
         body={k:v for k,v in actual.items() if k not in ('if','needs')}
         if name=='candidate-build':
             steps=list(body['steps']);require(steps.pop(1)=={'name':'Prepare isolated mode fixture','run':'python3 autolab/flow/fixtures.py .'},'Unexpected fixture step');body['steps']=steps
+        if name=='upgrade-and-storage':
+            steps=list(body['steps']);found=[i for i,x in enumerate(steps) if x.get('name')=='Run unchanged storage tests and build two test versions']
+            require(len(found)==1,'Missing storage step')
+            index=found[0];step=dict(steps[index])
+            wrapped='python3 "$GITHUB_WORKSPACE/autolab/flow/dependency_retry.py" "$D"'
+            original_cmd='gradle :app:testDebugUnitTest --tests com.yefferson.calculadora.data.StorageTest --no-daemon --stacktrace 2>&1 | tee "$D/storage-tests.log"'
+            require(step['run'].count(wrapped)==1,'Wrong dependency retry wrapper')
+            step['run']=step['run'].replace(wrapped,original_cmd);steps[index]=step;body['steps']=steps
         require(body=={k:v for k,v in j.items() if k not in ('if','needs')},'Original job body changed '+name)
     require(as_needs(w['jobs']['quick-browser']['needs'])=={'plan'} and w['jobs']['quick-browser']['if']=="needs.plan.outputs.mode == 'quick'",'Quick routing')
     require(as_needs(w['jobs']['summary']['needs'])==CORE|{'plan'} and w['jobs']['summary']['if']=='always()','Missing final reporting')
@@ -98,6 +107,7 @@ def excerpt(job):
     return lines,'bounded_excerpt'
 def failure_advice(d):
     if d['severity']=='critical':return 'blocked_integrity_review'
+    if d['category']=='dependency_rate_limited':return 'review_external_dependency_rate_limit'
     if d['category'] in ('workflow_validation_failure','risk_classification_failure','artifact_missing','build_or_test_failure'):return 'review_correction_new_run_if_changed'
     return 'manual_review_before_any_retry'
 def review_original(run,jobs,artifacts,expected_commit,reviewed_category):
@@ -127,10 +137,17 @@ def summary(planpath,out):
         if j['conclusion'] in ('failure','timed_out','cancelled'):
             lines,scope_note=excerpt(j['id'])
             d=diagnose(lines,j['conclusion'])
+            fallback=None
+            if j['name']=='upgrade-and-storage' and j['conclusion']=='failure' and d['category'] in ('unknown_failure','build_or_test_failure'):
+                alt,fallback=storage_excerpt(j,rid,commit,branch(),api)
+                if alt:
+                    alternate=diagnose(alt,j['conclusion'])
+                    if alternate['category']!='unknown_failure':
+                        lines,d,scope_note=alt,alternate,fallback['scope']
             k=lookup(db,lines,j['conclusion'],{'path':FLOW,'job':j['name']})
             # Related historic cases from the exact reviewed original job body are advisory, never a cause assertion.
             related=lookup(db,lines,j['conclusion'],{'path':'.github/workflows/autolab-reusable-candidate.yml','job':j['name']}) if j['name'] not in ('plan','quick-browser') else None
-            diagnoses.append({'job':j['name'],'log_scope':scope_note,'diagnosis':d,'exact_context_memory':k['matches'],'related_reference_cases':related['matches'] if related else [],'recovery_advice':failure_advice(d)})
+            diagnoses.append({'job':j['name'],'log_scope':scope_note,'fallback_evidence':fallback,'diagnosis':d,'exact_context_memory':k['matches'],'related_reference_cases':related['matches'] if related else [],'recovery_advice':failure_advice(d)})
     coverage=None
     if not route['unexpected'] and mode in ('quick','selective'):
         try:coverage=verify(p,branch(),data,api)
