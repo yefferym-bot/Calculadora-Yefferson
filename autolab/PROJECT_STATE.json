@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_8_round_2_verified",
+    "status": "stage_8_round_3_in_progress",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "launch_third_paired_benchmark_then_final_evidence_and_comparison",
+    "next": "verify_stage8_pair3_full_evidence_then_final_three_pair_comparison",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1665,7 +1665,7 @@
       "main_unchanged": true
     },
     "stage_8": {
-      "status": "paired_round_2_verified_observational",
+      "status": "paired_benchmark_round_3_started",
       "same_candidate_integral_runs": [
         {
           "run_id": 52649781162,
@@ -1694,7 +1694,7 @@
       "previous_recipe_blob": "9f4f3dd8ba41210a69606c2a1e5bc7b237bbb5a5",
       "base_zip_blob": "2eb31b3dbb357b0b285410e474d3e0b0da845c8a",
       "rounds_target": 3,
-      "rounds_started": 2,
+      "rounds_started": 3,
       "rounds_completed": 2,
       "round_1": [
         {
@@ -1943,7 +1943,7 @@
           "production_authorized": false
         }
       ],
-      "round_3_status": "ready_not_started",
+      "round_3_status": "in_progress_pending_evidence",
       "round_2_delta_wall_seconds": 135,
       "round_2_delta_wall_percent": 10.993485342019545,
       "round_2_delta_summed_job_seconds": 212,
@@ -1965,7 +1965,66 @@
         "total_summed_job_seconds_21": 5540,
         "total_summed_job_seconds_30": 5618,
         "verified_archives": 36
-      }
+      },
+      "round_3": [
+        {
+          "framework": "2.1",
+          "branch": "autolab/benchmark-21",
+          "parent": "15e089d461a54cfc13d8c30ddb034f7f11888a06",
+          "commit": "93a258d6146e338e9b80133659a5ada3be81aa25",
+          "run_id": 52801821637,
+          "expected_jobs": 8,
+          "attempt": 1,
+          "status": "in_progress",
+          "conclusion": null,
+          "created_at": "2026-12-30T17:23:53Z",
+          "run_started_at": "2026-12-30T17:23:53Z",
+          "workflow_comment_only": true,
+          "latest_jobs": [
+            {
+              "id": 163440947793,
+              "name": "candidate-build",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        },
+        {
+          "framework": "3.0",
+          "branch": "autolab/benchmark-30",
+          "parent": "76960e3bdaf58ddc17cb14af3195e7c3ad5c83ae",
+          "commit": "a72af2a1c8b3fc1708689dd6482065a949816468",
+          "run_id": 52801828645,
+          "expected_jobs": 10,
+          "expected_skipped": 1,
+          "attempt": 1,
+          "status": "in_progress",
+          "conclusion": null,
+          "created_at": "2026-12-30T17:23:55Z",
+          "run_started_at": "2026-12-30T17:23:55Z",
+          "workflow_comment_only": true,
+          "latest_jobs": [
+            {
+              "id": 163440973334,
+              "name": "plan",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 163441097786,
+              "name": "candidate-build",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 163441101593,
+              "name": "quick-browser",
+              "status": "completed",
+              "conclusion": "skipped"
+            }
+          ]
+        }
+      ]
     }
   }
 }
