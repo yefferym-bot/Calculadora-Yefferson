@@ -43,3 +43,6 @@ Etapa 12: leer PRODUCTION_DELIVERY.md. Ensayo aprobado run 52644020341, producci
 
 ## Primera entrega de producción completada
 Main actual 665f75152fa95512f0aa63b45cd12a3b9c7d5e40, fuente original sin modificaciones (161/4.16.99). Run 52644674909, artefacto firmado 18196981063. Leer PRODUCTION_DELIVERY.md y PROJECT_STATE.json. Próximas tareas: prueba física controlada y generalizar el flujo para nuevas mejoras autorizadas. No reutilizar sin revisión el candidato fijado para producir cambios nuevos.
+
+## AutoLab 2.1 en curso
+Leer REUSABLE_PIPELINE.md y estado reusable_pipeline en PROJECT_STATE.json. Candidato 162/4.16.100 test_only (run 52646166956), propuesta aislada de promoción (run 52646711292). Verificar resultados completos, no promover ensayo, no usar firma permanente ni fusionar nueva infraestructura sin revisión/autorización. El código de producción sigue 161. Para futuras mejoras web reconstruir receta acumulativa, no tomar ZIP original como versión más reciente si se aprueban cambios posteriores.
