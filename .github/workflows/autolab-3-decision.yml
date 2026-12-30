@@ -1,0 +1,46 @@
+name: AutoLab 3.0 - Decision engine
+on:
+  push:
+    branches: [autolab/optimization-3]
+    paths:
+      - 'autolab/optimization/**'
+      - '.github/workflows/autolab-3-decision.yml'
+permissions:
+  contents: read
+jobs:
+  decision:
+    if: github.ref == 'refs/heads/autolab/optimization-3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CANDIDATE_REFERENCE: candidate-reference
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: aa1992cb3544579b78b74d7ea16f5d5cd05824c9
+          path: candidate-reference
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded YAML parser
+        run: python3 -m pip install --disable-pip-version-check PyYAML==6.0.2
+      - name: Verify audit regression and decision engine
+        run: |
+          set -o pipefail
+          mkdir -p decision-results
+          python3 autolab/optimization/test_audit.py 2>&1 | tee decision-results/audit-tests.txt
+          python3 autolab/optimization/test_decision.py 2>&1 | tee decision-results/decision-tests.txt
+      - name: Validate actual workflow and classify real candidate without compiling
+        run: |
+          python3 autolab/optimization/preflight.py candidate-reference decision-results/preflight.json
+          python3 autolab/optimization/classifier.py candidate-reference/Calculadora-Yefferson-Proyecto.zip candidate-reference/autolab/reusable/previous.json candidate-reference/autolab/reusable/candidate.json autolab/promotion/current.json decision-results/decision.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-3-decision-evidence
+          path: decision-results/
+          retention-days: 7
+          if-no-files-found: error
