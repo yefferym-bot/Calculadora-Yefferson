@@ -1053,17 +1053,17 @@
     }
   },
   "optimization_3": {
-    "status": "stage_4_cache_benchmark_passed_stage_5_pending",
+    "status": "stage_5_diagnosis_passed_stage_6_pending",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
-    "commit": "69a07cdd0628fdda3f40a7c9fe59f82219890aa9",
-    "run_id": 52749517584,
-    "job_id": 163264136949,
-    "artifact_id": 18239737867,
+    "commit": "afd9e4738dda97f3b1d17c8633f4bcced3872bb5",
+    "run_id": 52751222132,
+    "job_id": 163268394723,
+    "artifact_id": 18241880252,
     "artifact_downloaded": true,
-    "stage": 4,
+    "stage": 5,
     "total_stages": 8,
-    "tests_passed": 10,
+    "tests_passed": 24,
     "baseline": {
       "run_id": 52649781162,
       "wall_seconds": 1097,
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "stage_5_intelligent_diagnosis",
+    "next": "stage_6_technical_knowledge_base",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1150,8 +1150,8 @@
       "real_android_recovery_verified": false
     },
     "regression_runs": {
-      "audit": 52749517412,
-      "decision": 52749517574,
+      "audit": 52751221921,
+      "decision": 52751222006,
       "status": "success"
     },
     "feedback_integration": {
@@ -1264,6 +1264,26 @@
       "wall_time_savings_certified": false,
       "changed_source_incremental_verified": false,
       "production_integration": false
+    },
+    "stage_4": {
+      "commit": "69a07cdd0628fdda3f40a7c9fe59f82219890aa9",
+      "run_id": 52749517584,
+      "job_id": 163264136949,
+      "artifact_id": 18239737867,
+      "tests_passed": 10
+    },
+    "diagnosis": {
+      "status": "passed",
+      "historical_cases": 6,
+      "unit_tests": 24,
+      "scope": "curated_historical_excerpts_advisory_only",
+      "artifact_crc_sha256_verified": true,
+      "artifact_sha256": "0f634e3a2e477531f584ab39d86ac49cb1f25bebdfa9ce4e7f1b4e1ec62d3fa0",
+      "automatic_retry": false,
+      "automatic_patch": false,
+      "production_authorized": false,
+      "operational_integration": false,
+      "blind_validation": false
     }
   }
 }
