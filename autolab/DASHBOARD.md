@@ -41,3 +41,5 @@ Etapa 11: [validación de firma y actualización](https://github.com/yefferym-bo
 Etapa 11: 24/24 pruebas de almacenamiento aprobadas, firma histórica aprobada; prueba de actualización detenida por formato de salida de instrumentación. Corrección 1/3 en [nuevo run 52642302141](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52642302141), pendiente de resultado.
 
 Etapa 11: [reintento aprobado 52642302141](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52642302141), 2/2 jobs, 24/24 almacenamiento, actualización 160→161 sintética con snapshot intacto y rechazo de firma distinta. Pendientes firma definitiva y validación física. Etapa 12 siguiente.
+
+Etapa 12: [ensayo de firma aprobado](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52644020341). 249 entradas de contenido idénticas, 6 controles negativos rechazados. [PR #1 para revisión del propietario](https://github.com/yefferym-bot/Calculadora-Yefferson/pull/1); firma permanente pendiente. No instalar ensayo.
