@@ -12,7 +12,7 @@ from fixtures import branch,prepare,fixture_mode,NORMAL,FIXTURES
 from evidence import browser,verify
 from failure_evidence import storage_excerpt
 REPO='yefferym-bot/Calculadora-Yefferson'
-REF='refs/heads/autolab/optimization-3'
+REF='refs/heads/autolab/benchmark-30'
 FLOW='.github/workflows/autolab-3-flow.yml'
 MODES={'quick':{'quick-browser'},'selective':{'candidate-build','browser-interactions','android-smoke'},'integral':{'candidate-build','browser-interactions','android-smoke','upgrade-and-storage','release-gate','release-rehearsal'}}
 CORE=set.union(*MODES.values())

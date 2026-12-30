@@ -1,7 +1,7 @@
 name: AutoLab 3.0 - Coordinated feedback
 on:
   push:
-    branches: [autolab/optimization-3, autolab/validation-quick, autolab/validation-selective]
+    branches: [autolab/benchmark-30, autolab/validation-quick, autolab/validation-selective]
     paths:
       - 'autolab/flow/**'
       - 'autolab/optimization/**'
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   plan:
-    if: github.ref == 'refs/heads/autolab/optimization-3' || github.ref == 'refs/heads/autolab/validation-quick' || github.ref == 'refs/heads/autolab/validation-selective'
+    if: github.ref == 'refs/heads/autolab/benchmark-30' || github.ref == 'refs/heads/autolab/validation-quick' || github.ref == 'refs/heads/autolab/validation-selective'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
