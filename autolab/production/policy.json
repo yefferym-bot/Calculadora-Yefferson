@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "scope": "one_exact_clean_reference",
+  "source_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
+  "rehearsal_apk_sha256": "c15efff21d9f0103b1466f76b06cd11ac281af66f0dcbd3d6c453eedba4cad76",
+  "application_id": "com.yefferson.calculadora",
+  "version_code": 161,
+  "version_name": "4.16.99",
+  "historical_certificate_sha256": "4e9e5117da74ce74896871d87a2b679489eb633da158d90711b4d9d057750733",
+  "rehearsal_certificate_sha256": "66a01036b0f93e8d076146035a44fe4b303f9d04a1d5a7d920d8c3245e67bc32",
+  "lab_run": 52619974083,
+  "lab_commit": "bb6cb760c72865828d2d6e863048d53ec1ce44c2",
+  "upgrade_run": 52642302141,
+  "upgrade_commit": "7c18c3f550b6c52308e71869009819b20092bbe2",
+  "artifacts": {
+    "release": 18187588160,
+    "gate": 18185164785,
+    "storage": 18195354764,
+    "signature": 18196570307
+  },
+  "physical_ARM_validated": false,
+  "real_data_upgrade_validated": false,
+  "authorization": "review_and_user_merge_of_this_exact_proposal_to_protected_main",
+  "production_trigger": "push_main_only"
+}

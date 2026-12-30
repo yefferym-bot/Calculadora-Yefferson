@@ -1,0 +1,8 @@
+# Primera entrega de producción — propuesta de revisión
+Este cambio añade un workflow nuevo sin modificar el ZIP, el compilador manual existente ni los workflows de laboratorio. Solo autoriza el candidato limpio 161 / 4.16.99, no mejoras futuras. La firma temporal se reemplaza en el APK ARM exacto aprobado en ensayo, verificando cada archivo interno no perteneciente a la firma; no se ejecuta Gradle ni código de producto con acceso a la clave permanente.
+
+La rama de propuesta ejecuta solo ensayo con una segunda clave descartable y no permite instalar el resultado. La firma permanente se ejecuta solo tras un push a main protegido que incluya esta propuesta; la fusión revisada por el propietario es la autorización explícita. No habilitar auto-merge. Si los artefactos previos caducaron, se bloquea. Los secretos existentes se usan solo en el paso de firma de main, nunca se solicitan al usuario ni se publican. La clave se borra; se exige certificado histórico antes de firmar.
+
+El flujo no certifica pruebas ARM físicas, migraciones históricas reales ni datos de granja. El APK firmado solo debe instalarse como actualización tras respaldo, confirmación de la versión instalada y prueba física apropiada; jamás desinstalar para resolver firma incompatible. El candidato limpio no incorpora correcciones de rendimiento ni cambios funcionales. El primer ensayo no entrega producción. No se cambia la política global de acceso a secretos del repositorio; es importante mantener el acceso de escritura restringido.
+
+Evidencias: 52619974083 (ensayo ARM), 52642302141 (firma histórica y actualización sintética). Consulte Actions para recuperar la entrega de producción si se aprueba.
