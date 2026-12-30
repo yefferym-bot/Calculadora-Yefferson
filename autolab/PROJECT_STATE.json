@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_3_selective_retry_proof_passed_stage_4_pending",
+    "status": "stage_3_recovery_feedback_integration_validation_running",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "6801f4247320cfba109ce82f409f06ca770cde00",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "stage_4_cache_and_build_optimization",
+    "next": "verify_feedback_run_then_controlled_same_run_retry_and_android_evidence",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1153,6 +1153,22 @@
       "audit": 52744695296,
       "decision": 52744695203,
       "status": "success"
+    },
+    "feedback_integration": {
+      "branch": "autolab/recovery-lab",
+      "base": "aa1992cb3544579b78b74d7ea16f5d5cd05824c9",
+      "commit": "839d08d5035aeb5b1f1dbe7c978155d1c3a9e299",
+      "run_id": 52745897350,
+      "build_job_id": 163250421732,
+      "status": "attempt_1_in_progress",
+      "scope": "experimental_debug_build_browser_android_api29",
+      "controlled_failure": true,
+      "test_only": true,
+      "production_policy_unchanged": true,
+      "production_authorized": false,
+      "permanent_key_used": false,
+      "android_recovery_validated": false,
+      "automatic_retry": false
     }
   }
 }
