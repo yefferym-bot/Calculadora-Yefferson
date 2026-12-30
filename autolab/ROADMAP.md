@@ -43,3 +43,6 @@ Candidato versionado 162 SOLO ENSAYO: build/Chromium aprobados, Android y actual
 
 ## AutoLab 2.1 — tercer ciclo aprobado
 8/8 tareas exitosas, run 52649781162. Candidato 162 de ensayo, no instalar. 52 interacciones, 24 tests de almacenamiento, actualización sintética y APK ARM descartable aprobados. Ocho artefactos recuperados y CRC comprobado, seis trazas y hashes verificados localmente. Producción 161 intacta. Pendiente lock actualizado, preflight reutilizable sin secretos y revisión/autorización de integración. Ver REUSABLE_PIPELINE.md.
+
+## AutoLab 2.1 — promoción ensayada, integración lista
+Laboratorio 8/8 y ensayo de promoción 2/2 aprobados. Run 52737987049: 9 unitarias, 10 rechazos con evidencia real, 249 entradas intactas, firma temporal v1/v2. No clave permanente ni APK nuevo instalable. [PR #2](https://github.com/yefferym-bot/Calculadora-Yefferson/pull/2) lista, 12 archivos de infraestructura, 161 intacto, pendiente autorización explícita de merge. No firmar 162. Ver REUSABLE_PIPELINE.md.
