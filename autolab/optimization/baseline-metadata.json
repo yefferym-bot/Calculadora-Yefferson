@@ -1,0 +1,2840 @@
+{
+  "schema_version": 1,
+  "repository": "yefferym-bot/Calculadora-Yefferson",
+  "description": "Completed run metadata from GitHub API; timing baseline, no credentials or log contents.",
+  "runs": [
+    {
+      "id": 52646166956,
+      "head_sha": "8958aa7fd8d385103d00bb4d11c6c5c9b7d529e7",
+      "path": ".github/workflows/autolab-reusable-candidate.yml",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_attempt": 1,
+      "created_at": "2026-12-30T00:29:27Z",
+      "run_started_at": "2026-12-30T00:29:27Z",
+      "updated_at": "2026-12-30T00:37:08Z",
+      "jobs": [
+        {
+          "id": 162919888632,
+          "name": "candidate-build",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:29:32Z",
+          "completed_at": "2026-12-30T00:31:38Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:29:32Z",
+              "completed_at": "2026-12-30T00:29:37Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:29:37Z",
+              "completed_at": "2026-12-30T00:29:41Z"
+            },
+            {
+              "name": "Verify manifest and reconstruct candidate",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:29:41Z",
+              "completed_at": "2026-12-30T00:29:42Z"
+            },
+            {
+              "name": "Run actions/setup-node@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:29:42Z",
+              "completed_at": "2026-12-30T00:29:47Z"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:29:47Z",
+              "completed_at": "2026-12-30T00:29:47Z"
+            },
+            {
+              "name": "Run android-actions/setup-android@v3",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:29:47Z",
+              "completed_at": "2026-12-30T00:29:59Z"
+            },
+            {
+              "name": "Install Android SDK",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:29:59Z",
+              "completed_at": "2026-12-30T00:30:14Z"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v4",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:30:14Z",
+              "completed_at": "2026-12-30T00:30:28Z"
+            },
+            {
+              "name": "Build isolated debug APK",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:30:28Z",
+              "completed_at": "2026-12-30T00:31:30Z"
+            },
+            {
+              "name": "Remove disposable key",
+              "number": 10,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:30Z",
+              "completed_at": "2026-12-30T00:31:30Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 11,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:30Z",
+              "completed_at": "2026-12-30T00:31:34Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 12,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:31:34Z",
+              "completed_at": "2026-12-30T00:31:34Z"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v4",
+              "number": 21,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:34Z",
+              "completed_at": "2026-12-30T00:31:34Z"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "number": 22,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:34Z",
+              "completed_at": "2026-12-30T00:31:34Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@v5",
+              "number": 23,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:34Z",
+              "completed_at": "2026-12-30T00:31:34Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 24,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:34Z",
+              "completed_at": "2026-12-30T00:31:34Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 25,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:34Z",
+              "completed_at": "2026-12-30T00:31:35Z"
+            }
+          ]
+        },
+        {
+          "id": 162921003428,
+          "name": "upgrade-and-storage",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-30T00:31:41Z",
+          "completed_at": "2026-12-30T00:37:07Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:42Z",
+              "completed_at": "2026-12-30T00:31:47Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:47Z",
+              "completed_at": "2026-12-30T00:31:49Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:49Z",
+              "completed_at": "2026-12-30T00:31:51Z"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:51Z",
+              "completed_at": "2026-12-30T00:31:51Z"
+            },
+            {
+              "name": "Run actions/setup-node@v5",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:51Z",
+              "completed_at": "2026-12-30T00:31:54Z"
+            },
+            {
+              "name": "Run android-actions/setup-android@v3",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:54Z",
+              "completed_at": "2026-12-30T00:32:03Z"
+            },
+            {
+              "name": "Install Android build dependencies",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:32:03Z",
+              "completed_at": "2026-12-30T00:32:19Z"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v4",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:32:19Z",
+              "completed_at": "2026-12-30T00:32:30Z"
+            },
+            {
+              "name": "Prepare candidate test fixture",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:32:30Z",
+              "completed_at": "2026-12-30T00:32:30Z"
+            },
+            {
+              "name": "Run unchanged storage tests and build two test versions",
+              "number": 10,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:32:30Z",
+              "completed_at": "2026-12-30T00:36:11Z"
+            },
+            {
+              "name": "Enable KVM on disposable runner",
+              "number": 11,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:36:11Z",
+              "completed_at": "2026-12-30T00:36:11Z"
+            },
+            {
+              "name": "Exercise actual Android package update and data retention",
+              "number": 12,
+              "conclusion": "cancelled",
+              "started_at": "2026-12-30T00:36:11Z",
+              "completed_at": "2026-12-30T00:37:01Z"
+            },
+            {
+              "name": "Delete disposable key",
+              "number": 13,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:01Z",
+              "completed_at": "2026-12-30T00:37:01Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 14,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:01Z",
+              "completed_at": "2026-12-30T00:37:03Z"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v4",
+              "number": 25,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:37:03Z",
+              "completed_at": "2026-12-30T00:37:03Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@v5",
+              "number": 26,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:37:03Z",
+              "completed_at": "2026-12-30T00:37:03Z"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "number": 27,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:03Z",
+              "completed_at": "2026-12-30T00:37:03Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 28,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:03Z",
+              "completed_at": "2026-12-30T00:37:03Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 29,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:03Z",
+              "completed_at": "2026-12-30T00:37:03Z"
+            }
+          ]
+        },
+        {
+          "id": 162921003440,
+          "name": "browser-interactions",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:31:41Z",
+          "completed_at": "2026-12-30T00:32:42Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:42Z",
+              "completed_at": "2026-12-30T00:31:43Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:43Z",
+              "completed_at": "2026-12-30T00:31:45Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:45Z",
+              "completed_at": "2026-12-30T00:31:47Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:47Z",
+              "completed_at": "2026-12-30T00:31:48Z"
+            },
+            {
+              "name": "Prepare exact candidate source",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:48Z",
+              "completed_at": "2026-12-30T00:31:48Z"
+            },
+            {
+              "name": "Install Playwright and Chromium",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:48Z",
+              "completed_at": "2026-12-30T00:32:22Z"
+            },
+            {
+              "name": "Verify expected cases",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:32:22Z",
+              "completed_at": "2026-12-30T00:32:23Z"
+            },
+            {
+              "name": "Run browser interactions",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:32:23Z",
+              "completed_at": "2026-12-30T00:32:37Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:32:37Z",
+              "completed_at": "2026-12-30T00:32:39Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:32:39Z",
+              "completed_at": "2026-12-30T00:32:39Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:32:39Z",
+              "completed_at": "2026-12-30T00:32:40Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:32:40Z",
+              "completed_at": "2026-12-30T00:32:40Z"
+            }
+          ]
+        },
+        {
+          "id": 162921003493,
+          "name": "android-smoke (35, 4096M)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-30T00:31:41Z",
+          "completed_at": "2026-12-30T00:37:07Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:42Z",
+              "completed_at": "2026-12-30T00:31:45Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:45Z",
+              "completed_at": "2026-12-30T00:31:49Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:49Z",
+              "completed_at": "2026-12-30T00:31:52Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:52Z",
+              "completed_at": "2026-12-30T00:31:52Z"
+            },
+            {
+              "name": "Verify candidate identity and prepare isolated harness",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:52Z",
+              "completed_at": "2026-12-30T00:32:00Z"
+            },
+            {
+              "name": "Enable KVM on disposable hosted runner",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:32:00Z",
+              "completed_at": "2026-12-30T00:32:00Z"
+            },
+            {
+              "name": "Run Android and performance against the same APK",
+              "number": 7,
+              "conclusion": "cancelled",
+              "started_at": "2026-12-30T00:32:00Z",
+              "completed_at": "2026-12-30T00:37:01Z"
+            },
+            {
+              "name": "Verify Android reports",
+              "number": 8,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:37:01Z",
+              "completed_at": "2026-12-30T00:37:01Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:01Z",
+              "completed_at": "2026-12-30T00:37:04Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:37:04Z",
+              "completed_at": "2026-12-30T00:37:04Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:04Z",
+              "completed_at": "2026-12-30T00:37:04Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:04Z",
+              "completed_at": "2026-12-30T00:37:04Z"
+            }
+          ]
+        },
+        {
+          "id": 162921003504,
+          "name": "android-smoke (33, 3072M)",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-12-30T00:31:41Z",
+          "completed_at": "2026-12-30T00:35:17Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:42Z",
+              "completed_at": "2026-12-30T00:31:44Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:44Z",
+              "completed_at": "2026-12-30T00:31:46Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:46Z",
+              "completed_at": "2026-12-30T00:31:48Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:48Z",
+              "completed_at": "2026-12-30T00:31:48Z"
+            },
+            {
+              "name": "Verify candidate identity and prepare isolated harness",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:48Z",
+              "completed_at": "2026-12-30T00:31:51Z"
+            },
+            {
+              "name": "Enable KVM on disposable hosted runner",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:51Z",
+              "completed_at": "2026-12-30T00:31:52Z"
+            },
+            {
+              "name": "Run Android and performance against the same APK",
+              "number": 7,
+              "conclusion": "failure",
+              "started_at": "2026-12-30T00:31:52Z",
+              "completed_at": "2026-12-30T00:35:13Z"
+            },
+            {
+              "name": "Verify Android reports",
+              "number": 8,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:35:13Z",
+              "completed_at": "2026-12-30T00:35:13Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:35:13Z",
+              "completed_at": "2026-12-30T00:35:14Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:35:14Z",
+              "completed_at": "2026-12-30T00:35:14Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:35:14Z",
+              "completed_at": "2026-12-30T00:35:15Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:35:15Z",
+              "completed_at": "2026-12-30T00:35:15Z"
+            }
+          ]
+        },
+        {
+          "id": 162921003517,
+          "name": "android-smoke (29, 2048M)",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-30T00:31:41Z",
+          "completed_at": "2026-12-30T00:37:05Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:42Z",
+              "completed_at": "2026-12-30T00:31:44Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:44Z",
+              "completed_at": "2026-12-30T00:31:45Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:45Z",
+              "completed_at": "2026-12-30T00:31:46Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:46Z",
+              "completed_at": "2026-12-30T00:31:47Z"
+            },
+            {
+              "name": "Verify candidate identity and prepare isolated harness",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:47Z",
+              "completed_at": "2026-12-30T00:31:49Z"
+            },
+            {
+              "name": "Enable KVM on disposable hosted runner",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:31:49Z",
+              "completed_at": "2026-12-30T00:31:49Z"
+            },
+            {
+              "name": "Run Android and performance against the same APK",
+              "number": 7,
+              "conclusion": "cancelled",
+              "started_at": "2026-12-30T00:31:49Z",
+              "completed_at": "2026-12-30T00:37:01Z"
+            },
+            {
+              "name": "Verify Android reports",
+              "number": 8,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:37:01Z",
+              "completed_at": "2026-12-30T00:37:01Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:01Z",
+              "completed_at": "2026-12-30T00:37:03Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:37:03Z",
+              "completed_at": "2026-12-30T00:37:03Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:03Z",
+              "completed_at": "2026-12-30T00:37:03Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:03Z",
+              "completed_at": "2026-12-30T00:37:03Z"
+            }
+          ]
+        },
+        {
+          "id": 162923732915,
+          "name": "release-gate",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-30T00:37:08Z",
+          "completed_at": "2026-12-30T00:37:07Z",
+          "steps": []
+        },
+        {
+          "id": 162923733475,
+          "name": "release-rehearsal",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "started_at": "2026-12-30T00:37:08Z",
+          "completed_at": "2026-12-30T00:37:08Z",
+          "steps": []
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 18198380547,
+          "name": "AutoLab-Android-API-29",
+          "size_in_bytes": 3642142,
+          "created_at": "2026-12-30T00:37:03Z",
+          "expires_at": "2027-01-02T00:37:01Z",
+          "expired": false
+        },
+        {
+          "id": 18197836334,
+          "name": "AutoLab-Android-API-33",
+          "size_in_bytes": 1138063,
+          "created_at": "2026-12-30T00:35:14Z",
+          "expires_at": "2027-01-02T00:35:13Z",
+          "expired": false
+        },
+        {
+          "id": 18197793119,
+          "name": "AutoLab-Android-API-35",
+          "size_in_bytes": 3725576,
+          "created_at": "2026-12-30T00:37:04Z",
+          "expires_at": "2027-01-02T00:37:01Z",
+          "expired": false
+        },
+        {
+          "id": 18197686743,
+          "name": "AutoLab-upgrade-and-storage-evidence",
+          "size_in_bytes": 5231,
+          "created_at": "2026-12-30T00:37:02Z",
+          "expires_at": "2027-01-06T00:37:01Z",
+          "expired": false
+        },
+        {
+          "id": 18197588212,
+          "name": "AutoLab-Playwright",
+          "size_in_bytes": 10714781,
+          "created_at": "2026-12-30T00:32:39Z",
+          "expires_at": "2027-01-02T00:32:37Z",
+          "expired": false
+        },
+        {
+          "id": 18196598894,
+          "name": "AutoLab-candidate-build-NO-INSTALAR",
+          "size_in_bytes": 22673818,
+          "created_at": "2026-12-30T00:31:34Z",
+          "expires_at": "2027-01-06T00:31:30Z",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "id": 52647304376,
+      "head_sha": "ded7d4e4a85e2d3ced5fca6625152e7f670dd536",
+      "path": ".github/workflows/autolab-reusable-candidate.yml",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_attempt": 1,
+      "created_at": "2026-12-30T00:37:00Z",
+      "run_started_at": "2026-12-30T00:37:00Z",
+      "updated_at": "2026-12-30T00:51:26Z",
+      "jobs": [
+        {
+          "id": 162923736591,
+          "name": "candidate-build",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:37:12Z",
+          "completed_at": "2026-12-30T00:39:19Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:12Z",
+              "completed_at": "2026-12-30T00:37:16Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:16Z",
+              "completed_at": "2026-12-30T00:37:20Z"
+            },
+            {
+              "name": "Verify manifest and reconstruct candidate",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:20Z",
+              "completed_at": "2026-12-30T00:37:21Z"
+            },
+            {
+              "name": "Run actions/setup-node@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:21Z",
+              "completed_at": "2026-12-30T00:37:25Z"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:25Z",
+              "completed_at": "2026-12-30T00:37:25Z"
+            },
+            {
+              "name": "Run android-actions/setup-android@v3",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:25Z",
+              "completed_at": "2026-12-30T00:37:36Z"
+            },
+            {
+              "name": "Install Android SDK",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:36Z",
+              "completed_at": "2026-12-30T00:37:50Z"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v4",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:37:50Z",
+              "completed_at": "2026-12-30T00:38:09Z"
+            },
+            {
+              "name": "Build isolated debug APK",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:38:09Z",
+              "completed_at": "2026-12-30T00:39:12Z"
+            },
+            {
+              "name": "Remove disposable key",
+              "number": 10,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:12Z",
+              "completed_at": "2026-12-30T00:39:12Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 11,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:12Z",
+              "completed_at": "2026-12-30T00:39:15Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 12,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:39:15Z",
+              "completed_at": "2026-12-30T00:39:15Z"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v4",
+              "number": 21,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:15Z",
+              "completed_at": "2026-12-30T00:39:15Z"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "number": 22,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:15Z",
+              "completed_at": "2026-12-30T00:39:15Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@v5",
+              "number": 23,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:15Z",
+              "completed_at": "2026-12-30T00:39:15Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 24,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:15Z",
+              "completed_at": "2026-12-30T00:39:16Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 25,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:16Z",
+              "completed_at": "2026-12-30T00:39:16Z"
+            }
+          ]
+        },
+        {
+          "id": 162924791228,
+          "name": "browser-interactions",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:39:22Z",
+          "completed_at": "2026-12-30T00:40:25Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:23Z",
+              "completed_at": "2026-12-30T00:39:25Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:25Z",
+              "completed_at": "2026-12-30T00:39:27Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:27Z",
+              "completed_at": "2026-12-30T00:39:28Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:28Z",
+              "completed_at": "2026-12-30T00:39:29Z"
+            },
+            {
+              "name": "Prepare exact candidate source",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:29Z",
+              "completed_at": "2026-12-30T00:39:30Z"
+            },
+            {
+              "name": "Install Playwright and Chromium",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:30Z",
+              "completed_at": "2026-12-30T00:40:07Z"
+            },
+            {
+              "name": "Verify expected cases",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:40:07Z",
+              "completed_at": "2026-12-30T00:40:09Z"
+            },
+            {
+              "name": "Run browser interactions",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:40:09Z",
+              "completed_at": "2026-12-30T00:40:23Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:40:23Z",
+              "completed_at": "2026-12-30T00:40:24Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:40:24Z",
+              "completed_at": "2026-12-30T00:40:24Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:40:24Z",
+              "completed_at": "2026-12-30T00:40:24Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:40:24Z",
+              "completed_at": "2026-12-30T00:40:24Z"
+            }
+          ]
+        },
+        {
+          "id": 162924791263,
+          "name": "upgrade-and-storage",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:39:23Z",
+          "completed_at": "2026-12-30T00:45:06Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:24Z",
+              "completed_at": "2026-12-30T00:39:28Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:28Z",
+              "completed_at": "2026-12-30T00:39:33Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:33Z",
+              "completed_at": "2026-12-30T00:39:37Z"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:37Z",
+              "completed_at": "2026-12-30T00:39:37Z"
+            },
+            {
+              "name": "Run actions/setup-node@v5",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:37Z",
+              "completed_at": "2026-12-30T00:39:40Z"
+            },
+            {
+              "name": "Run android-actions/setup-android@v3",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:40Z",
+              "completed_at": "2026-12-30T00:39:51Z"
+            },
+            {
+              "name": "Install Android build dependencies",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:51Z",
+              "completed_at": "2026-12-30T00:40:04Z"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v4",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:40:04Z",
+              "completed_at": "2026-12-30T00:40:18Z"
+            },
+            {
+              "name": "Prepare candidate test fixture",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:40:18Z",
+              "completed_at": "2026-12-30T00:40:18Z"
+            },
+            {
+              "name": "Run unchanged storage tests and build two test versions",
+              "number": 10,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:40:18Z",
+              "completed_at": "2026-12-30T00:42:50Z"
+            },
+            {
+              "name": "Enable KVM on disposable runner",
+              "number": 11,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:42:50Z",
+              "completed_at": "2026-12-30T00:42:51Z"
+            },
+            {
+              "name": "Exercise actual Android package update and data retention",
+              "number": 12,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:42:51Z",
+              "completed_at": "2026-12-30T00:45:00Z"
+            },
+            {
+              "name": "Delete disposable key",
+              "number": 13,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:45:00Z",
+              "completed_at": "2026-12-30T00:45:00Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 14,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:45:00Z",
+              "completed_at": "2026-12-30T00:45:02Z"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v4",
+              "number": 25,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:45:02Z",
+              "completed_at": "2026-12-30T00:45:02Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@v5",
+              "number": 26,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:45:02Z",
+              "completed_at": "2026-12-30T00:45:02Z"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "number": 27,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:45:02Z",
+              "completed_at": "2026-12-30T00:45:02Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 28,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:45:02Z",
+              "completed_at": "2026-12-30T00:45:02Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 29,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:45:02Z",
+              "completed_at": "2026-12-30T00:45:02Z"
+            }
+          ]
+        },
+        {
+          "id": 162924791278,
+          "name": "android-smoke (29, 2048M)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:39:22Z",
+          "completed_at": "2026-12-30T00:48:42Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:23Z",
+              "completed_at": "2026-12-30T00:39:25Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:25Z",
+              "completed_at": "2026-12-30T00:39:27Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:27Z",
+              "completed_at": "2026-12-30T00:39:30Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:30Z",
+              "completed_at": "2026-12-30T00:39:30Z"
+            },
+            {
+              "name": "Verify candidate identity and prepare isolated harness",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:30Z",
+              "completed_at": "2026-12-30T00:39:33Z"
+            },
+            {
+              "name": "Enable KVM on disposable hosted runner",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:33Z",
+              "completed_at": "2026-12-30T00:39:33Z"
+            },
+            {
+              "name": "Run Android and performance against the same APK",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:33Z",
+              "completed_at": "2026-12-30T00:48:36Z"
+            },
+            {
+              "name": "Verify Android reports",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:48:36Z",
+              "completed_at": "2026-12-30T00:48:36Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:48:36Z",
+              "completed_at": "2026-12-30T00:48:39Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:48:39Z",
+              "completed_at": "2026-12-30T00:48:39Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:48:39Z",
+              "completed_at": "2026-12-30T00:48:39Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:48:39Z",
+              "completed_at": "2026-12-30T00:48:39Z"
+            }
+          ]
+        },
+        {
+          "id": 162924791303,
+          "name": "android-smoke (35, 4096M)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:39:22Z",
+          "completed_at": "2026-12-30T00:49:18Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:23Z",
+              "completed_at": "2026-12-30T00:39:25Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:25Z",
+              "completed_at": "2026-12-30T00:39:26Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:26Z",
+              "completed_at": "2026-12-30T00:39:27Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:27Z",
+              "completed_at": "2026-12-30T00:39:28Z"
+            },
+            {
+              "name": "Verify candidate identity and prepare isolated harness",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:28Z",
+              "completed_at": "2026-12-30T00:39:34Z"
+            },
+            {
+              "name": "Enable KVM on disposable hosted runner",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:34Z",
+              "completed_at": "2026-12-30T00:39:34Z"
+            },
+            {
+              "name": "Run Android and performance against the same APK",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:34Z",
+              "completed_at": "2026-12-30T00:49:14Z"
+            },
+            {
+              "name": "Verify Android reports",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:49:14Z",
+              "completed_at": "2026-12-30T00:49:14Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:49:14Z",
+              "completed_at": "2026-12-30T00:49:16Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:49:16Z",
+              "completed_at": "2026-12-30T00:49:16Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:49:16Z",
+              "completed_at": "2026-12-30T00:49:16Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:49:16Z",
+              "completed_at": "2026-12-30T00:49:16Z"
+            }
+          ]
+        },
+        {
+          "id": 162924791325,
+          "name": "android-smoke (33, 3072M)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:39:23Z",
+          "completed_at": "2026-12-30T00:50:55Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:24Z",
+              "completed_at": "2026-12-30T00:39:26Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:26Z",
+              "completed_at": "2026-12-30T00:39:30Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:30Z",
+              "completed_at": "2026-12-30T00:39:33Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:33Z",
+              "completed_at": "2026-12-30T00:39:33Z"
+            },
+            {
+              "name": "Verify candidate identity and prepare isolated harness",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:33Z",
+              "completed_at": "2026-12-30T00:39:40Z"
+            },
+            {
+              "name": "Enable KVM on disposable hosted runner",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:40Z",
+              "completed_at": "2026-12-30T00:39:40Z"
+            },
+            {
+              "name": "Run Android and performance against the same APK",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:39:40Z",
+              "completed_at": "2026-12-30T00:50:49Z"
+            },
+            {
+              "name": "Verify Android reports",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:50:49Z",
+              "completed_at": "2026-12-30T00:50:49Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:50:49Z",
+              "completed_at": "2026-12-30T00:50:52Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:50:52Z",
+              "completed_at": "2026-12-30T00:50:52Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:50:52Z",
+              "completed_at": "2026-12-30T00:50:53Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:50:53Z",
+              "completed_at": "2026-12-30T00:50:53Z"
+            }
+          ]
+        },
+        {
+          "id": 162930552909,
+          "name": "release-gate",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:50:59Z",
+          "completed_at": "2026-12-30T00:51:15Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:00Z",
+              "completed_at": "2026-12-30T00:51:01Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:01Z",
+              "completed_at": "2026-12-30T00:51:02Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:02Z",
+              "completed_at": "2026-12-30T00:51:04Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:04Z",
+              "completed_at": "2026-12-30T00:51:05Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:05Z",
+              "completed_at": "2026-12-30T00:51:07Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:07Z",
+              "completed_at": "2026-12-30T00:51:08Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:08Z",
+              "completed_at": "2026-12-30T00:51:10Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:10Z",
+              "completed_at": "2026-12-30T00:51:11Z"
+            },
+            {
+              "name": "Validate candidate and same-run laboratory and upgrade",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:11Z",
+              "completed_at": "2026-12-30T00:51:12Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 10,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:12Z",
+              "completed_at": "2026-12-30T00:51:13Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 20,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:13Z",
+              "completed_at": "2026-12-30T00:51:13Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 21,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:13Z",
+              "completed_at": "2026-12-30T00:51:13Z"
+            }
+          ]
+        },
+        {
+          "id": 162930714588,
+          "name": "release-rehearsal",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-12-30T00:51:18Z",
+          "completed_at": "2026-12-30T00:51:25Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:18Z",
+              "completed_at": "2026-12-30T00:51:22Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:22Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "failure",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 4,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Authorize only disposable signing and recover clean candidate",
+              "number": 5,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Run actions/setup-node@v5",
+              "number": 6,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "number": 7,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Run android-actions/setup-android@v3",
+              "number": 8,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Install Android SDK",
+              "number": 9,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v4",
+              "number": 10,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Compile original ARM Release with disposable signing key",
+              "number": 11,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Delete temporary key",
+              "number": 12,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 13,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 14,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 28,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 29,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:51:23Z",
+              "completed_at": "2026-12-30T00:51:23Z"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 18198810939,
+          "name": "AutoLab-Android-API-29",
+          "size_in_bytes": 13829603,
+          "created_at": "2026-12-30T00:48:39Z",
+          "expires_at": "2027-01-02T00:48:36Z",
+          "expired": false
+        },
+        {
+          "id": 18198433298,
+          "name": "AutoLab-Android-API-35",
+          "size_in_bytes": 11336278,
+          "created_at": "2026-12-30T00:49:16Z",
+          "expires_at": "2027-01-02T00:49:14Z",
+          "expired": false
+        },
+        {
+          "id": 18198320870,
+          "name": "AutoLab-candidate-build-NO-INSTALAR",
+          "size_in_bytes": 22673813,
+          "created_at": "2026-12-30T00:39:15Z",
+          "expires_at": "2027-01-06T00:39:12Z",
+          "expired": false
+        },
+        {
+          "id": 18198067683,
+          "name": "AutoLab-Android-API-33",
+          "size_in_bytes": 12214068,
+          "created_at": "2026-12-30T00:50:52Z",
+          "expires_at": "2027-01-02T00:50:49Z",
+          "expired": false
+        },
+        {
+          "id": 18197312835,
+          "name": "AutoLab-Playwright",
+          "size_in_bytes": 10443878,
+          "created_at": "2026-12-30T00:40:24Z",
+          "expires_at": "2027-01-02T00:40:23Z",
+          "expired": false
+        },
+        {
+          "id": 18197204948,
+          "name": "AutoLab-reusable-gate",
+          "size_in_bytes": 2716,
+          "created_at": "2026-12-30T00:51:13Z",
+          "expires_at": "2027-01-06T00:51:12Z",
+          "expired": false
+        },
+        {
+          "id": 18196864557,
+          "name": "AutoLab-upgrade-and-storage-evidence",
+          "size_in_bytes": 7799,
+          "created_at": "2026-12-30T00:45:02Z",
+          "expires_at": "2027-01-06T00:45:00Z",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "id": 52649781162,
+      "head_sha": "aa1992cb3544579b78b74d7ea16f5d5cd05824c9",
+      "path": ".github/workflows/autolab-reusable-candidate.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-30T00:53:45Z",
+      "run_started_at": "2026-12-30T00:53:45Z",
+      "updated_at": "2026-12-30T01:12:02Z",
+      "jobs": [
+        {
+          "id": 162931943739,
+          "name": "candidate-build",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:53:49Z",
+          "completed_at": "2026-12-30T00:55:48Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:53:50Z",
+              "completed_at": "2026-12-30T00:53:54Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:53:54Z",
+              "completed_at": "2026-12-30T00:53:55Z"
+            },
+            {
+              "name": "Verify manifest and reconstruct candidate",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:53:55Z",
+              "completed_at": "2026-12-30T00:53:56Z"
+            },
+            {
+              "name": "Run actions/setup-node@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:53:56Z",
+              "completed_at": "2026-12-30T00:53:57Z"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:53:57Z",
+              "completed_at": "2026-12-30T00:53:57Z"
+            },
+            {
+              "name": "Run android-actions/setup-android@v3",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:53:57Z",
+              "completed_at": "2026-12-30T00:54:02Z"
+            },
+            {
+              "name": "Install Android SDK",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:54:02Z",
+              "completed_at": "2026-12-30T00:54:24Z"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v4",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:54:24Z",
+              "completed_at": "2026-12-30T00:54:32Z"
+            },
+            {
+              "name": "Build isolated debug APK",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:54:32Z",
+              "completed_at": "2026-12-30T00:55:41Z"
+            },
+            {
+              "name": "Remove disposable key",
+              "number": 10,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:41Z",
+              "completed_at": "2026-12-30T00:55:41Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 11,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:41Z",
+              "completed_at": "2026-12-30T00:55:44Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 12,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T00:55:44Z",
+              "completed_at": "2026-12-30T00:55:44Z"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v4",
+              "number": 21,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:44Z",
+              "completed_at": "2026-12-30T00:55:44Z"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "number": 22,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:44Z",
+              "completed_at": "2026-12-30T00:55:45Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@v5",
+              "number": 23,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:45Z",
+              "completed_at": "2026-12-30T00:55:45Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 24,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:45Z",
+              "completed_at": "2026-12-30T00:55:45Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 25,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:45Z",
+              "completed_at": "2026-12-30T00:55:45Z"
+            }
+          ]
+        },
+        {
+          "id": 162932934555,
+          "name": "android-smoke (35, 4096M)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:55:51Z",
+          "completed_at": "2026-12-30T01:04:45Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:52Z",
+              "completed_at": "2026-12-30T00:55:53Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:53Z",
+              "completed_at": "2026-12-30T00:55:54Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:54Z",
+              "completed_at": "2026-12-30T00:55:55Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:55Z",
+              "completed_at": "2026-12-30T00:55:55Z"
+            },
+            {
+              "name": "Verify candidate identity and prepare isolated harness",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:55Z",
+              "completed_at": "2026-12-30T00:56:00Z"
+            },
+            {
+              "name": "Enable KVM on disposable hosted runner",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:00Z",
+              "completed_at": "2026-12-30T00:56:00Z"
+            },
+            {
+              "name": "Run Android and performance against the same APK",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:00Z",
+              "completed_at": "2026-12-30T01:04:42Z"
+            },
+            {
+              "name": "Verify Android reports",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:04:42Z",
+              "completed_at": "2026-12-30T01:04:42Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:04:42Z",
+              "completed_at": "2026-12-30T01:04:43Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:04:43Z",
+              "completed_at": "2026-12-30T01:04:43Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:04:43Z",
+              "completed_at": "2026-12-30T01:04:44Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:04:44Z",
+              "completed_at": "2026-12-30T01:04:44Z"
+            }
+          ]
+        },
+        {
+          "id": 162932934578,
+          "name": "android-smoke (33, 3072M)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:55:51Z",
+          "completed_at": "2026-12-30T01:06:40Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:52Z",
+              "completed_at": "2026-12-30T00:55:53Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:53Z",
+              "completed_at": "2026-12-30T00:55:54Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:54Z",
+              "completed_at": "2026-12-30T00:55:55Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:55Z",
+              "completed_at": "2026-12-30T00:55:55Z"
+            },
+            {
+              "name": "Verify candidate identity and prepare isolated harness",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:55Z",
+              "completed_at": "2026-12-30T00:55:58Z"
+            },
+            {
+              "name": "Enable KVM on disposable hosted runner",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:58Z",
+              "completed_at": "2026-12-30T00:55:59Z"
+            },
+            {
+              "name": "Run Android and performance against the same APK",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:59Z",
+              "completed_at": "2026-12-30T01:06:37Z"
+            },
+            {
+              "name": "Verify Android reports",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:37Z",
+              "completed_at": "2026-12-30T01:06:37Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:37Z",
+              "completed_at": "2026-12-30T01:06:39Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:39Z",
+              "completed_at": "2026-12-30T01:06:39Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:39Z",
+              "completed_at": "2026-12-30T01:06:39Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:39Z",
+              "completed_at": "2026-12-30T01:06:39Z"
+            }
+          ]
+        },
+        {
+          "id": 162932934579,
+          "name": "browser-interactions",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:55:51Z",
+          "completed_at": "2026-12-30T00:56:34Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:52Z",
+              "completed_at": "2026-12-30T00:55:53Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:53Z",
+              "completed_at": "2026-12-30T00:55:54Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:54Z",
+              "completed_at": "2026-12-30T00:55:56Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:56Z",
+              "completed_at": "2026-12-30T00:55:56Z"
+            },
+            {
+              "name": "Prepare exact candidate source",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:56Z",
+              "completed_at": "2026-12-30T00:55:56Z"
+            },
+            {
+              "name": "Install Playwright and Chromium",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:56Z",
+              "completed_at": "2026-12-30T00:56:16Z"
+            },
+            {
+              "name": "Verify expected cases",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:16Z",
+              "completed_at": "2026-12-30T00:56:17Z"
+            },
+            {
+              "name": "Run browser interactions",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:17Z",
+              "completed_at": "2026-12-30T00:56:30Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:30Z",
+              "completed_at": "2026-12-30T00:56:31Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:31Z",
+              "completed_at": "2026-12-30T00:56:32Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:32Z",
+              "completed_at": "2026-12-30T00:56:32Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:32Z",
+              "completed_at": "2026-12-30T00:56:32Z"
+            }
+          ]
+        },
+        {
+          "id": 162932934611,
+          "name": "android-smoke (29, 2048M)",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:55:51Z",
+          "completed_at": "2026-12-30T01:03:05Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:52Z",
+              "completed_at": "2026-12-30T00:55:53Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:53Z",
+              "completed_at": "2026-12-30T00:55:54Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:54Z",
+              "completed_at": "2026-12-30T00:55:56Z"
+            },
+            {
+              "name": "Run actions/setup-python@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:56Z",
+              "completed_at": "2026-12-30T00:55:56Z"
+            },
+            {
+              "name": "Verify candidate identity and prepare isolated harness",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:56Z",
+              "completed_at": "2026-12-30T00:56:01Z"
+            },
+            {
+              "name": "Enable KVM on disposable hosted runner",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:01Z",
+              "completed_at": "2026-12-30T00:56:01Z"
+            },
+            {
+              "name": "Run Android and performance against the same APK",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:01Z",
+              "completed_at": "2026-12-30T01:03:00Z"
+            },
+            {
+              "name": "Verify Android reports",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:03:00Z",
+              "completed_at": "2026-12-30T01:03:00Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:03:00Z",
+              "completed_at": "2026-12-30T01:03:03Z"
+            },
+            {
+              "name": "Post Run actions/setup-python@v5",
+              "number": 17,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:03:03Z",
+              "completed_at": "2026-12-30T01:03:03Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 18,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:03:03Z",
+              "completed_at": "2026-12-30T01:03:03Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 19,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:03:03Z",
+              "completed_at": "2026-12-30T01:03:03Z"
+            }
+          ]
+        },
+        {
+          "id": 162932934684,
+          "name": "upgrade-and-storage",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T00:55:51Z",
+          "completed_at": "2026-12-30T01:02:54Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:52Z",
+              "completed_at": "2026-12-30T00:55:56Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:56Z",
+              "completed_at": "2026-12-30T00:55:58Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:55:58Z",
+              "completed_at": "2026-12-30T00:56:01Z"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:01Z",
+              "completed_at": "2026-12-30T00:56:01Z"
+            },
+            {
+              "name": "Run actions/setup-node@v5",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:01Z",
+              "completed_at": "2026-12-30T00:56:05Z"
+            },
+            {
+              "name": "Run android-actions/setup-android@v3",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:05Z",
+              "completed_at": "2026-12-30T00:56:16Z"
+            },
+            {
+              "name": "Install Android build dependencies",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:16Z",
+              "completed_at": "2026-12-30T00:56:32Z"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v4",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:32Z",
+              "completed_at": "2026-12-30T00:56:44Z"
+            },
+            {
+              "name": "Prepare candidate test fixture",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:44Z",
+              "completed_at": "2026-12-30T00:56:44Z"
+            },
+            {
+              "name": "Run unchanged storage tests and build two test versions",
+              "number": 10,
+              "conclusion": "success",
+              "started_at": "2026-12-30T00:56:44Z",
+              "completed_at": "2026-12-30T01:00:36Z"
+            },
+            {
+              "name": "Enable KVM on disposable runner",
+              "number": 11,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:00:36Z",
+              "completed_at": "2026-12-30T01:00:36Z"
+            },
+            {
+              "name": "Exercise actual Android package update and data retention",
+              "number": 12,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:00:36Z",
+              "completed_at": "2026-12-30T01:02:47Z"
+            },
+            {
+              "name": "Delete disposable key",
+              "number": 13,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:02:47Z",
+              "completed_at": "2026-12-30T01:02:47Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 14,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:02:47Z",
+              "completed_at": "2026-12-30T01:02:49Z"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v4",
+              "number": 25,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:02:49Z",
+              "completed_at": "2026-12-30T01:02:49Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@v5",
+              "number": 26,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:02:49Z",
+              "completed_at": "2026-12-30T01:02:49Z"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "number": 27,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:02:49Z",
+              "completed_at": "2026-12-30T01:02:49Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 28,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:02:49Z",
+              "completed_at": "2026-12-30T01:02:50Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 29,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:02:50Z",
+              "completed_at": "2026-12-30T01:02:50Z"
+            }
+          ]
+        },
+        {
+          "id": 162938146434,
+          "name": "release-gate",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T01:06:43Z",
+          "completed_at": "2026-12-30T01:06:57Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:44Z",
+              "completed_at": "2026-12-30T01:06:45Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:45Z",
+              "completed_at": "2026-12-30T01:06:46Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:46Z",
+              "completed_at": "2026-12-30T01:06:48Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:48Z",
+              "completed_at": "2026-12-30T01:06:49Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:49Z",
+              "completed_at": "2026-12-30T01:06:50Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:50Z",
+              "completed_at": "2026-12-30T01:06:52Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:52Z",
+              "completed_at": "2026-12-30T01:06:53Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:53Z",
+              "completed_at": "2026-12-30T01:06:54Z"
+            },
+            {
+              "name": "Validate candidate and same-run laboratory and upgrade",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:54Z",
+              "completed_at": "2026-12-30T01:06:54Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 10,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:54Z",
+              "completed_at": "2026-12-30T01:06:55Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 20,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:55Z",
+              "completed_at": "2026-12-30T01:06:56Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 21,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:06:56Z",
+              "completed_at": "2026-12-30T01:06:56Z"
+            }
+          ]
+        },
+        {
+          "id": 162938276400,
+          "name": "release-rehearsal",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T01:07:00Z",
+          "completed_at": "2026-12-30T01:12:01Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:07:01Z",
+              "completed_at": "2026-12-30T01:07:04Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:07:04Z",
+              "completed_at": "2026-12-30T01:07:06Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:07:06Z",
+              "completed_at": "2026-12-30T01:07:08Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:07:08Z",
+              "completed_at": "2026-12-30T01:07:10Z"
+            },
+            {
+              "name": "Authorize only disposable signing and recover clean candidate",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:07:10Z",
+              "completed_at": "2026-12-30T01:07:10Z"
+            },
+            {
+              "name": "Run actions/setup-node@v5",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:07:10Z",
+              "completed_at": "2026-12-30T01:07:12Z"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:07:12Z",
+              "completed_at": "2026-12-30T01:07:12Z"
+            },
+            {
+              "name": "Run android-actions/setup-android@v3",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:07:12Z",
+              "completed_at": "2026-12-30T01:07:26Z"
+            },
+            {
+              "name": "Install Android SDK",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:07:26Z",
+              "completed_at": "2026-12-30T01:07:51Z"
+            },
+            {
+              "name": "Run gradle/actions/setup-gradle@v4",
+              "number": 10,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:07:51Z",
+              "completed_at": "2026-12-30T01:08:03Z"
+            },
+            {
+              "name": "Compile original ARM Release with disposable signing key",
+              "number": 11,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:08:03Z",
+              "completed_at": "2026-12-30T01:11:53Z"
+            },
+            {
+              "name": "Delete temporary key",
+              "number": 12,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:11:53Z",
+              "completed_at": "2026-12-30T01:11:53Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 13,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:11:53Z",
+              "completed_at": "2026-12-30T01:11:56Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 14,
+              "conclusion": "skipped",
+              "started_at": "2026-12-30T01:11:56Z",
+              "completed_at": "2026-12-30T01:11:56Z"
+            },
+            {
+              "name": "Post Run gradle/actions/setup-gradle@v4",
+              "number": 25,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:11:56Z",
+              "completed_at": "2026-12-30T01:11:56Z"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "number": 26,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:11:56Z",
+              "completed_at": "2026-12-30T01:11:56Z"
+            },
+            {
+              "name": "Post Run actions/setup-node@v5",
+              "number": 27,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:11:56Z",
+              "completed_at": "2026-12-30T01:11:56Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 28,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:11:56Z",
+              "completed_at": "2026-12-30T01:11:57Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 29,
+              "conclusion": "success",
+              "started_at": "2026-12-30T01:11:57Z",
+              "completed_at": "2026-12-30T01:11:57Z"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 18200240467,
+          "name": "AutoLab-reusable-gate",
+          "size_in_bytes": 2717,
+          "created_at": "2026-12-30T01:06:55Z",
+          "expires_at": "2027-01-06T01:06:55Z",
+          "expired": false
+        },
+        {
+          "id": 18200025305,
+          "name": "AutoLab-Playwright",
+          "size_in_bytes": 10705916,
+          "created_at": "2026-12-30T00:56:31Z",
+          "expires_at": "2027-01-02T00:56:30Z",
+          "expired": false
+        },
+        {
+          "id": 18199920586,
+          "name": "AutoLab-upgrade-and-storage-evidence",
+          "size_in_bytes": 7806,
+          "created_at": "2026-12-30T01:02:49Z",
+          "expires_at": "2027-01-06T01:02:48Z",
+          "expired": false
+        },
+        {
+          "id": 18199692404,
+          "name": "AutoLab-Android-API-35",
+          "size_in_bytes": 11260467,
+          "created_at": "2026-12-30T01:04:43Z",
+          "expires_at": "2027-01-02T01:04:42Z",
+          "expired": false
+        },
+        {
+          "id": 18199617688,
+          "name": "AutoLab-Android-API-29",
+          "size_in_bytes": 12048161,
+          "created_at": "2026-12-30T01:03:02Z",
+          "expires_at": "2027-01-02T01:03:01Z",
+          "expired": false
+        },
+        {
+          "id": 18198394751,
+          "name": "AutoLab-reusable-ARM-NO-INSTALAR",
+          "size_in_bytes": 11176091,
+          "created_at": "2026-12-30T01:11:56Z",
+          "expires_at": "2027-01-06T01:11:53Z",
+          "expired": false
+        },
+        {
+          "id": 18198383739,
+          "name": "AutoLab-Android-API-33",
+          "size_in_bytes": 13135170,
+          "created_at": "2026-12-30T01:06:39Z",
+          "expires_at": "2027-01-02T01:06:37Z",
+          "expired": false
+        },
+        {
+          "id": 18197379878,
+          "name": "AutoLab-candidate-build-NO-INSTALAR",
+          "size_in_bytes": 22673818,
+          "created_at": "2026-12-30T00:55:44Z",
+          "expires_at": "2027-01-06T00:55:41Z",
+          "expired": false
+        }
+      ]
+    },
+    {
+      "id": 52737987049,
+      "head_sha": "a5c1a02786f458ffd01980fbaab1c6686776b421",
+      "path": ".github/workflows/autolab-promotion-selftest.yml",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-30T11:12:25Z",
+      "run_started_at": "2026-12-30T11:12:25Z",
+      "updated_at": "2026-12-30T11:13:19Z",
+      "jobs": [
+        {
+          "id": 163223807147,
+          "name": "policy-tests",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T11:12:28Z",
+          "completed_at": "2026-12-30T11:12:33Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:29Z",
+              "completed_at": "2026-12-30T11:12:30Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:30Z",
+              "completed_at": "2026-12-30T11:12:31Z"
+            },
+            {
+              "name": "Verify policy with simulated evidence",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:31Z",
+              "completed_at": "2026-12-30T11:12:31Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:31Z",
+              "completed_at": "2026-12-30T11:12:32Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:32Z",
+              "completed_at": "2026-12-30T11:12:32Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:32Z",
+              "completed_at": "2026-12-30T11:12:32Z"
+            }
+          ]
+        },
+        {
+          "id": 163223872729,
+          "name": "real-evidence-rehearsal",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-30T11:12:37Z",
+          "completed_at": "2026-12-30T11:13:18Z",
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:37Z",
+              "completed_at": "2026-12-30T11:12:40Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 2,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:40Z",
+              "completed_at": "2026-12-30T11:12:44Z"
+            },
+            {
+              "name": "Run actions/checkout@v5",
+              "number": 3,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:44Z",
+              "completed_at": "2026-12-30T11:12:45Z"
+            },
+            {
+              "name": "Retrieve real candidate evidence metadata",
+              "number": 4,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:45Z",
+              "completed_at": "2026-12-30T11:12:48Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 5,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:48Z",
+              "completed_at": "2026-12-30T11:12:51Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 6,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:51Z",
+              "completed_at": "2026-12-30T11:12:52Z"
+            },
+            {
+              "name": "Run actions/download-artifact@v7",
+              "number": 7,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:52Z",
+              "completed_at": "2026-12-30T11:12:55Z"
+            },
+            {
+              "name": "Run actions/setup-java@v5",
+              "number": 8,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:55Z",
+              "completed_at": "2026-12-30T11:12:55Z"
+            },
+            {
+              "name": "Run android-actions/setup-android@v3",
+              "number": 9,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:12:55Z",
+              "completed_at": "2026-12-30T11:13:07Z"
+            },
+            {
+              "name": "Install official Android verifier",
+              "number": 10,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:13:07Z",
+              "completed_at": "2026-12-30T11:13:08Z"
+            },
+            {
+              "name": "Verify real evidence and rehearse signing without permanent secrets",
+              "number": 11,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:13:08Z",
+              "completed_at": "2026-12-30T11:13:13Z"
+            },
+            {
+              "name": "Run actions/upload-artifact@v6",
+              "number": 12,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:13:13Z",
+              "completed_at": "2026-12-30T11:13:15Z"
+            },
+            {
+              "name": "Post Run actions/setup-java@v5",
+              "number": 22,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:13:15Z",
+              "completed_at": "2026-12-30T11:13:15Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 23,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:13:15Z",
+              "completed_at": "2026-12-30T11:13:15Z"
+            },
+            {
+              "name": "Post Run actions/checkout@v5",
+              "number": 24,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:13:15Z",
+              "completed_at": "2026-12-30T11:13:15Z"
+            },
+            {
+              "name": "Complete job",
+              "number": 25,
+              "conclusion": "success",
+              "started_at": "2026-12-30T11:13:15Z",
+              "completed_at": "2026-12-30T11:13:15Z"
+            }
+          ]
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 18235436640,
+          "name": "AutoLab-reusable-promotion-rehearsal-report",
+          "size_in_bytes": 3092,
+          "created_at": "2026-12-30T11:13:15Z",
+          "expires_at": "2027-01-06T11:13:13Z",
+          "expired": false
+        },
+        {
+          "id": 18233839424,
+          "name": "AutoLab-promotion-policy-selftest",
+          "size_in_bytes": 320,
+          "created_at": "2026-12-30T11:12:32Z",
+          "expires_at": "2027-01-06T11:12:31Z",
+          "expired": false
+        }
+      ]
+    }
+  ]
+}

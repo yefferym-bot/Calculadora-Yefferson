@@ -1,0 +1,31 @@
+name: AutoLab 3.0 - Audit baseline
+on:
+  push:
+    branches: [autolab/optimization-3]
+    paths:
+      - 'autolab/optimization/**'
+      - '.github/workflows/autolab-3-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/autolab/optimization-3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify measurement logic
+        run: |
+          set -o pipefail
+          mkdir -p audit-results
+          python3 autolab/optimization/test_audit.py 2>&1 | tee audit-results/tests.txt
+      - name: Reproduce frozen baseline
+        run: python3 autolab/optimization/audit.py autolab/optimization/baseline-metadata.json audit-results/audit.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-3-audit-evidence
+          path: audit-results/
+          retention-days: 7
+          if-no-files-found: error
