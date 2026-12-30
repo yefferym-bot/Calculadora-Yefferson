@@ -38,3 +38,5 @@ Etapa 10 cerrada en alcance de ensayo Release ARM32/64: run 52619974083, artefac
 Etapa 11 en curso: leer UPGRADE_VALIDATION.md y recuperar run 52641239784. Firma histórica 157/158 verificada, ensayo 161 con firma distinta; comprobar job de actualización y almacenamiento. No instalar el ensayo ni firmar producción sin autorización específica.
 
 Etapa 11: ensayo aprobado en run 52642302141; artefactos 18195354764 y 18196570307 verificados. Leer UPGRADE_VALIDATION.md. Etapa 12 siguiente, no confundir firma histórica verificada con firma definitiva generada ni ensayo x86_64 con migración real. Requiere autorización específica antes de firmar y verificar certificado/versión del candidato.
+
+Etapa 12: leer PRODUCTION_DELIVERY.md. Ensayo aprobado run 52644020341, producción omitida; PR #1 abierta y no fusionada. Obtener autorización explícita para la versión 161/4.16.99, hash de fuente original y fusión revisada. Verificar estado de evidencias y diff exacto antes de proceder. No afirmar que existe APK definitivo hasta firma y recuperación verificadas.
