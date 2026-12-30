@@ -817,7 +817,7 @@
   },
   "reusable_pipeline": {
     "version": "2.1",
-    "status": "candidate_external_provider_failure_retry_pending_promotion_selftest_passed",
+    "status": "second_cycle_quality_passed_release_artifact_name_failure_retry_queued",
     "documentation": "autolab/REUSABLE_PIPELINE.md",
     "scope": "existing_web_asset_replacements_and_increasing_version_only",
     "source_strategy": "immutable_base_plus_cumulative_reviewed_recipe",
@@ -830,7 +830,7 @@
       "branch": "autolab/next-candidate",
       "commit": "8958aa7fd8d385103d00bb4d11c6c5c9b7d529e7",
       "run_id": 52646166956,
-      "ci_status": "initial_api33_failure_retry_pending",
+      "ci_status": "second_cycle_7_of_8_gate_passed_release_download_failed",
       "version_code": 162,
       "version_name": "4.16.100",
       "test_only": true,
@@ -873,13 +873,55 @@
         "provider": "com.google.android.gms/.fonts.provider.FontsProvider",
         "preflight_stable_seconds": 61.94
       },
-      "corrections": 1,
+      "corrections": 2,
       "max_corrections": 3,
-      "active_commit": "ded7d4e4a85e2d3ced5fca6625152e7f670dd536",
-      "active_run_id": 52647304376,
-      "active_run_status": "pending",
-      "correction_scope": "temporary_smoke_harness_only_api33_quiet_120_deadline_360",
-      "source_recipe_unchanged": true
+      "active_commit": "aa1992cb3544579b78b74d7ea16f5d5cd05824c9",
+      "active_run_id": 52649781162,
+      "active_run_status": "queued",
+      "correction_scope": "single_download_artifact_name_only",
+      "source_recipe_unchanged": true,
+      "second_cycle": {
+        "run_id": 52647304376,
+        "commit": "ded7d4e4a85e2d3ced5fca6625152e7f670dd536",
+        "jobs_passed": 7,
+        "jobs_total": 8,
+        "api33_passed": true,
+        "gate_artifact_id": 18197204948,
+        "upgrade_artifact_id": 18196864557,
+        "gate_artifact_entries": 4,
+        "upgrade_artifact_entries": 14,
+        "artifact_crc": "pass",
+        "environments": 4,
+        "interactions": 52,
+        "trace_checks_ci": 6,
+        "gate_negative_tests": 6,
+        "storage_tests": {
+          "tests": 24,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "upgrade": {
+          "fixture_versions": [
+            161,
+            162
+          ],
+          "separate_previous_and_candidate_sources": true,
+          "uninstall_between_versions": false,
+          "same_signer_upgrade_passed": true,
+          "wrong_signer_rejected": true,
+          "database_snapshot_unchanged": true,
+          "snapshot_sha256": "0788feb5bc5e70b854160d648049fec8a89a244287fe9b6cb2f60786290329b5",
+          "physical_ARM_tested": false,
+          "production_signature_used": false
+        },
+        "debug_apk_sha256": "29fb2a6ca75a6c69405a972048d93822f530b03bd81d9be49520adec31b164bc",
+        "release_failure": {
+          "job_id": 162930714588,
+          "category": "artifact_name_mismatch",
+          "compilation_started": false
+        }
+      }
     },
     "promotion": {
       "branch": "autolab/reusable-promotion",
