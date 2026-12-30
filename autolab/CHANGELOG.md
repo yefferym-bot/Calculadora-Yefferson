@@ -68,3 +68,6 @@ Producción autorizada: PR #1 fusionada en main commit 665f75152fa95512f0aa63b45
 
 ## AutoLab 2.1 — flujo versionado en validación
 Candidato 162 de ensayo (comentario inerte y versión), commit 8958aa7fd8d385103d00bb4d11c6c5c9b7d529e7/run 52646166956. Build y Chromium aprobados, 156 recursos generados verificados, 418 entradas, delta dos archivos. Resto en curso. Propuesta autolab/reusable-promotion commit 7b1c76988e4f18eaf82efbb3d00145c69c812808, run 52646711292, 9/9 pruebas simuladas aprobadas. Sin merge ni uso de firma. Usuario reportó instalación 161 exitosa. Ver REUSABLE_PIPELINE.md.
+
+## AutoLab 2.1 — tercer ciclo aprobado
+8/8 tareas exitosas, run 52649781162. Candidato 162 de ensayo, no instalar. 52 interacciones, 24 tests de almacenamiento, actualización sintética y APK ARM descartable aprobados. Ocho artefactos recuperados y CRC comprobado, seis trazas y hashes verificados localmente. Producción 161 intacta. Pendiente lock actualizado, preflight reutilizable sin secretos y revisión/autorización de integración. Ver REUSABLE_PIPELINE.md.
