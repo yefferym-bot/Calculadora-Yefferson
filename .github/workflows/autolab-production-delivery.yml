@@ -1,0 +1,188 @@
+name: AutoLab - Authorized production delivery
+on:
+  push:
+    branches: [main, autolab/production-delivery]
+    paths:
+      - 'autolab/production/**'
+      - '.github/workflows/autolab-production-delivery.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: autolab-production-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Retrieve pinned evidence metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          for entry in lab:52619974083 upgrade:52642302141; do
+            label="${entry%:*}"; run="${entry#*:}"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" > "evidence/$label-run.json"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" > "evidence/$label-artifacts.json"
+          done
+      - uses: actions/download-artifact@v7
+        with:
+          artifact-ids: '18187588160'
+          run-id: 52619974083
+          github-token: ${{ github.token }}
+          path: evidence/release
+      - uses: actions/download-artifact@v7
+        with:
+          artifact-ids: '18185164785'
+          run-id: 52619974083
+          github-token: ${{ github.token }}
+          path: evidence/gate
+      - uses: actions/download-artifact@v7
+        with:
+          artifact-ids: '18195354764'
+          run-id: 52642302141
+          github-token: ${{ github.token }}
+          path: evidence/storage
+      - uses: actions/download-artifact@v7
+        with:
+          artifact-ids: '18196570307'
+          run-id: 52642302141
+          github-token: ${{ github.token }}
+          path: evidence/signature
+      - name: Validate exact source, evidence, and candidate
+        run: python3 autolab/production/preflight.py evidence preflight
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-approved-signing-input
+          path: preflight/
+          retention-days: 1
+          if-no-files-found: error
+
+  sign-rehearsal:
+    if: github.ref == 'refs/heads/autolab/production-delivery' && github.event_name == 'push'
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-approved-signing-input
+          path: preflight
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install signing tools
+        run: sdkmanager 'build-tools;35.0.0'
+      - name: Verify preflight identity again before signing
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,os,pathlib
+          p=json.loads(pathlib.Path('autolab/production/policy.json').read_text())
+          d=json.loads(pathlib.Path('preflight/decision.json').read_text())
+          assert d['status']=='preflight_passed' and d['commit']==os.environ['GITHUB_SHA'] and d['run_id']==int(os.environ['GITHUB_RUN_ID']) and d['ref']==os.environ['GITHUB_REF']
+          assert hashlib.sha256(pathlib.Path('preflight/input.apk').read_bytes()).hexdigest()==p['rehearsal_apk_sha256']==d['input_apk_sha256']
+          assert hashlib.sha256(pathlib.Path('Calculadora-Yefferson-Proyecto.zip').read_bytes()).hexdigest()==p['source_sha256']==d['source_sha256']
+          PY
+      - name: Exercise exact signing flow with new disposable key
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir rehearsal-results
+          K="$RUNNER_TEMP/autolab-signing.jks"
+          trap 'rm -f "$K"' EXIT
+          export KEYSTORE_PASSWORD=android KEY_PASSWORD=android KEY_ALIAS=labonly
+          keytool -genkeypair -keystore "$K" -storetype JKS -storepass android -keypass android -alias labonly -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=AutoLab Signing Rehearsal'
+          CERT=$(keytool -exportcert -keystore "$K" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" | sha256sum | cut -d' ' -f1)
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$K" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled false --v4-signing-enabled false --out "rehearsal-results/TruchApp-161-SIGNING-REHEARSAL-NO-INSTALAR.apk" preflight/input.apk
+          rm -f "$K"
+          unset KEYSTORE_PASSWORD KEY_PASSWORD KEY_ALIAS
+          printf '%s\n' "$CERT" > "rehearsal-results/certificate-sha256.txt"
+      - name: Verify payload and signed APK
+        run: |
+          python3 autolab/production/verify_signed.py preflight/input.apk "rehearsal-results/TruchApp-161-SIGNING-REHEARSAL-NO-INSTALAR.apk" preflight/decision.json "$(cat rehearsal-results/certificate-sha256.txt)" rehearsal rehearsal-results
+          cp preflight/decision.json rehearsal-results/decision.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-SIGNING-REHEARSAL-NO-INSTALAR
+          path: rehearsal-results/
+          retention-days: 7
+          if-no-files-found: error
+
+  sign-production:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: preflight
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-approved-signing-input
+          path: preflight
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install signing tools
+        run: sdkmanager 'build-tools;35.0.0'
+      - name: Verify preflight identity again before signing
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,os,pathlib
+          p=json.loads(pathlib.Path('autolab/production/policy.json').read_text())
+          d=json.loads(pathlib.Path('preflight/decision.json').read_text())
+          assert d['status']=='preflight_passed' and d['commit']==os.environ['GITHUB_SHA'] and d['run_id']==int(os.environ['GITHUB_RUN_ID']) and d['ref']==os.environ['GITHUB_REF']
+          assert hashlib.sha256(pathlib.Path('preflight/input.apk').read_bytes()).hexdigest()==p['rehearsal_apk_sha256']==d['input_apk_sha256']
+          assert hashlib.sha256(pathlib.Path('Calculadora-Yefferson-Proyecto.zip').read_bytes()).hexdigest()==p['source_sha256']==d['source_sha256']
+          PY
+      - name: Sign approved APK with existing permanent key
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir production-results
+          K="$RUNNER_TEMP/autolab-signing.jks"
+          trap 'rm -f "$K"' EXIT
+          test "$GITHUB_REF" = refs/heads/main
+          test -n "$KEYSTORE_BASE64" && test -n "$KEYSTORE_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$KEY_PASSWORD"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$K"
+          unset KEYSTORE_BASE64
+          CERT=$(keytool -exportcert -keystore "$K" -storepass:env KEYSTORE_PASSWORD -alias "$KEY_ALIAS" | sha256sum | cut -d' ' -f1)
+          test "$CERT" = 4e9e5117da74ce74896871d87a2b679489eb633da158d90711b4d9d057750733
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$K" --ks-key-alias "$KEY_ALIAS" --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled false --v4-signing-enabled false --out "production-results/TruchApp-161-4.16.99-FIRMADO.apk" preflight/input.apk
+          rm -f "$K"
+          unset KEYSTORE_PASSWORD KEY_PASSWORD KEY_ALIAS
+          printf '%s\n' "$CERT" > "production-results/certificate-sha256.txt"
+      - name: Verify payload and signed APK
+        run: |
+          python3 autolab/production/verify_signed.py preflight/input.apk "production-results/TruchApp-161-4.16.99-FIRMADO.apk" preflight/decision.json "$(cat production-results/certificate-sha256.txt)" production production-results
+          cp preflight/decision.json production-results/decision.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: TruchApp-161-RELEASE-FIRMADA
+          path: production-results/
+          retention-days: 7
+          if-no-files-found: error
