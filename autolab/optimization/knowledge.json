@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "repository": "yefferym-bot/Calculadora-Yefferson",
+  "records": [
+    {
+      "id": "provider_death",
+      "category": "external_provider_death",
+      "path": ".github/workflows/autolab-reusable-candidate.yml",
+      "job": "android-smoke (33, 3072M)",
+      "marker": "com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent",
+      "status": "mitigation_observed",
+      "advice": "Revisar estabilidad del proveedor y cronología de procesos. Evaluar estabilización de 120 segundos en API33.",
+      "limitations": "Mitigación observada; causa raíz no demostrada. No reducir cobertura.",
+      "failure": [
+        52646166956,
+        1,
+        162921003504,
+        "8958aa7fd8d385103d00bb4d11c6c5c9b7d529e7"
+      ],
+      "validation": [
+        52647304376,
+        1,
+        162924791325,
+        "ded7d4e4a85e2d3ced5fca6625152e7f670dd536"
+      ],
+      "changed_file": ".github/workflows/autolab-reusable-candidate.yml",
+      "before": "python3 lab-build/smoke.py --apk",
+      "after": "quiet_seconds=120 if args.api == 33 else 30"
+    },
+    {
+      "id": "artifact_name",
+      "category": "artifact_missing",
+      "path": ".github/workflows/autolab-reusable-candidate.yml",
+      "job": "release-rehearsal",
+      "marker": "Artifact not found for name: AutoLab-release-rehearsal-gate",
+      "status": "correction_validated",
+      "advice": "Comparar productor y consumidor: el nombre histórico correcto fue AutoLab-reusable-gate. Revisar caducidad; si cambia workflow, nuevo ciclo.",
+      "limitations": "No combinar resultados entre commits.",
+      "failure": [
+        52647304376,
+        1,
+        162930714588,
+        "ded7d4e4a85e2d3ced5fca6625152e7f670dd536"
+      ],
+      "validation": [
+        52649781162,
+        1,
+        162938276400,
+        "aa1992cb3544579b78b74d7ea16f5d5cd05824c9"
+      ],
+      "changed_file": ".github/workflows/autolab-reusable-candidate.yml",
+      "before": "name: AutoLab-release-rehearsal-gate",
+      "after": "name: AutoLab-reusable-gate"
+    },
+    {
+      "id": "signer_check",
+      "category": "signature_validation_failure",
+      "path": ".github/workflows/autolab-promotion-selftest.yml",
+      "job": "real-evidence-rehearsal",
+      "marker": "ValueError: Invalid final signer",
+      "status": "correction_validated",
+      "advice": "Mantener entrega bloqueada. Contrastar certificado y salida oficial de apksigner; se corrigió la lectura de firma v1.",
+      "limitations": "El mensaje también puede indicar firma realmente incorrecta. Nunca omitir verificación.",
+      "failure": [
+        52737907722,
+        1,
+        163223622395,
+        "e78533d21c9d6f6e2aeac8c0d073e593a83a5db3"
+      ],
+      "validation": [
+        52737987049,
+        1,
+        163223872729,
+        "a5c1a02786f458ffd01980fbaab1c6686776b421"
+      ],
+      "changed_file": "autolab/promotion/verify_signed.py",
+      "before": "APK Signature Scheme v1): true",
+      "after": "Verified using v1 scheme (JAR signing): true"
+    },
+    {
+      "id": "matrix_duplicate",
+      "category": "workflow_validation_failure",
+      "path": ".github/workflows/autolab-3-decision.yml",
+      "job": "decision",
+      "marker": "ValueError: Duplicate download: android-smoke AutoLab-candidate-build-NO-INSTALAR",
+      "status": "correction_validated",
+      "advice": "Revisar identidad por instancia de matriz: tarea, API y artefacto; mantener control de duplicados.",
+      "limitations": "Corrección parcial inicial; validación final tras corregir también finanzas.",
+      "failure": [
+        52743193862,
+        1,
+        163241310316,
+        "c7fff0ea9d328a4b2277c432d48ac0d9389847ba"
+      ],
+      "validation": [
+        52743335429,
+        1,
+        163241790936,
+        "d3aedb6f7e6ca0184e07d4f7d13e5253e7794e42"
+      ],
+      "changed_file": "autolab/optimization/preflight.py",
+      "before": "cons.append((job,n))",
+      "after": "cons.append(edge)"
+    },
+    {
+      "id": "risk_regression",
+      "category": "risk_classification_failure",
+      "path": ".github/workflows/autolab-3-decision.yml",
+      "job": "decision",
+      "marker": "AssertionError: 'low' != 'critical'",
+      "status": "correction_validated",
+      "advice": "Confirmar test_sensitive_color y ruta financiera en español. Mantener escalada a crítico.",
+      "limitations": "La misma aserción puede corresponder a otro módulo; no reducir riesgo para aprobar test.",
+      "failure": [
+        52743255306,
+        1,
+        163241516648,
+        "05f21cf48ffc446b3f563e1871ef0e2a9e1ce47d"
+      ],
+      "validation": [
+        52743335429,
+        1,
+        163241790936,
+        "d3aedb6f7e6ca0184e07d4f7d13e5253e7794e42"
+      ],
+      "changed_file": "autolab/optimization/classifier.py",
+      "before": "r'financ|invent|kardex",
+      "after": "r'financ|finanz|invent|kardex"
+    },
+    {
+      "id": "controlled_android",
+      "category": "controlled_failure",
+      "path": ".github/workflows/autolab-recovery-feedback.yml",
+      "job": "android-smoke (29, 2048M)",
+      "marker": "CONTROLLED_ANDROID_RECOVERY: intentional failure before emulator, experimental feedback only",
+      "status": "controlled_proof",
+      "advice": "Confirmar ensayo y exit17. Revisar plan y archivos retenidos; se conservaron build y Chromium.",
+      "limitations": "Fallo deliberado antes del emulador; no recuperación automática de fallos reales.",
+      "failure": [
+        52745897350,
+        1,
+        163251731973,
+        "839d08d5035aeb5b1f1dbe7c978155d1c3a9e299"
+      ],
+      "validation": [
+        52745897350,
+        2,
+        163253364311,
+        "839d08d5035aeb5b1f1dbe7c978155d1c3a9e299"
+      ],
+      "changed_file": null,
+      "before": null,
+      "after": null
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+name: AutoLab 3.0 - Technical knowledge
+on:
+  push:
+    branches: [autolab/optimization-3]
+    paths:
+      - 'autolab/optimization/knowledge*.py'
+      - 'autolab/optimization/test_knowledge.py'
+      - 'autolab/optimization/knowledge.json'
+      - '.github/workflows/autolab-3-knowledge.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  knowledge:
+    if: github.ref == 'refs/heads/autolab/optimization-3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Test contextual lookup and diagnosis regression
+        run: |
+          set -euo pipefail
+          mkdir knowledge-results
+          python3 autolab/optimization/test_diagnosis.py 2>&1 | tee knowledge-results/diagnosis-tests.txt
+          python3 autolab/optimization/test_knowledge.py 2>&1 | tee knowledge-results/knowledge-tests.txt
+          python3 autolab/optimization/knowledge.py knowledge-results/lookup-report.json
+      - name: Verify historical provenance using read-only API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 autolab/optimization/knowledge_provenance.py knowledge-results/provenance.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-3-knowledge-evidence
+          path: knowledge-results/
+          retention-days: 7
+          if-no-files-found: error
