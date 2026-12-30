@@ -40,3 +40,6 @@ Etapa 11 en curso: leer UPGRADE_VALIDATION.md y recuperar run 52641239784. Firma
 Etapa 11: ensayo aprobado en run 52642302141; artefactos 18195354764 y 18196570307 verificados. Leer UPGRADE_VALIDATION.md. Etapa 12 siguiente, no confundir firma histórica verificada con firma definitiva generada ni ensayo x86_64 con migración real. Requiere autorización específica antes de firmar y verificar certificado/versión del candidato.
 
 Etapa 12: leer PRODUCTION_DELIVERY.md. Ensayo aprobado run 52644020341, producción omitida; PR #1 abierta y no fusionada. Obtener autorización explícita para la versión 161/4.16.99, hash de fuente original y fusión revisada. Verificar estado de evidencias y diff exacto antes de proceder. No afirmar que existe APK definitivo hasta firma y recuperación verificadas.
+
+## Primera entrega de producción completada
+Main actual 665f75152fa95512f0aa63b45cd12a3b9c7d5e40, fuente original sin modificaciones (161/4.16.99). Run 52644674909, artefacto firmado 18196981063. Leer PRODUCTION_DELIVERY.md y PROJECT_STATE.json. Próximas tareas: prueba física controlada y generalizar el flujo para nuevas mejoras autorizadas. No reutilizar sin revisión el candidato fijado para producir cambios nuevos.
