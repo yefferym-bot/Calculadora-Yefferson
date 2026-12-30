@@ -1053,17 +1053,17 @@
     }
   },
   "optimization_3": {
-    "status": "stage_3_android_api29_feedback_recovery_validated_stage_4_pending",
+    "status": "stage_4_cache_benchmark_passed_stage_5_pending",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
-    "commit": "6801f4247320cfba109ce82f409f06ca770cde00",
-    "run_id": 52744695263,
-    "job_id": 163246796324,
-    "artifact_id": 18237089288,
+    "commit": "69a07cdd0628fdda3f40a7c9fe59f82219890aa9",
+    "run_id": 52749517584,
+    "job_id": 163264136949,
+    "artifact_id": 18239737867,
     "artifact_downloaded": true,
-    "stage": 3,
+    "stage": 4,
     "total_stages": 8,
-    "tests_passed": 24,
+    "tests_passed": 10,
     "baseline": {
       "run_id": 52649781162,
       "wall_seconds": 1097,
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "stage_4_cache_and_build_optimization_or_extend_feedback_coverage",
+    "next": "stage_5_intelligent_diagnosis",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1150,8 +1150,8 @@
       "real_android_recovery_verified": false
     },
     "regression_runs": {
-      "audit": 52744695296,
-      "decision": 52744695203,
+      "audit": 52749517412,
+      "decision": 52749517574,
       "status": "success"
     },
     "feedback_integration": {
@@ -1217,6 +1217,53 @@
         "no_automatic_real_failure_retry",
         "api33_api35_upgrade_arm_pending"
       ]
+    },
+    "stage_3": {
+      "commit": "6801f4247320cfba109ce82f409f06ca770cde00",
+      "run_id": 52744695263,
+      "job_id": 163246796324,
+      "artifact_id": 18237089288,
+      "tests_passed": 24,
+      "feedback_integration_validated": true
+    },
+    "cache_benchmark": {
+      "status": "passed",
+      "jobs_passed": 3,
+      "policy_cases": 10,
+      "policy_executions": 20,
+      "clean_cold_seconds": 102.382,
+      "clean_readonly_seconds": 60.748,
+      "clean_delta_seconds": 41.634,
+      "clean_reduction_percent": 40.6653513313,
+      "incremental_cold_seconds": 7.873,
+      "incremental_readonly_seconds": 7.847,
+      "incremental_readonly_reduction_percent": 87.0827023112,
+      "incremental_up_to_date": 38,
+      "total_tasks": 41,
+      "identical_payload_hash_entries": 252,
+      "identical_web_assets": 156,
+      "sample_count_per_mode": 1,
+      "archive_crc_sha256_verified": 3,
+      "artifact_ids": {
+        "cold": 18240139437,
+        "readonly": 18240007697,
+        "comparison": 18239737867
+      },
+      "job_ids": {
+        "cold": 163262661600,
+        "readonly": 163262662350,
+        "compare": 163264136949
+      },
+      "cache_hit_verified": true,
+      "cache_writes": false,
+      "task_output_cache": false,
+      "configuration_cache": false,
+      "apk_uploaded": false,
+      "production_authorized": false,
+      "permanent_key_used": false,
+      "wall_time_savings_certified": false,
+      "changed_source_incremental_verified": false,
+      "production_integration": false
     }
   }
 }
