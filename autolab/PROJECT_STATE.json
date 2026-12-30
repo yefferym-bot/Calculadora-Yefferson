@@ -817,7 +817,7 @@
   },
   "reusable_pipeline": {
     "version": "2.1",
-    "status": "second_cycle_quality_passed_release_artifact_name_failure_retry_queued",
+    "status": "candidate_full_cycle_passed_promotion_integration_pending",
     "documentation": "autolab/REUSABLE_PIPELINE.md",
     "scope": "existing_web_asset_replacements_and_increasing_version_only",
     "source_strategy": "immutable_base_plus_cumulative_reviewed_recipe",
@@ -830,7 +830,7 @@
       "branch": "autolab/next-candidate",
       "commit": "8958aa7fd8d385103d00bb4d11c6c5c9b7d529e7",
       "run_id": 52646166956,
-      "ci_status": "second_cycle_7_of_8_gate_passed_release_download_failed",
+      "ci_status": "third_cycle_8_of_8_passed",
       "version_code": 162,
       "version_name": "4.16.100",
       "test_only": true,
@@ -877,7 +877,7 @@
       "max_corrections": 3,
       "active_commit": "aa1992cb3544579b78b74d7ea16f5d5cd05824c9",
       "active_run_id": 52649781162,
-      "active_run_status": "queued",
+      "active_run_status": "completed_success",
       "correction_scope": "single_download_artifact_name_only",
       "source_recipe_unchanged": true,
       "second_cycle": {
@@ -921,6 +921,59 @@
           "category": "artifact_name_mismatch",
           "compilation_started": false
         }
+      },
+      "third_cycle": {
+        "run_id": 52649781162,
+        "commit": "aa1992cb3544579b78b74d7ea16f5d5cd05824c9",
+        "jobs_passed": 8,
+        "jobs_total": 8,
+        "run_attempt": 1,
+        "job_ids": {
+          "build": 162931943739,
+          "api29": 162932934611,
+          "api33": 162932934578,
+          "api35": 162932934555,
+          "browser": 162932934579,
+          "upgrade": 162932934684,
+          "gate": 162938146434,
+          "release": 162938276400
+        },
+        "artifact_ids": {
+          "build": 18197379878,
+          "browser": 18200025305,
+          "api29": 18199617688,
+          "api33": 18198383739,
+          "api35": 18199692404,
+          "upgrade": 18199920586,
+          "gate": 18200240467,
+          "release": 18198394751
+        },
+        "all_artifacts_downloaded": true,
+        "all_artifacts_crc_passed": true,
+        "environments": 4,
+        "interactions": 52,
+        "storage_tests": 24,
+        "trace_sha256_local_checks": 6,
+        "gate_negative_tests": 6,
+        "release_negative_tests": 4,
+        "upgrade_verified": true,
+        "upgrade_synthetic_only": true,
+        "actual_historical_release_update": false,
+        "debug_apk_sha256": "af095e8013152c005eeee8d412e6379dea7d03fd4d670ae6f58f9cf466942fb2",
+        "release_apk_sha256": "4c2b114ff1dcfb6cfcf69b0b6f72636e0f3983c5c129676491c2bb651608dc2b",
+        "release_apk_bytes": 17531862,
+        "release_apk_entries": 252,
+        "release_abis": [
+          "arm64-v8a",
+          "armeabi-v7a"
+        ],
+        "generated_assets_local_checks": 156,
+        "disposable_certificate_sha256": "5eb18dc80c21110b039ad16cacc8c4e46357df1bb9ec5d946580ed538604c832",
+        "signature_v1_v2_verified_ci": true,
+        "production_signature": false,
+        "physical_ARM_validated": false,
+        "test_only": true,
+        "release_allowed": false
       }
     },
     "promotion": {
@@ -941,8 +994,6 @@
       "lock_update_required_after_candidate_validation": true
     },
     "pending": [
-      "verify_retry_complete_run",
-      "inspect_gate_and_ARM_release",
       "update_trusted_harness_lock_and_retest",
       "validate_real_test_only_rejection_and_promotion_preflight_without_secrets",
       "review_and_authorize_framework_integration",
