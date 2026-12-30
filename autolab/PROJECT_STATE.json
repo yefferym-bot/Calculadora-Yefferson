@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_7_integral_passed_partial_mode_validation_running",
+    "status": "stage_7_integral_quick_passed_selective_running",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "fb24a72467a7e1315c61110e4192448e1d67f69f",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "verify_partial_runs_and_evidence_then_integrate_reviewed_hardening",
+    "next": "verify_selective_run_and_evidence_then_integrate_reviewed_hardening",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1337,7 +1337,7 @@
       "download_edges": 13,
       "quick_skipped_expected": true,
       "build_job_id": 163277780682,
-      "quick_real_validated": false,
+      "quick_real_validated": true,
       "selective_real_validated": false,
       "integral_completed": true,
       "production_authorized": false,
@@ -1372,7 +1372,7 @@
         "physical_arm_verified": false
       },
       "partial_validation": {
-        "status": "plans_passed_execution_running",
+        "status": "quick_passed_selective_running",
         "commit": "2a23d1b28a521fa17a1358316d9734d60128f72c",
         "base": "fb24a72467a7e1315c61110e4192448e1d67f69f",
         "tests_per_plan": 23,
@@ -1396,7 +1396,18 @@
           "recipe_sha256": "caaa539e4328d34e8005eee30348967240cc95479be2843e4155cece1a0d5dbc",
           "risk": "low",
           "plan_passed": true,
-          "validated": false
+          "validated": true,
+          "attempt": 1,
+          "wall_seconds": 100,
+          "executed_jobs_passed": 3,
+          "skipped_jobs": 6,
+          "interactions": 13,
+          "archives_crc_sha256_verified": 3,
+          "apk_compiled": false,
+          "browser_artifact_id": 18245460932,
+          "summary_artifact_id": 18243434707,
+          "summary_job_id": 163300781991,
+          "production_authorized": false
         },
         "selective": {
           "branch": "autolab/validation-selective",
@@ -1407,7 +1418,15 @@
           "recipe_sha256": "9e7771e67869f6abcf70c2a7b0440b4104bf133998bdf91ca284105d955bc4a5",
           "risk": "medium",
           "plan_passed": true,
-          "validated": false
+          "validated": false,
+          "build_passed": true,
+          "build_job_id": 163300167461,
+          "active_jobs": [
+            163301225572,
+            163301225779,
+            163301225637,
+            163301225634
+          ]
         },
         "latest_run_statuses": [
           {
