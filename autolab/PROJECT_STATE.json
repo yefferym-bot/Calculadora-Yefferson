@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_7_closed_stage_8_benchmark_in_progress",
+    "status": "stage_8_round_1_verified",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "verify_stage8_pair1_full_evidence_before_additional_repetitions",
+    "next": "run_additional_paired_benchmarks_rounds_2_and_3_after_review",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1665,7 +1665,7 @@
       "main_unchanged": true
     },
     "stage_8": {
-      "status": "paired_benchmark_round_1_started",
+      "status": "paired_round_1_verified_observational",
       "same_candidate_integral_runs": [
         {
           "run_id": 52649781162,
@@ -1695,7 +1695,7 @@
       "base_zip_blob": "2eb31b3dbb357b0b285410e474d3e0b0da845c8a",
       "rounds_target": 3,
       "rounds_started": 1,
-      "rounds_completed": 0,
+      "rounds_completed": 1,
       "round_1": [
         {
           "framework": "2.1",
@@ -1704,8 +1704,42 @@
           "commit": "2daafa58459bcf4bb12bb67322dfa9bfd9fd1fca",
           "run_id": 52790121429,
           "expected_jobs": 8,
-          "status": "in_progress",
-          "attempt": 1
+          "status": "completed",
+          "attempt": 1,
+          "conclusion": "success",
+          "jobs_passed": 8,
+          "wall_seconds": 1218,
+          "summed_job_seconds": 2887,
+          "core_job_seconds": 2887,
+          "job_seconds": {
+            "build": 139,
+            "browser": 37,
+            "api29": 660,
+            "api33": 717,
+            "api35": 565,
+            "storage": 420,
+            "gate": 12,
+            "arm": 337
+          },
+          "artifact_ids": [
+            18256552860,
+            18256578707,
+            18257966747,
+            18258930449,
+            18256743682,
+            18257427987,
+            18258009394,
+            18257983295
+          ],
+          "verified_archives": 8,
+          "interactions": 52,
+          "startup_cases": 21,
+          "traces_verified": 6,
+          "storage_tests": 24,
+          "upgrade_synthetic": true,
+          "release_allowed": false,
+          "production_authorized": false,
+          "debug_apk_sha256": "549eb05d21881484426e3113b3b8f795f026a8c6ab0efa040469709fdd7e2879"
         },
         {
           "framework": "3.0",
@@ -1715,12 +1749,61 @@
           "run_id": 52790129893,
           "expected_jobs": 10,
           "expected_skipped": 1,
-          "status": "queued",
-          "attempt": 1
+          "status": "completed",
+          "attempt": 1,
+          "conclusion": "success",
+          "jobs_passed": 10,
+          "wall_seconds": 1239,
+          "summed_job_seconds": 2753,
+          "core_job_seconds": 2730,
+          "job_seconds": {
+            "build": 174,
+            "browser": 59,
+            "api29": 582,
+            "api33": 695,
+            "api35": 500,
+            "storage": 395,
+            "gate": 23,
+            "arm": 302
+          },
+          "artifact_ids": [
+            18257162419,
+            18256264669,
+            18257612340,
+            18256919792,
+            18258502300,
+            18258465971,
+            18256879033,
+            18259227078,
+            18256737193,
+            18258723700
+          ],
+          "verified_archives": 10,
+          "interactions": 52,
+          "startup_cases": 21,
+          "traces_verified": 6,
+          "storage_tests": 24,
+          "upgrade_synthetic": true,
+          "release_allowed": false,
+          "production_authorized": false,
+          "debug_apk_sha256": "1beaf97113c7105683de043e58fa68782bf7c64a6ed1f36bef84608af10474b9"
         }
       ],
       "paid_infrastructure": false,
-      "physical_validation": false
+      "physical_validation": false,
+      "round_1_delta_wall_seconds": 21,
+      "round_1_delta_wall_percent": 1.7241379310344827,
+      "round_1_delta_summed_job_seconds": -134,
+      "round_1_conditions": {
+        "runner_version": "2.338.2",
+        "image": "ubuntu-24.04",
+        "image_version": "20261129.29.1",
+        "checked_jobs": 8,
+        "cache_read_only_hits_match_for_build_storage_arm": true,
+        "hardware_identical_not_verified": true,
+        "dependency_retry_attempts_3": 1,
+        "actual_retry": false
+      }
     }
   }
 }
