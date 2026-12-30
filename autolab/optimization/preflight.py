@@ -88,15 +88,16 @@ def validate(raw,root=None):
                     if opts.get('if-no-files-found')=='warn':warnings.append(n+' relies on mandatory downstream report verification')
                 else:
                     require(step.get('if') is None,'Conditional required download')
-                    require((job,n) not in cons,'Duplicate download: '+job+' '+n)
-                    cons.append((job,n));downloads.add(n)
+                    edge=(job,row.get('api'),n)
+                    require(edge not in cons,'Duplicate download: '+job+' '+n)
+                    cons.append(edge);downloads.add(n)
         require(uploads==ARTIFACTS[job],'Wrong required outputs: '+job)
         require(downloads==DOWNLOADS[job],'Wrong required inputs: '+job+' '+str(sorted(downloads-DOWNLOADS[job])))
     def ancestors(job):
         result=set()
         for parent in EXPECTED[job]:result.add(parent);result.update(ancestors(parent))
         return result
-    for job,name in cons:require(name in prod and prod[name] in ancestors(job),'Missing ancestor producer: '+name)
+    for job,api,name in cons:require(name in prod and prod[name] in ancestors(job),'Missing ancestor producer: '+name)
     checked=[]
     if root is not None:
         root=Path(root)
