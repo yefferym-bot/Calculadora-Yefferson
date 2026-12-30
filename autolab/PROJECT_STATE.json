@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_8_closed_experimental_performance_followup_163_running",
+    "status": "stage_8_closed_163_integral_passed_performance_not_certified",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "verify_performance_163_run_52809757008_and_compare_phase_evidence_before_integration",
+    "next": "review_mixed_results_and_isolate_api33_and_ui_performance_before_promotion",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -2198,7 +2198,7 @@
       }
     },
     "performance_followup": {
-      "status": "implemented_ci_pending",
+      "status": "integral_verified_mixed_performance_results",
       "branch": "autolab/performance-3",
       "commit": "bd6e5f7ae6c1caf89708d52fac45fa61a7d98c63",
       "base_commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
@@ -2252,17 +2252,146 @@
       },
       "ci": {
         "plan": "success",
-        "build": "in_progress",
-        "full_validation": "pending",
+        "build": "success",
+        "full_validation": "passed",
         "performance_gain_verified": false
       },
       "pending": [
-        "verify full run and artifacts",
-        "compare API33 phase durations and browser setup",
-        "compare jank traces, no causal claim from combined change",
-        "physical ARM and real-data/multiuser validation",
-        "explicit review before integration"
-      ]
+        "isolate API33 2 vs 3 cores on same candidate; no stability reduction",
+        "repeat Chromium optimized vs original setup; keep verified fallback",
+        "semantic trace analysis and matched UI-only workload; physical devices",
+        "explicit acceptance before integration or promotion"
+      ],
+      "final_evidence": {
+        "run_id": 52809757008,
+        "attempt": 1,
+        "conclusion": "success",
+        "jobs_passed": 10,
+        "jobs_skipped": 1,
+        "wall_seconds": 1324,
+        "summed_job_seconds": 2656,
+        "job_seconds": {
+          "plan": 9,
+          "build": 143,
+          "browser": 43,
+          "api29": 424,
+          "api33": 746,
+          "api35": 535,
+          "storage": 350,
+          "gate": 18,
+          "arm": 381,
+          "summary": 7
+        },
+        "artifacts_crc_sha256_verified": 10,
+        "artifact_ids": {
+          "plan": 18264987426,
+          "build": 18266116288,
+          "browser": 18263859313,
+          "api29": 18266081865,
+          "api33": 18265972841,
+          "api35": 18265483131,
+          "storage": 18265596930,
+          "gate": 18265268359,
+          "arm": 18265559540,
+          "summary": 18267305821
+        },
+        "debug_apk_sha256": "81f1a628d7b4cedb4f28585e1e77b94d1d2ca735e132cc4ad0048b79f3784c97",
+        "arm_apk_sha256": "3d5b7a02da903e2c313940699812cf973877305a265df24c324346f82d1d6332",
+        "assets_verified_per_apk": 156,
+        "interactions": 52,
+        "startup_cases": 21,
+        "trace_sha_size_verified": 6,
+        "storage_tests": 24,
+        "storage_failures": 0,
+        "upgrade_versions": [
+          161,
+          163
+        ],
+        "database_snapshot_unchanged": true,
+        "wrong_signer_rejected": true,
+        "dependency_retry_attempts": 1,
+        "gate_negative_tests": 6,
+        "release_allowed": false,
+        "main_merge_allowed": false,
+        "production_signature": false,
+        "browser_setup": {
+          "seconds": 10.418,
+          "package_seconds": 4.539,
+          "headless_shell_seconds": 2.561,
+          "probe_seconds": 3.318,
+          "fallback": false,
+          "status": "passed"
+        },
+        "api33": {
+          "guest_cores": 3,
+          "host_cores": 4,
+          "smoke_seconds": 466.521,
+          "performance_seconds": 130.833,
+          "preflight_seconds": 173.211,
+          "stable_seconds": 121.91,
+          "provider_pid_pairs": 2
+        },
+        "api29": {
+          "guest_cores": 2,
+          "smoke_seconds": 200.958,
+          "performance_seconds": 134.834,
+          "stable_seconds": 30.51
+        },
+        "api35": {
+          "guest_cores": 2,
+          "smoke_seconds": 298.877,
+          "performance_seconds": 129.643,
+          "stable_seconds": 30.72
+        },
+        "jank": [
+          {
+            "api": 29,
+            "frames": 55,
+            "jank": 44,
+            "pct": 80
+          },
+          {
+            "api": 33,
+            "frames": 21,
+            "jank": 15,
+            "pct": 71.43
+          },
+          {
+            "api": 35,
+            "frames": 48,
+            "jank": 9,
+            "pct": 18.75
+          }
+        ],
+        "prior_round3_jank": [
+          {
+            "api": 29,
+            "frames": 54,
+            "jank": 52
+          },
+          {
+            "api": 33,
+            "frames": 32,
+            "jank": 13
+          },
+          {
+            "api": 35,
+            "frames": 47,
+            "jank": 8
+          }
+        ],
+        "comparison": {
+          "prior_30_mean_wall_seconds": 1279,
+          "wall_delta_seconds": 45,
+          "prior_30_mean_api33_seconds": 734,
+          "api33_delta_seconds": 12,
+          "prior_30_browser_median_seconds": 59,
+          "browser_delta_seconds": -16,
+          "prior_30_browser_min_seconds": 40,
+          "causality_demonstrated": false,
+          "performance_gain_certified": false
+        }
+      }
     }
   }
 }
