@@ -1,0 +1,54 @@
+name: AutoLab 3.0 - Selective recovery proof
+on:
+  push:
+    branches: [autolab/optimization-3]
+    paths:
+      - 'autolab/optimization/recovery.py'
+      - 'autolab/optimization/test_recovery.py'
+      - 'autolab/optimization/recovery_demo.py'
+      - '.github/workflows/autolab-3-recovery.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/autolab/optimization-3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify recovery policy
+        run: python3 autolab/optimization/test_recovery.py
+      - name: Create synthetic immutable evidence
+        run: python3 autolab/optimization/recovery_demo.py prepare retry-input
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-3-recovery-input
+          path: retry-input/
+          retention-days: 7
+          if-no-files-found: error
+  retry-probe:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-3-recovery-input
+          path: retry-input
+      - name: Controlled failure then validate selective recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 autolab/optimization/recovery_demo.py probe retry-input retry-results
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: AutoLab-3-recovery-report
+          path: retry-results/
+          retention-days: 7
+          if-no-files-found: error
