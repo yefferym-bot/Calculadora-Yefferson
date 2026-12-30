@@ -9,7 +9,7 @@ PREFIX='app/src/main/assets/'
 GRADLE='app/build.gradle'
 LEVELS=('low','medium','high','critical')
 ALL=['candidate-build','browser-interactions','android-smoke:29','android-smoke:33','android-smoke:35','upgrade-and-storage','release-gate','release-rehearsal']
-SENSITIVE=re.compile(r'financ|invent|kardex|almac|storage|persist|database|sqlite|room|sync|connect|firebase|firestore|auth|login|backup|restore|encrypt|security|sanidad|mortal|alimento|biomas|calcul|fcr|registro|lote|water|agua|shared|common|bridge|offline|data',re.I)
+SENSITIVE=re.compile(r'financ|finanz|invent|kardex|almac|storage|persist|database|sqlite|room|sync|connect|firebase|firestore|auth|login|backup|restore|encrypt|security|sanidad|mortal|alimento|biomas|calcul|fcr|registro|lote|water|agua|shared|common|bridge|offline|data',re.I)
 # Only whole-line, same-property color literals; no selector, layout, URL, or opacity changes.
 COLOR=re.compile(r'^(\s*(?:color|background-color|border-color|outline-color|fill|stroke)\s*:\s*)(#[0-9a-fA-F]{6})(\s*;\s*)$')
 def presentation_only(old,new):
