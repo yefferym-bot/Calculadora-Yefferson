@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_8_comparison_closed_experimental_no_integral_speedup",
+    "status": "stage_8_closed_experimental_performance_followup_163_running",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "review_autolab3_experimental_acceptance_and_safe_optimization_proposal_before_integration",
+    "next": "verify_performance_163_run_52809757008_and_compare_phase_evidence_before_integration",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -2196,6 +2196,73 @@
         "production_authorized": false,
         "stage8_scope": "comparison_completed_not_performance_improvement_certified"
       }
+    },
+    "performance_followup": {
+      "status": "implemented_ci_pending",
+      "branch": "autolab/performance-3",
+      "commit": "bd6e5f7ae6c1caf89708d52fac45fa61a7d98c63",
+      "base_commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
+      "candidate": {
+        "version_code": 163,
+        "version_name": "4.16.101",
+        "test_only": true,
+        "source_sha256": "fe78aeb19eecee97c3963a5ba6d89829620963e175c9bb5ad045048fee6c7ccb",
+        "recipe_sha256": "cd2b009f18655eb32af742dfb2a07ea9bd9e77d0bb4b02080e833e2f726a67f6",
+        "entries": 418,
+        "changed_assets": [
+          "ui/dashboard/dashboard.js",
+          "ui/lotes/lotes.js"
+        ],
+        "production_authorized": false
+      },
+      "run_id": 52809757008,
+      "plan_job": 163468171403,
+      "plan_artifact": 18264987426,
+      "plan_tests_passed": 81,
+      "risk": "critical",
+      "mode": "integral",
+      "solutions": {
+        "api33": {
+          "cores_before": 2,
+          "cores_experimental": 3,
+          "ram_mb": 3072,
+          "stability_seconds": 120,
+          "trace_seconds": 120,
+          "phase_telemetry": true
+        },
+        "chromium": {
+          "playwright": "1.57.0",
+          "headless_shell_only": true,
+          "runtime_probe": true,
+          "full_install_fallback": true,
+          "cache_writes": false
+        },
+        "ui": {
+          "dashboard_guarded_dom_reuse": true,
+          "lotes_visible_only_scroll_work": true,
+          "physical_jank_improvement_verified": false
+        }
+      },
+      "local_validation": {
+        "node_syntax": true,
+        "original_interaction_selftests": 12,
+        "ui_contract_tests": true,
+        "zip_crc": true,
+        "full_browser": "blocked_by_local_environment_ERR_BLOCKED_BY_ADMINISTRATOR"
+      },
+      "ci": {
+        "plan": "success",
+        "build": "in_progress",
+        "full_validation": "pending",
+        "performance_gain_verified": false
+      },
+      "pending": [
+        "verify full run and artifacts",
+        "compare API33 phase durations and browser setup",
+        "compare jank traces, no causal claim from combined change",
+        "physical ARM and real-data/multiuser validation",
+        "explicit review before integration"
+      ]
     }
   }
 }
