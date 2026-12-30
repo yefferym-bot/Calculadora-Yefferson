@@ -1053,17 +1053,17 @@
     }
   },
   "optimization_3": {
-    "status": "stage_1_audit_passed_stage_2_pending",
+    "status": "stage_2_decision_preflight_passed_stage_3_pending",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
-    "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
-    "run_id": 52740655822,
-    "job_id": 163232781882,
-    "artifact_id": 18234879868,
+    "commit": "d3aedb6f7e6ca0184e07d4f7d13e5253e7794e42",
+    "run_id": 52743335429,
+    "job_id": 163241790936,
+    "artifact_id": 18237596599,
     "artifact_downloaded": true,
-    "stage": 1,
+    "stage": 2,
     "total_stages": 8,
-    "tests_passed": 8,
+    "tests_passed": 32,
     "baseline": {
       "run_id": 52649781162,
       "wall_seconds": 1097,
@@ -1077,6 +1077,43 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "stage_2_conservative_risk_classifier_and_static_preflight"
+    "next": "stage_3_selective_recovery_with_identity_and_provenance",
+    "stage_1": {
+      "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
+      "run_id": 52740655822,
+      "job_id": 163232781882,
+      "artifact_id": 18234879868,
+      "tests_passed": 8
+    },
+    "decision_tests_passed": 24,
+    "audit_regression_tests_passed": 8,
+    "preflight": {
+      "required_artifacts": 8,
+      "download_edges": 13,
+      "historical_artifact_typo_rejected": true,
+      "scope": "reviewed_workflow_static_subset",
+      "production_integration": false
+    },
+    "decision": {
+      "mode": "advisory_only",
+      "risk": "high",
+      "recommended": "integral",
+      "candidate_version": 162,
+      "experimental": true,
+      "signing_allowed": false,
+      "full_validation_required": true
+    },
+    "corrections": [
+      {
+        "run_id": 52743193862,
+        "category": "matrix_consumer_identity_and_finanzas",
+        "commit": "05f21cf48ffc446b3f563e1871ef0e2a9e1ce47d"
+      },
+      {
+        "run_id": 52743255306,
+        "category": "spanish_finanzas_path",
+        "commit": "d3aedb6f7e6ca0184e07d4f7d13e5253e7794e42"
+      }
+    ]
   }
 }
