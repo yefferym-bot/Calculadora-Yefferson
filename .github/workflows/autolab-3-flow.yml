@@ -1,3 +1,4 @@
+# Stage 8 benchmark round 2 - trigger only; unchanged execution policy
 name: AutoLab 3.0 - Coordinated feedback
 on:
   push:
