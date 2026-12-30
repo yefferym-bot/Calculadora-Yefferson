@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_8_round_2_in_progress",
+    "status": "stage_8_round_2_verified",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "verify_stage8_pair2_full_evidence_before_launching_pair3",
+    "next": "launch_third_paired_benchmark_then_final_evidence_and_comparison",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1665,7 +1665,7 @@
       "main_unchanged": true
     },
     "stage_8": {
-      "status": "paired_benchmark_round_2_started",
+      "status": "paired_round_2_verified_observational",
       "same_candidate_integral_runs": [
         {
           "run_id": 52649781162,
@@ -1695,7 +1695,7 @@
       "base_zip_blob": "2eb31b3dbb357b0b285410e474d3e0b0da845c8a",
       "rounds_target": 3,
       "rounds_started": 2,
-      "rounds_completed": 1,
+      "rounds_completed": 2,
       "round_1": [
         {
           "framework": "2.1",
@@ -1814,31 +1814,67 @@
           "expected_jobs": 10,
           "expected_skipped": 1,
           "attempt": 1,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "created_at": "2026-12-30T16:54:02Z",
           "run_started_at": "2026-12-30T16:54:02Z",
           "workflow_comment_only": true,
-          "latest_jobs": [
-            {
-              "id": 163422525103,
-              "name": "plan",
-              "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 163422725346,
-              "name": "candidate-build",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 163422727924,
-              "name": "quick-browser",
-              "status": "completed",
-              "conclusion": "skipped"
-            }
-          ]
+          "wall_seconds": 1363,
+          "job_seconds": {
+            "build": 139,
+            "browser": 40,
+            "api29": 636,
+            "api33": 795,
+            "api35": 532,
+            "storage": 315,
+            "gate": 15,
+            "arm": 370,
+            "plan": 16,
+            "summary": 7
+          },
+          "artifact_ids": [
+            18259488123,
+            18259033236,
+            18260513831,
+            18261905549,
+            18260548745,
+            18260861986,
+            18259754175,
+            18262330276,
+            18260326367,
+            18261462098
+          ],
+          "debug_apk_sha256": "fad51a5a1dd309976ddad7772624235cbab1ff6878ec8c4d9cea99c923cdbb05",
+          "arm_apk_sha256": "13727f40f0dbc34801cf64ef51efcf42b252ad9253bc7451d833d02a54d86b3f",
+          "frames": [
+            [
+              29,
+              50,
+              50
+            ],
+            [
+              33,
+              13,
+              32
+            ],
+            [
+              35,
+              8,
+              52
+            ]
+          ],
+          "finished": "2026-12-30T17:16:45Z",
+          "jobs_passed": 10,
+          "summed_job_seconds": 2865,
+          "core_job_seconds": 2842,
+          "verified_archives": 10,
+          "interactions": 52,
+          "startup_cases": 21,
+          "traces_verified": 6,
+          "storage_tests": 24,
+          "upgrade_synthetic": true,
+          "release_allowed": false,
+          "production_authorized": false
         },
         {
           "framework": "2.1",
@@ -1848,22 +1884,88 @@
           "run_id": 52796412586,
           "expected_jobs": 8,
           "attempt": 1,
-          "status": "in_progress",
-          "conclusion": null,
+          "status": "completed",
+          "conclusion": "success",
           "created_at": "2026-12-30T16:54:05Z",
           "run_started_at": "2026-12-30T16:54:05Z",
           "workflow_comment_only": true,
-          "latest_jobs": [
-            {
-              "id": 163422549088,
-              "name": "candidate-build",
-              "status": "in_progress",
-              "conclusion": null
-            }
-          ]
+          "wall_seconds": 1228,
+          "job_seconds": {
+            "build": 127,
+            "browser": 80,
+            "api29": 411,
+            "api33": 697,
+            "api35": 540,
+            "storage": 408,
+            "gate": 22,
+            "arm": 368
+          },
+          "artifact_ids": [
+            18260345909,
+            18258294601,
+            18261500158,
+            18260823684,
+            18261565509,
+            18260522829,
+            18260791521,
+            18260984958
+          ],
+          "debug_apk_sha256": "ab7247e7a8de2736ce059fc8fe02d77a3dbbb8aa0ad00f966bfdd2b115a6482d",
+          "arm_apk_sha256": "c9ea71022068e9aba4d30199c148739c01c06d59c158bec43c1311d0ae4689f0",
+          "frames": [
+            [
+              29,
+              48,
+              59
+            ],
+            [
+              33,
+              10,
+              28
+            ],
+            [
+              35,
+              8,
+              48
+            ]
+          ],
+          "finished": "2026-12-30T17:14:33Z",
+          "jobs_passed": 8,
+          "summed_job_seconds": 2653,
+          "core_job_seconds": 2653,
+          "verified_archives": 8,
+          "interactions": 52,
+          "startup_cases": 21,
+          "traces_verified": 6,
+          "storage_tests": 24,
+          "upgrade_synthetic": true,
+          "release_allowed": false,
+          "production_authorized": false
         }
       ],
-      "round_3_status": "pending_round_2_evidence_review"
+      "round_3_status": "ready_not_started",
+      "round_2_delta_wall_seconds": 135,
+      "round_2_delta_wall_percent": 10.993485342019545,
+      "round_2_delta_summed_job_seconds": 212,
+      "round_2_conditions": {
+        "runner_version": "2.338.2",
+        "image": "ubuntu-24.04",
+        "image_version": "20261129.29.1",
+        "checked_jobs": 8,
+        "cache_read_only_hits_match_for_build_storage_arm": true,
+        "hardware_identical_not_verified": true,
+        "dependency_retry_attempts_3": 1,
+        "actual_retry": false
+      },
+      "interim": {
+        "mean_wall_seconds_21": 1223,
+        "mean_wall_seconds_30": 1301,
+        "mean_delta_wall_seconds": 78,
+        "relative_mean_delta_percent": 6.377759607522486,
+        "total_summed_job_seconds_21": 5540,
+        "total_summed_job_seconds_30": 5618,
+        "verified_archives": 36
+      }
     }
   }
 }
