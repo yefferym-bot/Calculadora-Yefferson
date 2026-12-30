@@ -1053,10 +1053,10 @@
     }
   },
   "optimization_3": {
-    "status": "stage_7_all_modes_trial_passed_hardening_integration_pending",
+    "status": "stage_7_hardening_integrated_integral_regression_running",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
-    "commit": "fb24a72467a7e1315c61110e4192448e1d67f69f",
+    "commit": "2a23d1b28a521fa17a1358316d9734d60128f72c",
     "run_id": 52752551904,
     "job_id": 163272872078,
     "artifact_id": 18240444798,
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "integrate_reviewed_hardening_and_verify_integral_regression_before_stage_8",
+    "next": "verify_integrated_run_52767273905_then_close_stage_7",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1321,7 +1321,7 @@
       "tests_passed": 44
     },
     "flow_integration": {
-      "status": "all_three_modes_trial_passed",
+      "status": "hardening_integrated_integral_regression_running",
       "run_id": 52753954660,
       "plan_job_id": 163277621898,
       "plan_artifact_id": 18242256557,
@@ -1344,8 +1344,8 @@
       "automatic_retry": false,
       "production_gate_unchanged": true,
       "required_followup": [
-        "integrate_reviewed_hardening_to_optimization_branch",
-        "verify_integral_regression_after_integration",
+        "verify_integral_regression_and_all_evidence",
+        "close_stage_7",
         "stage_8_controlled_comparative_validation"
       ],
       "integral": {
@@ -1459,6 +1459,28 @@
             "conclusion": "success"
           }
         ]
+      },
+      "hardening": {
+        "status": "integrated_regression_running",
+        "previous_commit": "fb24a72467a7e1315c61110e4192448e1d67f69f",
+        "commit": "2a23d1b28a521fa17a1358316d9734d60128f72c",
+        "tree": "574251a344eaf9f29d7768eed404a826d6c66a40",
+        "changed_files": 8,
+        "lock_entries_verified": 16,
+        "production_unchanged": true,
+        "fixture_override": false,
+        "run_id": 52767273905,
+        "plan_job_id": 163322749939,
+        "plan_artifact_id": 18246544497,
+        "plan_crc_sha256_verified": true,
+        "plan_archive_sha256": "b17fa0b2b1314564eaa024d5c0f7b67edde878ec54faecd2db43bbd42a98c288",
+        "plan_tests_passed": 23,
+        "build_job_id": 163322874871,
+        "audit_run_id": 52767274125,
+        "decision_run_id": 52767274094,
+        "audit_decision_regression": "success",
+        "integral_regression_completed": false,
+        "production_authorized": false
       }
     }
   }
