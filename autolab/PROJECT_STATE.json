@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_7_dependency_429_fix_integrated_integral_regression_running",
+    "status": "stage_7_verified_integral_regression_passed",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
@@ -1061,7 +1061,7 @@
     "job_id": 163272872078,
     "artifact_id": 18240444798,
     "artifact_downloaded": true,
-    "stage": 6,
+    "stage": 7,
     "total_stages": 8,
     "tests_passed": 44,
     "baseline": {
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "verify_integral_run_52773092677_and_dependency_retry_report_then_close_stage_7",
+    "next": "stage_8_controlled_performance_comparison",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1507,7 +1507,7 @@
         }
       },
       "dependency_recovery": {
-        "status": "policy_tests_passed_integral_running",
+        "status": "integral_regression_passed_without_real_retry",
         "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
         "previous_commit": "2a23d1b28a521fa17a1358316d9734d60128f72c",
         "prior_failed_run": 52767273905,
@@ -1557,9 +1557,136 @@
             "conclusion": "skipped"
           }
         ],
-        "integral_completed": false,
-        "production_authorized": false
+        "integral_completed": true,
+        "production_authorized": false,
+        "integral_passed": true,
+        "final_evidence": {
+          "run_id": 52773092677,
+          "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
+          "attempt": 1,
+          "conclusion": "success",
+          "jobs_passed": 10,
+          "jobs_skipped": 1,
+          "wall_seconds": 1108,
+          "summed_job_seconds": 2500,
+          "summary_excludes_self_seconds": 2490,
+          "artifacts_crc_sha256_verified": 10,
+          "artifact_ids": {
+            "plan": 18250176576,
+            "build": 18249508227,
+            "browser": 18250770943,
+            "api29": 18251570852,
+            "api33": 18250003512,
+            "api35": 18249484855,
+            "storage": 18249699073,
+            "gate": 18250639810,
+            "arm": 18250678309,
+            "summary": 18252070544
+          },
+          "source_sha256": "395354b81dfa17cf3d06171533e17a794d1850d33bd62d2a4d49cca0378a8162",
+          "previous_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
+          "debug_apk_sha256": "ce5d374a3cd3fa119ac7fad4d75f64e80eb522930c3ceec3b2c555e31be346c9",
+          "arm_apk_sha256": "c4061161000df782c40915038c475676637ef039a823e52e2315cab11169ae02",
+          "interactions": 52,
+          "startup_cases": 21,
+          "traces_sha256_size_verified": 6,
+          "storage_tests": 24,
+          "storage_failures": 0,
+          "upgrade_synthetic_passed": true,
+          "database_snapshot_unchanged": true,
+          "wrong_signer_rejected": true,
+          "generated_assets_verified_each_apk": 156,
+          "gate_negative_tests": 6,
+          "dependency_retry": {
+            "attempts": 1,
+            "first_exit_code": 0,
+            "final_exit_code": 0,
+            "retry_reason": null,
+            "delay_seconds": 0,
+            "real_http429_retry_observed": false
+          },
+          "test_only": true,
+          "production_authorized": false,
+          "signing_allowed": false,
+          "physical_arm_validated": false,
+          "main_unchanged": true
+        }
       }
+    },
+    "stage_7": {
+      "run_id": 52773092677,
+      "commit": "bb68b0db81a241721bed7ba75450358869c61c1d",
+      "attempt": 1,
+      "conclusion": "success",
+      "jobs_passed": 10,
+      "jobs_skipped": 1,
+      "wall_seconds": 1108,
+      "summed_job_seconds": 2500,
+      "summary_excludes_self_seconds": 2490,
+      "artifacts_crc_sha256_verified": 10,
+      "artifact_ids": {
+        "plan": 18250176576,
+        "build": 18249508227,
+        "browser": 18250770943,
+        "api29": 18251570852,
+        "api33": 18250003512,
+        "api35": 18249484855,
+        "storage": 18249699073,
+        "gate": 18250639810,
+        "arm": 18250678309,
+        "summary": 18252070544
+      },
+      "source_sha256": "395354b81dfa17cf3d06171533e17a794d1850d33bd62d2a4d49cca0378a8162",
+      "previous_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
+      "debug_apk_sha256": "ce5d374a3cd3fa119ac7fad4d75f64e80eb522930c3ceec3b2c555e31be346c9",
+      "arm_apk_sha256": "c4061161000df782c40915038c475676637ef039a823e52e2315cab11169ae02",
+      "interactions": 52,
+      "startup_cases": 21,
+      "traces_sha256_size_verified": 6,
+      "storage_tests": 24,
+      "storage_failures": 0,
+      "upgrade_synthetic_passed": true,
+      "database_snapshot_unchanged": true,
+      "wrong_signer_rejected": true,
+      "generated_assets_verified_each_apk": 156,
+      "gate_negative_tests": 6,
+      "dependency_retry": {
+        "attempts": 1,
+        "first_exit_code": 0,
+        "final_exit_code": 0,
+        "retry_reason": null,
+        "delay_seconds": 0,
+        "real_http429_retry_observed": false
+      },
+      "test_only": true,
+      "production_authorized": false,
+      "signing_allowed": false,
+      "physical_arm_validated": false,
+      "main_unchanged": true
+    },
+    "stage_8": {
+      "status": "preliminary_observational_comparison_only",
+      "same_candidate_integral_runs": [
+        {
+          "run_id": 52649781162,
+          "wall_seconds": 1097,
+          "framework": "2.1"
+        },
+        {
+          "run_id": 52753954660,
+          "wall_seconds": 1191,
+          "framework": "3.0_initial"
+        },
+        {
+          "run_id": 52773092677,
+          "wall_seconds": 1108,
+          "framework": "3.0_final_stage7"
+        }
+      ],
+      "latest_delta_vs_2_1_seconds": 11,
+      "savings_certified": false,
+      "controlled_repetitions_pending": true,
+      "production_authorized": false
     }
   }
 }
