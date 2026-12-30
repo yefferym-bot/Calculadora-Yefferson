@@ -1,0 +1,19 @@
+{
+  "reference": "aa1992cb3544579b78b74d7ea16f5d5cd05824c9",
+  "files": {
+    "autolab/reusable/README.md": "75217a5f07c6287ee274eab114054d6c0f381535",
+    "autolab/reusable/UpgradeProbe.java": "8e1e02b168dfa7d47fce0959881b7d8d46ddf842",
+    "autolab/reusable/analyze.py": "d9867cacc5dde2dd243d14ba0fd8d4f6032cd86a",
+    "autolab/reusable/apply_zip_patch.py": "5e1d5e5c10851dd6e4b2a113ce5177abda41c9e6",
+    "autolab/reusable/assets.py": "5fa0acc6926c00f1a4f0fc4c1f651b1954f0ed9b",
+    "autolab/reusable/cleanup_selftest.py": "90380ad793dbeda5c749c1de4984efe2fd98cda5",
+    "autolab/reusable/patch_perfetto_cleanup.py": "ad4dbde995353e76b80199a2a135d521e282d48b",
+    "autolab/reusable/prepare_release.py": "1851ff0fb96641bac2f80f3a45559da30a5bea69",
+    "autolab/reusable/prepare_upgrade.py": "d88b65c57b8a2ab205da1e4622c4111af6f40be7",
+    "autolab/reusable/quality_checks.py": "45b025ac973164a91dcf004ae6fd8b6b2e6d6c3e",
+    "autolab/reusable/recipe.py": "ac641d44e56f2e316cc6818942875200ac471568",
+    "autolab/reusable/upgrade_test.py": "c9fd8a2439b2ab097b0c0ae62e4905b4111dbafd",
+    "autolab/reusable/verify_candidate.py": "76dffa135ea9a3e181c9db99b42c5b8ee2dc20bc",
+    "autolab/reusable/verify_release.py": "4c1067dbf275bf51290b4779d4e9639e3ce4d63a"
+  }
+}
