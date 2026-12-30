@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_7_integral_passed_quick_selective_validation_pending",
+    "status": "stage_7_integral_passed_partial_mode_validation_running",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "fb24a72467a7e1315c61110e4192448e1d67f69f",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "harden_and_validate_quick_selective_modes_before_stage_8",
+    "next": "verify_partial_runs_and_evidence_then_integrate_reviewed_hardening",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1370,6 +1370,61 @@
         "gate_artifact_id": 18242789473,
         "production_authorized": false,
         "physical_arm_verified": false
+      },
+      "partial_validation": {
+        "status": "plans_passed_execution_running",
+        "commit": "2a23d1b28a521fa17a1358316d9734d60128f72c",
+        "base": "fb24a72467a7e1315c61110e4192448e1d67f69f",
+        "tests_per_plan": 23,
+        "plans_crc_sha256_verified": 2,
+        "fixture_only": true,
+        "production_authorized": false,
+        "initial_failed_runs": [
+          52760294218,
+          52760308559
+        ],
+        "correction_commits": [
+          "d95140e51b817a17de0ee120e68b03efd5f53d35",
+          "2a23d1b28a521fa17a1358316d9734d60128f72c"
+        ],
+        "quick": {
+          "branch": "autolab/validation-quick",
+          "run_id": 52760578476,
+          "plan_job_id": 163299998256,
+          "plan_artifact_id": 18244597662,
+          "source_sha256": "e15206f24c4c091b88b35b4734a62a269ade47bd127fd2f2f2633de196fb8396",
+          "recipe_sha256": "caaa539e4328d34e8005eee30348967240cc95479be2843e4155cece1a0d5dbc",
+          "risk": "low",
+          "plan_passed": true,
+          "validated": false
+        },
+        "selective": {
+          "branch": "autolab/validation-selective",
+          "run_id": 52760586469,
+          "plan_job_id": 163300023613,
+          "plan_artifact_id": 18244374023,
+          "source_sha256": "76babd987fe5365276f69775139b92bff5132806124da39fe3aadeb9aa4fd7d5",
+          "recipe_sha256": "9e7771e67869f6abcf70c2a7b0440b4104bf133998bdf91ca284105d955bc4a5",
+          "risk": "medium",
+          "plan_passed": true,
+          "validated": false
+        },
+        "latest_run_statuses": [
+          {
+            "id": 52760578476,
+            "branch": "autolab/validation-quick",
+            "status": "in_progress",
+            "conclusion": null,
+            "head": "2a23d1b28a521fa17a1358316d9734d60128f72c"
+          },
+          {
+            "id": 52760586469,
+            "branch": "autolab/validation-selective",
+            "status": "in_progress",
+            "conclusion": null,
+            "head": "2a23d1b28a521fa17a1358316d9734d60128f72c"
+          }
+        ]
       }
     }
   }
