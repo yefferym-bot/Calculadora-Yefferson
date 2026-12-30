@@ -473,7 +473,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "stage11_verify_storage_upgrade_ci_and_authorize_exact_release",
+    "stage12_authorized_production_signing_and_delivery",
     "adapt_pipeline_to_real_authorized_product_change",
     "physical_ARM_multidevice_data_and_release_validation",
     "LAB-165-JANK-DIAGNOSTIC",
@@ -519,10 +519,11 @@
       12
     ],
     "completed": [
-      10
+      10,
+      11
     ],
-    "next_stage": 11,
-    "status": "stage11_storage_passed_upgrade_harness_retry_running",
+    "next_stage": 12,
+    "status": "stage11_experimental_validation_passed_stage12_pending",
     "stage10": {
       "branch": "autolab/release-check",
       "commit": "bb6cb760c72865828d2d6e863048d53ec1ce44c2",
@@ -597,7 +598,7 @@
       "clean_js_and_storage_boot_verified": true
     },
     "stage11": {
-      "status": "signature_and_storage_verified_upgrade_retry_running",
+      "status": "verified_historical_signature_and_synthetic_upgrade",
       "branch": "autolab/upgrade-check",
       "commit": "d014cfb94f4a2b560eb7415fafd25a9bc3735460",
       "run_id": 52641239784,
@@ -643,7 +644,7 @@
       "upgrade_fixture_same_source_schema": true,
       "upgrade_fixture_abi": "x86_64",
       "pending": [
-        "verify_retry_storage_and_upgrade",
+        "verify_actual_production_candidate_signature",
         "physical_ARM_and_real_upgrade_validation",
         "specific_production_authorization"
       ],
@@ -665,7 +666,48 @@
       "max_corrections": 3,
       "active_run_id": 52642302141,
       "active_commit": "7c18c3f550b6c52308e71869009819b20092bbe2",
-      "active_run_status": "in_progress"
+      "active_run_status": "success",
+      "verified_run_id": 52642302141,
+      "verified_commit": "7c18c3f550b6c52308e71869009819b20092bbe2",
+      "verified_job_ids": {
+        "upgrade_and_storage": 162906865958,
+        "signature_reference": 162906866442
+      },
+      "verified_signature_artifact_id": 18196570307,
+      "upgrade_artifact_id": 18195354764,
+      "upgrade_artifact_entries": 14,
+      "upgrade_artifact_crc": "pass",
+      "signature_artifact_entries": 1,
+      "jobs_passed": 2,
+      "jobs_total": 2,
+      "upgrade_result": {
+        "status": "passed",
+        "api": 33,
+        "abi": "x86_64",
+        "fixture_versions": [
+          160,
+          161
+        ],
+        "same_source_schema": true,
+        "actual_historical_release_update": false,
+        "uninstall_between_versions": false,
+        "same_signer_upgrade_passed": true,
+        "wrong_signer_rejected": true,
+        "database_snapshot_unchanged": true,
+        "snapshot_sha256": "0788feb5bc5e70b854160d648049fec8a89a244287fe9b6cb2f60786290329b5",
+        "records": {
+          "lots": 1,
+          "water": 1,
+          "fish": 997,
+          "mortality": 3,
+          "oxygen": 6.5
+        },
+        "physical_ARM_tested": false,
+        "production_signature_used": false
+      },
+      "main_unchanged": true,
+      "baseline_unchanged": true,
+      "development_unchanged": true
     },
     "stage12": {
       "status": "pending",
