@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "template_commit": "8958aa7fd8d385103d00bb4d11c6c5c9b7d529e7",
+  "template_commit": "aa1992cb3544579b78b74d7ea16f5d5cd05824c9",
   "files": [
     {
       "path": ".github/workflows/autolab-production-delivery.yml",
@@ -12,7 +12,7 @@
       "path": ".github/workflows/autolab-reusable-candidate.yml",
       "mode": "100644",
       "type": "blob",
-      "sha": "5dc4b3b4a20197b8ff8ca17074a53a90cedaa342"
+      "sha": "4321e294f6f712749c09918ad8bd0d72312f0f25"
     },
     {
       "path": ".github/workflows/build-from-zip.yml",
