@@ -1,0 +1,95 @@
+name: AutoLab 3.0 - Cache and build benchmark
+on:
+  push:
+    branches: [autolab/optimization-3]
+    paths:
+      - 'autolab/optimization/cache_bench.py'
+      - 'autolab/optimization/test_cache_bench.py'
+      - '.github/workflows/autolab-3-cache.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    if: github.ref == 'refs/heads/autolab/optimization-3'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [cold, readonly]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: aa1992cb3544579b78b74d7ea16f5d5cd05824c9
+          path: candidate-reference
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install Android SDK
+        run: sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+          cache-read-only: true
+          cache-disabled: ${{ matrix.mode == 'cold' }}
+      - name: Verify policy and reconstruct identical experimental source
+        run: |
+          set -euo pipefail
+          python3 autolab/optimization/test_cache_bench.py
+          D="$RUNNER_TEMP/bench-source"
+          mkdir -p "$D" "$RUNNER_TEMP/truchapp-lab-src"
+          python3 candidate-reference/autolab/reusable/recipe.py candidate-reference/Calculadora-Yefferson-Proyecto.zip candidate-reference/autolab/reusable/previous.json candidate-reference/autolab/reusable/candidate.json "$D"
+          unzip -q "$D/candidate-NO-INSTALAR.zip" -d "$RUNNER_TEMP/truchapp-lab-src"
+          python3 "$RUNNER_TEMP/truchapp-lab-src/tools/test-lab/android/prepare.py" "$RUNNER_TEMP/truchapp-lab-src"
+      - name: Measure fresh and incremental build, verify APK contents
+        env:
+          BENCH_MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          umask 077
+          trap 'rm -f "$RUNNER_TEMP/cache-demo.jks"' EXIT
+          keytool -genkeypair -keystore "$RUNNER_TEMP/cache-demo.jks" -storetype JKS -storepass android -keypass android -alias labonly -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=AutoLab Cache Test Only'
+          export KEYSTORE_FILE="$RUNNER_TEMP/cache-demo.jks" KEYSTORE_PASSWORD=android KEY_ALIAS=labonly KEY_PASSWORD=android
+          python3 autolab/optimization/cache_bench.py measure "$RUNNER_TEMP/truchapp-lab-src" benchmark-results "$BENCH_MODE" "$RUNNER_TEMP/bench-source/transfer.json"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: AutoLab-3-cache-${{ matrix.mode }}
+          path: benchmark-results/
+          retention-days: 7
+          if-no-files-found: warn
+  compare:
+    needs: benchmark
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-3-cache-cold
+          path: cold
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-3-cache-readonly
+          path: readonly
+      - name: Compare timings and content without promoting any APK
+        run: python3 autolab/optimization/cache_bench.py compare cold/report.json readonly/report.json comparison.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-3-cache-comparison
+          path: comparison.json
+          retention-days: 7
+          if-no-files-found: error
