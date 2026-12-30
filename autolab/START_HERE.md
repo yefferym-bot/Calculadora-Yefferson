@@ -52,3 +52,6 @@ Leer REUSABLE_PIPELINE.md y estado reusable_pipeline en PROJECT_STATE.json. Cand
 
 ## AutoLab 2.1 — promoción ensayada, integración lista
 Laboratorio 8/8 y ensayo de promoción 2/2 aprobados. Run 52737987049: 9 unitarias, 10 rechazos con evidencia real, 249 entradas intactas, firma temporal v1/v2. No clave permanente ni APK nuevo instalable. [PR #2](https://github.com/yefferym-bot/Calculadora-Yefferson/pull/2) lista, 12 archivos de infraestructura, 161 intacto, pendiente autorización explícita de merge. No firmar 162. Ver REUSABLE_PIPELINE.md.
+
+## Estado vigente — AutoLab 2.1 integrado (30/12/2026)
+PR #2 fusionada con autorización exclusiva de infraestructura. Main 23bfe08f35daa8c3418d868afe9c157db1c15b78 protegido; 12 archivos añadidos, 8 originales intactos; 161 sigue definitivo, 162 ensayo NO INSTALAR. Sin approval.json, sin ejecuciones push observadas para el merge, sin firma permanente. Laboratorio 8/8 y promoción de ensayo 2/2 aprobados. Falta primera mejora funcional autorizada y validación física real. Ver REUSABLE_PIPELINE.md. Este estado sustituye indicaciones históricas de integración pendiente.

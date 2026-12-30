@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_date": "2026-12-29",
+  "updated_date": "2026-12-30",
   "repository": "yefferym-bot/Calculadora-Yefferson",
   "memory_branch": "autolab/project-memory",
   "production_branch": "main",
@@ -473,7 +473,7 @@
     "issue": "LAB-165-API29-CLEANUP"
   },
   "pending": [
-    "verify_reusable_pipeline_candidate_and_promotion",
+    "first_real_authorized_candidate_with_reusable_promotion",
     "physical_ARM_multidevice_data_and_release_validation",
     "LAB-165-JANK-DIAGNOSTIC",
     "persist_cleanup_fix_when_authorized",
@@ -803,7 +803,7 @@
     },
     "documentation": "autolab/PRODUCTION_BRIDGE.md"
   },
-  "current_main_commit": "665f75152fa95512f0aa63b45cd12a3b9c7d5e40",
+  "current_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
   "latest_production_delivery": {
     "run_id": 52644674909,
     "artifact_id": 18196981063,
@@ -817,13 +817,13 @@
   },
   "reusable_pipeline": {
     "version": "2.1",
-    "status": "candidate_and_promotion_rehearsal_passed_pr2_ready_awaiting_merge_authorization",
+    "status": "framework_integrated_and_rehearsal_validated_first_functional_promotion_pending",
     "documentation": "autolab/REUSABLE_PIPELINE.md",
     "scope": "existing_web_asset_replacements_and_increasing_version_only",
     "source_strategy": "immutable_base_plus_cumulative_reviewed_recipe",
     "base_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
     "production_version_unchanged": 161,
-    "production_main_unchanged": true,
+    "production_main_unchanged": false,
     "baseline_unchanged": true,
     "development_unchanged": true,
     "candidate": {
@@ -986,7 +986,7 @@
       "policy_selftests_passed": 9,
       "simulation_only": false,
       "production_preflight_live_verified": false,
-      "merged": false,
+      "merged": true,
       "approval_json_exists": false,
       "production_authorized": false,
       "permanent_key_used": false,
@@ -1018,16 +1018,38 @@
         "head_sha": "a5c1a02786f458ffd01980fbaab1c6686776b421",
         "base_sha": "665f75152fa95512f0aa63b45cd12a3b9c7d5e40",
         "mergeable": true,
-        "merged": false,
+        "merged": true,
         "added_files": 12,
-        "approval_json_exists": false
-      }
+        "approval_json_exists": false,
+        "merge_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
+        "owner_authorized_framework_only": true
+      },
+      "framework_integrated": true
     },
     "pending": [
-      "explicit_authorization_merge_pr2_framework_only",
-      "verify_main_and_no_production_signing_trigger_after_merge",
       "first_real_authorized_candidate",
-      "physical_ARM_multidevice_and_data_validation"
-    ]
+      "physical_ARM_multidevice_and_data_validation",
+      "optional_autolab_3_0_optimization_on_isolated_branch"
+    ],
+    "production_source_unchanged": true,
+    "main_integration": {
+      "pr_number": 2,
+      "merge_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
+      "tree_sha": "9c862739ae11137d49826235bbf3962cd4bf37f9",
+      "previous_main_commit": "665f75152fa95512f0aa63b45cd12a3b9c7d5e40",
+      "authorized_head": "a5c1a02786f458ffd01980fbaab1c6686776b421",
+      "explicit_owner_authorization": "framework_only_no_signing_162",
+      "merged": true,
+      "main_protected": true,
+      "original_files_preserved": 8,
+      "added_infrastructure_files": 12,
+      "source_zip_blob_unchanged": true,
+      "approval_json_exists": false,
+      "push_workflow_runs_observed": 0,
+      "production_signing_triggered": false,
+      "permanent_key_used": false,
+      "production_version": 161,
+      "experimental_version": 162
+    }
   }
 }
