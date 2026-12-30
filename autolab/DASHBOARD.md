@@ -43,3 +43,6 @@ Etapa 11: 24/24 pruebas de almacenamiento aprobadas, firma histórica aprobada; 
 Etapa 11: [reintento aprobado 52642302141](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52642302141), 2/2 jobs, 24/24 almacenamiento, actualización 160→161 sintética con snapshot intacto y rechazo de firma distinta. Pendientes firma definitiva y validación física. Etapa 12 siguiente.
 
 Etapa 12: [ensayo de firma aprobado](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52644020341). 249 entradas de contenido idénticas, 6 controles negativos rechazados. [PR #1 para revisión del propietario](https://github.com/yefferym-bot/Calculadora-Yefferson/pull/1); firma permanente pendiente. No instalar ensayo.
+
+## Primera entrega definitiva firmada
+[Run 52644674909](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52644674909) aprobado. [TruchApp 161 / 4.16.99 firmado](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52644674909/artifacts/18196981063). Firma histórica y contenido comprobados. Retención 7 días. Validación física y adaptación a futuras mejoras pendientes. Las doce etapas se han demostrado para este candidato, en sus respectivos alcances.
