@@ -46,3 +46,6 @@ Main actual 665f75152fa95512f0aa63b45cd12a3b9c7d5e40, fuente original sin modifi
 
 ## AutoLab 2.1 en curso
 Leer REUSABLE_PIPELINE.md y estado reusable_pipeline en PROJECT_STATE.json. Candidato 162/4.16.100 test_only (run 52646166956), propuesta aislada de promoción (run 52646711292). Verificar resultados completos, no promover ensayo, no usar firma permanente ni fusionar nueva infraestructura sin revisión/autorización. El código de producción sigue 161. Para futuras mejoras web reconstruir receta acumulativa, no tomar ZIP original como versión más reciente si se aprueban cambios posteriores.
+
+## AutoLab 2.1 — tercer ciclo aprobado
+8/8 tareas exitosas, run 52649781162. Candidato 162 de ensayo, no instalar. 52 interacciones, 24 tests de almacenamiento, actualización sintética y APK ARM descartable aprobados. Ocho artefactos recuperados y CRC comprobado, seis trazas y hashes verificados localmente. Producción 161 intacta. Pendiente lock actualizado, preflight reutilizable sin secretos y revisión/autorización de integración. Ver REUSABLE_PIPELINE.md.
