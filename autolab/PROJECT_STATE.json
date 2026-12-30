@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_7_hardening_integrated_integral_regression_running",
+    "status": "stage_7_hardening_integrated_integral_regression_blocked_dependency_http429",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "2a23d1b28a521fa17a1358316d9734d60128f72c",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "verify_integrated_run_52767273905_then_close_stage_7",
+    "next": "review_dependency_429_and_diagnostic_gap_then_fresh_integral_regression",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1321,7 +1321,7 @@
       "tests_passed": 44
     },
     "flow_integration": {
-      "status": "hardening_integrated_integral_regression_running",
+      "status": "integral_regression_blocked_external_dependency",
       "run_id": 52753954660,
       "plan_job_id": 163277621898,
       "plan_artifact_id": 18242256557,
@@ -1344,8 +1344,9 @@
       "automatic_retry": false,
       "production_gate_unchanged": true,
       "required_followup": [
-        "verify_integral_regression_and_all_evidence",
-        "close_stage_7",
+        "review_dependency_http429_and_diagnostic_log_fallback",
+        "fresh_integral_validation_attempt_1",
+        "close_stage_7_after_full_success",
         "stage_8_controlled_comparative_validation"
       ],
       "integral": {
@@ -1461,7 +1462,7 @@
         ]
       },
       "hardening": {
-        "status": "integrated_regression_running",
+        "status": "integrated_regression_failed_dependency_download",
         "previous_commit": "fb24a72467a7e1315c61110e4192448e1d67f69f",
         "commit": "2a23d1b28a521fa17a1358316d9734d60128f72c",
         "tree": "574251a344eaf9f29d7768eed404a826d6c66a40",
@@ -1479,8 +1480,31 @@
         "audit_run_id": 52767274125,
         "decision_run_id": 52767274094,
         "audit_decision_regression": "success",
-        "integral_regression_completed": false,
-        "production_authorized": false
+        "integral_regression_completed": true,
+        "production_authorized": false,
+        "integral_regression_passed": false,
+        "conclusion": "failure",
+        "wall_seconds": 868,
+        "successful_jobs": 6,
+        "failed_jobs": 2,
+        "skipped_jobs": 3,
+        "failure": {
+          "category": "external_dependency_http429",
+          "job_id": 163324096989,
+          "task": ":app:testDebugUnitTest",
+          "dependency": "org.robolectric:nativeruntime-dist-compat:1.0.16",
+          "http_status": 429,
+          "storage_tests_executed": false,
+          "storage_data_loss_evidence": false,
+          "summary_job_id": 163331333779,
+          "automatic_diagnosis": "unknown_failure",
+          "log_scope": "log_unavailable",
+          "summary_artifact_id": 18249665340,
+          "storage_log_artifact_id": 18248465817,
+          "archives_crc_sha256_verified": 2,
+          "automatic_retry": false,
+          "correction_validated": false
+        }
       }
     }
   }
