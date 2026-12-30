@@ -1053,7 +1053,7 @@
     }
   },
   "optimization_3": {
-    "status": "stage_7_integral_quick_passed_selective_running",
+    "status": "stage_7_all_modes_trial_passed_hardening_integration_pending",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
     "commit": "fb24a72467a7e1315c61110e4192448e1d67f69f",
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "verify_selective_run_and_evidence_then_integrate_reviewed_hardening",
+    "next": "integrate_reviewed_hardening_and_verify_integral_regression_before_stage_8",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1321,7 +1321,7 @@
       "tests_passed": 44
     },
     "flow_integration": {
-      "status": "integral_passed_remaining_modes_pending",
+      "status": "all_three_modes_trial_passed",
       "run_id": 52753954660,
       "plan_job_id": 163277621898,
       "plan_artifact_id": 18242256557,
@@ -1338,15 +1338,15 @@
       "quick_skipped_expected": true,
       "build_job_id": 163277780682,
       "quick_real_validated": true,
-      "selective_real_validated": false,
+      "selective_real_validated": true,
       "integral_completed": true,
       "production_authorized": false,
       "automatic_retry": false,
       "production_gate_unchanged": true,
       "required_followup": [
-        "verify_selective_artifacts_and_exact_quick_case_coverage_before_real_modes",
-        "review_local_gate_and_harness_lock",
-        "run_quick_and_selective_eligible_fixture_feedback"
+        "integrate_reviewed_hardening_to_optimization_branch",
+        "verify_integral_regression_after_integration",
+        "stage_8_controlled_comparative_validation"
       ],
       "integral": {
         "run_id": 52753954660,
@@ -1372,7 +1372,7 @@
         "physical_arm_verified": false
       },
       "partial_validation": {
-        "status": "quick_passed_selective_running",
+        "status": "both_partial_trials_passed",
         "commit": "2a23d1b28a521fa17a1358316d9734d60128f72c",
         "base": "fb24a72467a7e1315c61110e4192448e1d67f69f",
         "tests_per_plan": 23,
@@ -1418,30 +1418,45 @@
           "recipe_sha256": "9e7771e67869f6abcf70c2a7b0440b4104bf133998bdf91ca284105d955bc4a5",
           "risk": "medium",
           "plan_passed": true,
-          "validated": false,
+          "validated": true,
           "build_passed": true,
           "build_job_id": 163300167461,
-          "active_jobs": [
-            163301225572,
-            163301225779,
-            163301225637,
-            163301225634
-          ]
+          "active_jobs": [],
+          "attempt": 1,
+          "wall_seconds": 840,
+          "executed_jobs_passed": 7,
+          "skipped_jobs": 4,
+          "interactions": 52,
+          "startup_cases": 21,
+          "trace_hash_checks": 6,
+          "generated_assets_verified": 156,
+          "archives_crc_sha256_verified": 7,
+          "archives_verified_by_ci": 6,
+          "apk_compiled": true,
+          "apk_sha256": "a9819891fdd5d67a66a9838d50c5787288dd6374d30b35d00cd714279ac01b09",
+          "summary_artifact_id": 18245757463,
+          "summary_job_id": 163307824337,
+          "artifact_ids": {
+            "plan": 18244374023,
+            "build": 18245415895,
+            "browser": 18245935170,
+            "api29": 18244818345,
+            "api33": 18244738997,
+            "api35": 18244099629,
+            "summary": 18245757463
+          },
+          "production_authorized": false
         },
         "latest_run_statuses": [
           {
             "id": 52760578476,
-            "branch": "autolab/validation-quick",
-            "status": "in_progress",
-            "conclusion": null,
-            "head": "2a23d1b28a521fa17a1358316d9734d60128f72c"
+            "status": "completed",
+            "conclusion": "success"
           },
           {
             "id": 52760586469,
-            "branch": "autolab/validation-selective",
-            "status": "in_progress",
-            "conclusion": null,
-            "head": "2a23d1b28a521fa17a1358316d9734d60128f72c"
+            "status": "completed",
+            "conclusion": "success"
           }
         ]
       }
