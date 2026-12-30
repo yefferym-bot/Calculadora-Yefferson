@@ -22,7 +22,7 @@ def run(root,out):
             assert r.returncode!=0 and 'INSTALL_FAILED_UPDATE_INCOMPATIBLE' in log
         else: assert r.returncode==0 and 'Success' in log
     def probe(mode,label):
-        r=adb('shell','am','instrument','-w','-e','mode',mode,TEST,timeout=180)
+        r=adb('shell','am','instrument','-w','-r','-e','mode',mode,TEST,timeout=180)
         log=r.stdout+r.stderr;(out/(label+'.txt')).write_text(log)
         match=re.search(r'STAGE11_PASS '+mode+r' version=(\d+) lots=1 water=1 fish=997 mortality=3 oxygen=6.5 snapshot=([0-9a-f]{64})',log)
         assert match and 'STAGE11_FAIL' not in log and 'INSTRUMENTATION_CODE: -1' in log,log
