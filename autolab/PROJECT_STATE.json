@@ -1053,17 +1053,17 @@
     }
   },
   "optimization_3": {
-    "status": "stage_5_diagnosis_passed_stage_6_pending",
+    "status": "stage_6_technical_knowledge_passed_stage_7_pending",
     "branch": "autolab/optimization-3",
     "base_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
-    "commit": "afd9e4738dda97f3b1d17c8633f4bcced3872bb5",
-    "run_id": 52751222132,
-    "job_id": 163268394723,
-    "artifact_id": 18241880252,
+    "commit": "eb105b1f9492b1a67533c149b6aee759970184fd",
+    "run_id": 52752551904,
+    "job_id": 163272872078,
+    "artifact_id": 18240444798,
     "artifact_downloaded": true,
-    "stage": 5,
+    "stage": 6,
     "total_stages": 8,
-    "tests_passed": 24,
+    "tests_passed": 44,
     "baseline": {
       "run_id": 52649781162,
       "wall_seconds": 1097,
@@ -1077,7 +1077,7 @@
     "production_unchanged": true,
     "experimental_candidate_unchanged": true,
     "paid_infrastructure": false,
-    "next": "stage_6_technical_knowledge_base",
+    "next": "stage_7_integrate_optimized_feedback_workflows",
     "stage_1": {
       "commit": "72f4b627037b792a7adbf6809a3801711757dbd4",
       "run_id": 52740655822,
@@ -1150,8 +1150,8 @@
       "real_android_recovery_verified": false
     },
     "regression_runs": {
-      "audit": 52751221921,
-      "decision": 52751222006,
+      "audit": 52752551837,
+      "decision": 52752551750,
       "status": "success"
     },
     "feedback_integration": {
@@ -1279,6 +1279,34 @@
       "scope": "curated_historical_excerpts_advisory_only",
       "artifact_crc_sha256_verified": true,
       "artifact_sha256": "0f634e3a2e477531f584ab39d86ac49cb1f25bebdfa9ce4e7f1b4e1ec62d3fa0",
+      "automatic_retry": false,
+      "automatic_patch": false,
+      "production_authorized": false,
+      "operational_integration": false,
+      "blind_validation": false
+    },
+    "stage_5": {
+      "commit": "afd9e4738dda97f3b1d17c8633f4bcced3872bb5",
+      "run_id": 52751222132,
+      "job_id": 163268394723,
+      "artifact_id": 18241880252,
+      "tests_passed": 24
+    },
+    "knowledge": {
+      "status": "passed",
+      "records": 6,
+      "validated_corrections": 4,
+      "observed_mitigations": 1,
+      "controlled_proofs": 1,
+      "lookup_tests": 20,
+      "diagnosis_regression_tests": 24,
+      "historical_lookup_cases": 6,
+      "verified_failure_validation_pairs": 6,
+      "verified_source_marker_pairs": 5,
+      "artifact_crc_sha256_verified": true,
+      "artifact_sha256": "d30080b3ae7b52602e57bd04caab7c35b5d6f7e9350c24e6b6dc50c81050a56f",
+      "artifact_entries": 4,
+      "automatic_learning": false,
       "automatic_retry": false,
       "automatic_patch": false,
       "production_authorized": false,
