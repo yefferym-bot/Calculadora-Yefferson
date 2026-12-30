@@ -39,3 +39,5 @@ Etapa 10 aprobada: [ejecución 52619974083](https://github.com/yefferym-bot/Calc
 Etapa 11: [validación de firma y actualización](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52641239784). Certificado histórico de versiones 157 y 158 verificado; almacenamiento y actualización sintética en ejecución. Producción no autorizada. Ver UPGRADE_VALIDATION.md.
 
 Etapa 11: 24/24 pruebas de almacenamiento aprobadas, firma histórica aprobada; prueba de actualización detenida por formato de salida de instrumentación. Corrección 1/3 en [nuevo run 52642302141](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52642302141), pendiente de resultado.
+
+Etapa 11: [reintento aprobado 52642302141](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52642302141), 2/2 jobs, 24/24 almacenamiento, actualización 160→161 sintética con snapshot intacto y rechazo de firma distinta. Pendientes firma definitiva y validación física. Etapa 12 siguiente.
