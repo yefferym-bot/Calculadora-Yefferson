@@ -49,3 +49,5 @@ Etapa 12: [ensayo de firma aprobado](https://github.com/yefferym-bot/Calculadora
 
 ## AutoLab 2.1
 Usuario confirma instalación exitosa de 161 en teléfono y acceso al lote. [Candidato versionado 162 de ensayo](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52646166956): build y Chromium aprobados, otros jobs en curso al consultar. [Pruebas de política de promoción](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52646711292): 9/9 simuladas, sin firma. [Detalle](REUSABLE_PIPELINE.md). 162 no instalar; no nueva entrega firmada.
+
+AutoLab 2.1: API33 falló por muerte del proveedor externo de fuentes; ajuste de ventana estable en harness, 1/3 correcciones. [Nuevo ciclo 52647304376](https://github.com/yefferym-bot/Calculadora-Yefferson/actions/runs/52647304376). 161 no modificado. Propuesta de promoción requiere actualizar lock tras verificar nuevo ciclo.
