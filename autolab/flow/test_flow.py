@@ -2,6 +2,9 @@ import copy,unittest
 from pathlib import Path
 from flow import choose,route_results,check_workflow,MODES,CORE,plan,failure_advice,review_original
 from diagnosis import diagnose
+from classifier import classify_entry,PREFIX
+from fixtures import fixture_mode,FIXTURES
+from evidence import browser,BROWSER_CASES,artifacts_for,archive_metadata
 ROOT=Path(__file__).resolve().parents[2]
 class Tests(unittest.TestCase):
     def decision(self,risk,test_only=False):
@@ -34,4 +37,26 @@ class Tests(unittest.TestCase):
     def test_review_original_rejects_unknown_repository(self):
         with self.assertRaises(ValueError):review_original({}, {}, {}, 'a'*40,'verified_transient')
     def test_reviewed_workflow(self):self.assertEqual(check_workflow(ROOT)['required_artifacts'],8)
+    def test_compact_color(self):
+        self.assertEqual(classify_entry(PREFIX+'ui/intro/intro.css',b'#a .b{fill:#123456}',b'#a .b{fill:#abcdef}')[0],'low')
+    def test_changed_selector_not_low(self):
+        self.assertEqual(classify_entry(PREFIX+'ui/intro/intro.css',b'#a .b{fill:#123456}',b'#a .c{fill:#abcdef}')[0],'medium')
+    def test_changed_property_not_low(self):
+        self.assertEqual(classify_entry(PREFIX+'ui/intro/intro.css',b'#a .b{fill:#123456}',b'#a .b{color:#abcdef}')[0],'medium')
+    def test_compact_sensitive(self):
+        self.assertEqual(classify_entry(PREFIX+'ui/finanzas/intro.css',b'#a{fill:#123456}',b'#a{fill:#abcdef}')[0],'critical')
+    def test_fixture_routes(self):
+        for name,f in FIXTURES.items():
+            d=plan({f['path']:(f['risk'],'fixture')},True,161,162);d['candidate_recipe_sha256']='x'
+            context={'branch':name,'mode':f['mode'],'risk':f['risk'],'path':f['path'],'recipe_sha256':'x'}
+            self.assertEqual(fixture_mode(d,context,{'schema_version':1,'requested_mode':'auto'}),f['mode'])
+            d['risk']='critical'
+            with self.assertRaises(ValueError):fixture_mode(d,context,{'schema_version':1,'requested_mode':'auto'})
+    def test_browser_exact(self):
+        r={'status':'passed','lab_revision':165,'page_errors':[],'blocked_external_requests':[],'cases':[{'name':n} for n in BROWSER_CASES]}
+        browser(r);r['cases'][1]=r['cases'][0]
+        with self.assertRaises(ValueError):browser(r)
+    def test_partial_artifact_sets(self):
+        self.assertEqual(len(artifacts_for('quick')),2);self.assertEqual(len(artifacts_for('selective')),6)
+        with self.assertRaises(ValueError):archive_metadata({'total_count':0,'artifacts':[]},{},{'mode':'selective'},'branch')
 if __name__=='__main__':unittest.main(verbosity=2)

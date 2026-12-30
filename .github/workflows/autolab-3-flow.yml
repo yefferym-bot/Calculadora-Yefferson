@@ -1,7 +1,7 @@
 name: AutoLab 3.0 - Coordinated feedback
 on:
   push:
-    branches: [autolab/optimization-3]
+    branches: [autolab/optimization-3, autolab/validation-quick, autolab/validation-selective]
     paths:
       - 'autolab/flow/**'
       - 'autolab/reusable/**'
@@ -10,11 +10,11 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: autolab-3-coordinated-feedback
+  group: autolab-3-coordinated-feedback-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   plan:
-    if: github.ref == 'refs/heads/autolab/optimization-3'
+    if: github.ref == 'refs/heads/autolab/optimization-3' || github.ref == 'refs/heads/autolab/validation-quick' || github.ref == 'refs/heads/autolab/validation-selective'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -79,6 +79,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Prepare isolated mode fixture
+        run: python3 autolab/flow/fixtures.py .
       - name: Verify manifest and reconstruct candidate
         shell: bash
         run: |
@@ -520,7 +522,7 @@ jobs:
     needs: [plan, quick-browser, candidate-build, browser-interactions, android-smoke, upgrade-and-storage, release-gate, release-rehearsal]
     if: always()
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
         with:

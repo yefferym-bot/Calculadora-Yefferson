@@ -8,6 +8,8 @@ from classifier import classify,plan,ALL,materialize,file_digest
 from diagnosis import diagnose
 from knowledge import lookup,replay
 from recovery import recommendation
+from fixtures import branch,prepare,fixture_mode,NORMAL,FIXTURES
+from evidence import browser,verify
 REPO='yefferym-bot/Calculadora-Yefferson'
 REF='refs/heads/autolab/optimization-3'
 FLOW='.github/workflows/autolab-3-flow.yml'
@@ -18,7 +20,7 @@ def require(ok,msg):
 def read(p):return json.loads(Path(p).read_text())
 def write(p,data):Path(p).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
 def scope():
-    require(os.environ['GITHUB_REF']==REF and os.environ['GITHUB_RUN_ATTEMPT']=='1','Only fresh experimental flow; use separate reviewed recovery lab for retries')
+    branch()
 def choose(d,request):
     require(set(request)=={'schema_version','requested_mode'} and request['schema_version']==1 and request['requested_mode'] in ('auto','integral'),'Only auto or escalation to integral')
     require(d['production_authorized'] is False and d['signing_allowed'] is False and d['mandatory_before_release']==ALL and d['full_validation_required'] is True,'Invalid classification')
@@ -38,31 +40,38 @@ def check_workflow(root):
     original=yaml.load(raw,Loader=UniqueLoader)
     text=(root/FLOW).read_text()
     w=yaml.load(text,Loader=UniqueLoader)
-    require(w['permissions']=={'contents':'read','actions':'read'} and w['on']['push']['branches']==['autolab/optimization-3'] and not re.search(r'\bsecrets\s*[.\[]',text),'Unsafe workflow scope')
+    require(w['permissions']=={'contents':'read','actions':'read'} and w['on']['push']['branches']==[NORMAL,*FIXTURES] and not re.search(r'\bsecrets\s*[.\[]',text),'Unsafe workflow scope')
     require(set(w['jobs'])==CORE|{'plan','summary'},'Wrong coordinated jobs')
     expected_needs={'candidate-build':{'plan'},'android-smoke':{'plan','candidate-build'},'browser-interactions':{'plan','candidate-build'},'upgrade-and-storage':{'plan','candidate-build'},'release-gate':{'plan','candidate-build','android-smoke','browser-interactions','upgrade-and-storage'},'release-rehearsal':{'plan','release-gate'}}
     for name,j in original['jobs'].items():
         actual=w['jobs'][name]
         require(as_needs(actual.get('needs'))==expected_needs[name],'Wrong dependency '+name)
         require(actual.get('if')==("needs.plan.outputs.mode != 'quick'" if name in MODES['selective'] else "needs.plan.outputs.mode == 'integral'"),'Wrong mode condition '+name)
-        require({k:v for k,v in actual.items() if k not in ('if','needs')}=={k:v for k,v in j.items() if k not in ('if','needs')},'Original job body changed '+name)
+        body={k:v for k,v in actual.items() if k not in ('if','needs')}
+        if name=='candidate-build':
+            steps=list(body['steps']);require(steps.pop(1)=={'name':'Prepare isolated mode fixture','run':'python3 autolab/flow/fixtures.py .'},'Unexpected fixture step');body['steps']=steps
+        require(body=={k:v for k,v in j.items() if k not in ('if','needs')},'Original job body changed '+name)
     require(as_needs(w['jobs']['quick-browser']['needs'])=={'plan'} and w['jobs']['quick-browser']['if']=="needs.plan.outputs.mode == 'quick'",'Quick routing')
     require(as_needs(w['jobs']['summary']['needs'])==CORE|{'plan'} and w['jobs']['summary']['if']=='always()','Missing final reporting')
     lock=read(root/'autolab/flow/harness-lock.json')
+    require(lock['reference']=='aa1992cb3544579b78b74d7ea16f5d5cd05824c9' and set(lock['files'])=={p.relative_to(root).as_posix() for p in (root/'autolab/reusable').iterdir() if p.is_file() and p.name not in ('candidate.json','previous.json')}|{'autolab/flow/reference-workflow.yml'},'Incomplete harness lock')
     for path,h in lock['files'].items():require(blob(root/path)==h,'Harness blob mismatch '+path)
     return p
 def make_plan(root,out):
     scope();root,out=map(Path,(root,out))
     p=check_workflow(root)
+    f=prepare(root)
     d=classify(root/'Calculadora-Yefferson-Proyecto.zip',root/'autolab/reusable/previous.json',root/'autolab/reusable/candidate.json',root/'autolab/promotion/current.json')
-    mode=choose(d,read(root/'autolab/flow/request.json'))
+    request=read(root/'autolab/flow/request.json')
+    mode=fixture_mode(d,f,request) if f else choose(d,request)
     history=replay(read(ROOT.parent/'optimization/knowledge.json'),read(ROOT.parent/'optimization/diagnosis-history.json'))
-    result={'status':'planned','run_id':int(os.environ['GITHUB_RUN_ID']),'commit':os.environ['GITHUB_SHA'],'mode':mode,'classification':d,'preflight':p,'selected_jobs':sorted(MODES[mode]),'history_replay_cases':history['cases'],'cache_policy':'readonly_dependencies_no_persistent_outputs','recovery_policy':'review_completed_run_and_use_separately_validated_recovery_lab','production_authorized':False,'signing_allowed':False}
+    result={'status':'planned','run_id':int(os.environ['GITHUB_RUN_ID']),'commit':os.environ['GITHUB_SHA'],'mode':mode,'classification':d,'preflight':p,'selected_jobs':sorted(MODES[mode]),'fixture':f,'fixture_route_override':f is not None,'history_replay_cases':history['cases'],'cache_policy':'readonly_dependencies_no_persistent_outputs','recovery_policy':'review_completed_run_and_use_separately_validated_recovery_lab','production_authorized':False,'signing_allowed':False}
     write(out/'plan.json',result)
     with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('mode='+mode+'\n')
     print('Selected mode:',mode,'jobs:',result['selected_jobs'])
 def quick_source(root,planpath,dest,out):
     scope();root,dest,out=map(Path,(root,dest,out));p=read(planpath)
+    f=prepare(root);require(p.get('fixture')==f,'Wrong quick fixture')
     require(p['mode']=='quick' and p['run_id']==int(os.environ['GITHUB_RUN_ID']) and p['commit']==os.environ['GITHUB_SHA'],'Wrong quick plan')
     with tempfile.TemporaryDirectory() as t:
         target=Path(t)/'source.zip';r=materialize(root/'Calculadora-Yefferson-Proyecto.zip',root/'autolab/reusable/candidate.json',target)
@@ -71,7 +80,7 @@ def quick_source(root,planpath,dest,out):
     write(out/'source-identity.json',{'source_sha256':r['candidate_sha256'],'recipe_sha256':r['recipe_sha256'],'run_id':p['run_id'],'commit':p['commit'],'apk_compiled':False,'production_authorized':False})
 def quick_check(out):
     r=read(Path(out)/'report.json')
-    require(r['status']=='passed' and r['lab_revision']==165 and len(r['cases'])==13 and r['page_errors']==[] and r['blocked_external_requests']==[],'Browser failure')
+    browser(r)
 def route_results(mode,needs):
     require(mode in MODES and set(needs)==CORE|{'plan'},'Unexpected result graph')
     required=MODES[mode]|{'plan'}
@@ -103,7 +112,7 @@ def summary(planpath,out):
         require(p['run_id']==rid and p['commit']==commit and p['production_authorized'] is False and p['signing_allowed'] is False,'Plan identity mismatch')
         mode=p['mode'];route=route_results(mode,needs)
     meta=api('/actions/runs/'+str(rid))
-    require(meta['id']==rid and meta['head_sha']==commit and meta['head_branch']=='autolab/optimization-3' and meta['path']==FLOW and meta['run_attempt']==1,'Run identity mismatch')
+    require(meta['id']==rid and meta['head_sha']==commit and meta['head_branch']==branch() and meta['path']==FLOW and meta['run_attempt']==1,'Run identity mismatch')
     data=api(f'/actions/runs/{rid}/attempts/1/jobs?per_page=100')
     require(data['total_count']==len(data['jobs']),'Incomplete job metadata')
     db=read(ROOT.parent/'optimization/knowledge.json');rows=[];diagnoses=[]
@@ -122,8 +131,13 @@ def summary(planpath,out):
             # Related historic cases from the exact reviewed original job body are advisory, never a cause assertion.
             related=lookup(db,lines,j['conclusion'],{'path':'.github/workflows/autolab-reusable-candidate.yml','job':j['name']}) if j['name'] not in ('plan','quick-browser') else None
             diagnoses.append({'job':j['name'],'log_scope':scope_note,'diagnosis':d,'exact_context_memory':k['matches'],'related_reference_cases':related['matches'] if related else [],'recovery_advice':failure_advice(d)})
+    coverage=None
+    if not route['unexpected'] and mode in ('quick','selective'):
+        try:coverage=verify(p,branch(),data,api)
+        except Exception as e:
+            coverage={'status':'failed','error_type':type(e).__name__};route['unexpected'].append('partial_evidence')
     status='feedback_passed' if not route['unexpected'] else 'feedback_incomplete'
-    r={'status':status,'mode':mode,'run_id':rid,'commit':commit,'route':route,'jobs':rows,'observed_job_seconds':sum(x['seconds'] or 0 for x in rows if x['conclusion']!='skipped'),'diagnoses':diagnoses,'retry_automatically':False,'full_validation_required_before_release':True,'production_authorized':False,'signing_allowed':False,'note':'Feedback only; no production evidence reuse; no automatic rerun. Recovery lab remains separately validated for controlled API29.'}
+    r={'status':status,'mode':mode,'run_id':rid,'commit':commit,'route':route,'jobs':rows,'observed_job_seconds':sum(x['seconds'] or 0 for x in rows if x['conclusion']!='skipped'),'diagnoses':diagnoses,'partial_evidence':coverage,'fixture_only':bool(p and p.get('fixture')),'retry_automatically':False,'full_validation_required_before_release':True,'production_authorized':False,'signing_allowed':False,'note':'Feedback only; no production evidence reuse; no automatic rerun. Recovery lab remains separately validated for controlled API29.'}
     write(out/'summary.json',r);print(json.dumps(r,ensure_ascii=False,indent=2));require(status=='feedback_passed','Feedback incomplete')
 if __name__=='__main__':
     fn={'plan':make_plan,'quick-source':quick_source,'quick-check':quick_check,'summary':summary}[sys.argv[1]]
