@@ -2684,7 +2684,7 @@
   },
   "workflow_master_proposal": {
     "name": "AutoLab 4.0 (provisional)",
-    "status": "master_preflight_implemented_not_production_ready",
+    "status": "master_preflight_ci_passed_infrastructure_only",
     "user_idea": "one intelligent workflow coordinating multiple workstreams",
     "entrypoint": "autolab-master.yml (proposed)",
     "production_version_unchanged": 164,
@@ -2699,7 +2699,7 @@
       "bounded recovery",
       "verified memory checkpoints"
     ],
-    "next": "Verify CI conclusion and read plan/test artifact; then integrate reusable real-candidate build and full lab jobs, artifact contracts, recovery and secure automatic signing.",
+    "next": "Integrate reusable build and laboratory jobs on master branch, with exact artifact identity. No artificial APKs. Verify artifact archive independently if needed.",
     "sources": [
       "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
       "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
@@ -3044,7 +3044,15 @@
       "signing_enabled": false,
       "production_authorized": false,
       "scope": "first preflight only; no build, lab, signing, recovery or delivery integration yet",
-      "next": "Verify CI conclusion and read plan/test artifact; then integrate reusable real-candidate build and full lab jobs, artifact contracts, recovery and secure automatic signing."
+      "next": "Integrate reusable build and laboratory jobs on master branch, with exact artifact identity. No artificial APKs. Verify artifact archive independently if needed.",
+      "unit_tests_passed": 14,
+      "source_reconstruction_verified_in_ci": true,
+      "verified_source_sha256": "3dd20486b5a374d2b06178e7a02c5c794158b03c733ff547439a6f39b575fbb9",
+      "plan_status": "awaiting_real_candidate",
+      "artifact_id": 18334186126,
+      "artifact_digest_api": "sha256:ab55a4aaaa5feeb4a041565a6eed917f8464b38283c938b8c2f285f659c911c3",
+      "artifact_downloaded": true,
+      "artifact_validation_scope": "CI logs and API metadata verified; independent local ZIP digest/CRC and contents not verified"
     }
   }
 }
