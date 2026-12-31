@@ -3731,6 +3731,16 @@
         ],
         "app_permissions_verified": false,
         "limitations": "Visual inventory only; token grants and detailed app permissions not established. No access changes."
+      },
+      "connector_installation_observation": {
+        "date": "2026-12-31",
+        "source": "GitHub connector list installations read-only",
+        "repository_selection": "all",
+        "permission_map_verified": false,
+        "viewer_can_administer_verified": false,
+        "secret_values_accessed": false,
+        "settings_changed": false,
+        "next": "Review visible detailed app permissions and environment protection; do not modify settings or secrets."
       }
     }
   }
