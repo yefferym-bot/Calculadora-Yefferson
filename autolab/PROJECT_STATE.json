@@ -3517,7 +3517,7 @@
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     },
     "security_setup": {
-      "status": "cutover_plan_documented_not_implemented_or_executed",
+      "status": "public_probe_prepared_offline_verified_live_not_executed",
       "environment": "truchapp-production",
       "branch_rule": "selected branches, Branch main only, no tag rule",
       "required_reviewers": false,
@@ -3552,7 +3552,7 @@
         "environment_variables_count": 0,
         "verification": "user screenshot; bypass checkbox visibly unchecked, persistence to be confirmed by saving/reloading; no independent admin API verification"
       },
-      "next": "Prepare and review executable one-time migration and nonsecret probe, after owner confirms environment persistence and installed Apps/deploy keys access; owner authorizes protected main PR and temporary credential only after review. No production activation or deletion. Stage6 not started.",
+      "next": "Owner confirm installed app/deploy key access and persisted environment rules; review isolated branch and authorize PR before live public-only probe. Temporary narrowly scoped credential only after review; no secret or token in chat. No migration of real signing values until successful probe and reviewed recovery plan.",
       "owner_backup": {
         "local_original_key_and_passwords_available": false,
         "only_known_copy": "existing GitHub Actions secrets, user reported",
@@ -3685,6 +3685,31 @@
           "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
           "https://docs.github.com/en/actions/reference/security/secure-use"
         ]
+      },
+      "public_probe": {
+        "status": "public_probe_prepared_offline_verified_live_not_executed",
+        "branch": "autolab/security-probe-4",
+        "base_main": "d637bac39de881e8ca30e08c0ea083520c08bc3b",
+        "head": "a2b0f2f653ceb7ae5eaef5af0769e1a2a4822ea0",
+        "workflow": ".github/workflows/autolab-security-probe.yml",
+        "workflow_blob": "465cee3b47edd490f4d215014506189d70a39d33",
+        "test": "autolab/security4/test_probe.py",
+        "test_blob": "51dafb984e61ee5f689000d9af1ebc218489f41d",
+        "offline_tests_passed": 19,
+        "offline_tests_total": 19,
+        "workflow_structure_checked": true,
+        "workflow_blob_matches_local_tested_copy": true,
+        "offline_test_scope": "mock GitHub CLI, Bash/jq, no network; actual environment API and GitHub expression evaluation not verified",
+        "test_script_saved_after_run": true,
+        "live_run": false,
+        "main_changed": false,
+        "token_created": false,
+        "original_signing_secrets_accessed": false,
+        "original_signing_secrets_modified": false,
+        "probe_environment_secret_created": false,
+        "apk_generated": false,
+        "stage6_not_started": true,
+        "next": "Owner confirm installed app/deploy key access and persisted environment rules; review isolated branch and authorize PR before live public-only probe. Temporary narrowly scoped credential only after review; no secret or token in chat. No migration of real signing values until successful probe and reviewed recovery plan."
       }
     }
   }
