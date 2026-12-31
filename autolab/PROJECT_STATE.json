@@ -2684,7 +2684,7 @@
   },
   "workflow_master_proposal": {
     "name": "AutoLab 4.0 (provisional)",
-    "status": "implementation_started_initial_audit_no_workflow_changes",
+    "status": "master_preflight_implemented_not_production_ready",
     "user_idea": "one intelligent workflow coordinating multiple workstreams",
     "entrypoint": "autolab-master.yml (proposed)",
     "production_version_unchanged": 164,
@@ -2699,7 +2699,7 @@
       "bounded recovery",
       "verified memory checkpoints"
     ],
-    "next": "Implement reusable master infrastructure in isolated non-production branch with static/logic tests only; generalize cumulative recipe and trusted gate, recovery and delivery, verify signing-secret boundary before activation. First full Android run uses user-approved real HTML change; no artificial APK candidates.",
+    "next": "Verify CI conclusion and read plan/test artifact; then integrate reusable real-candidate build and full lab jobs, artifact contracts, recovery and secure automatic signing.",
     "sources": [
       "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
       "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
@@ -3004,6 +3004,47 @@
       "no_ci_started": true,
       "no_apk_generated": true,
       "no_production_changes": true
+    },
+    "master_stage_1": {
+      "branch": "autolab/master-4",
+      "base_main": "d637bac39de881e8ca30e08c0ea083520c08bc3b",
+      "commit": "ae20977a68cf1b5b8d907a57925e9350fc741852",
+      "workflow": ".github/workflows/autolab-master.yml",
+      "workflow_blob": "e0d803820b0e596da8070378e8dff4a542495b7e",
+      "added_files": [
+        ".github/workflows/autolab-master.yml",
+        "autolab/master/README.md",
+        "autolab/master/apply_zip_patch.py",
+        "autolab/master/coordinator.py",
+        "autolab/master/recipe.py",
+        "autolab/master/test_coordinator.py"
+      ],
+      "reused_blobs": {
+        "apply_zip_patch": "5e1d5e5c10851dd6e4b2a113ce5177abda41c9e6",
+        "recipe": "ac641d44e56f2e316cc6818942875200ac471568"
+      },
+      "readback_exact": true,
+      "diff_only_additions": true,
+      "main_unchanged": true,
+      "run_id": 52974339907,
+      "jobs": [
+        {
+          "id": 164017747477,
+          "name": "Verify real source and coordinator (no APK)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "ci_observed_success": true,
+      "artifact_verified": false,
+      "planned_unit_tests": 14,
+      "source_reconstruction_target": "real 164 exact source and recipe",
+      "candidate_created": false,
+      "apk_generated": false,
+      "signing_enabled": false,
+      "production_authorized": false,
+      "scope": "first preflight only; no build, lab, signing, recovery or delivery integration yet",
+      "next": "Verify CI conclusion and read plan/test artifact; then integrate reusable real-candidate build and full lab jobs, artifact contracts, recovery and secure automatic signing."
     }
   }
 }
