@@ -43,6 +43,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Seguridad: captura confirma los cuatro secretos originales a nivel de repositorio y entorno vacío; sin acceso a valores. Siguiente revisar protección main por UI antes de diseñar migración cifrada puntual. No crear token, editar ni borrar secretos todavía. Ver security_setup.secret_inventory.
 
+- Seguridad: captura lista reglas main y autolab/baseline-165. Pendiente inspección de detalles de main mediante Editar, sin cambios. Ver security_setup.branch_protection_observation.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
