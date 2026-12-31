@@ -35,6 +35,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Seguridad previa a etapa 6: el propietario debe crear entorno vacío truchapp-production restringido exclusivamente a main; sin revisores por ejecución ni bypass. No borrar secretos existentes ni regenerar clave. Ver workflow_master_proposal.security_setup; configuración pendiente, firma automática deshabilitada.
 
+- Seguridad: captura del propietario confirma entorno truchapp-production creado y vacío; aún sin restricciones de ramas y con bypass marcado. Pendiente guardar bypass desactivado y regla Branch main exclusivamente. No migrar secretos todavía.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
