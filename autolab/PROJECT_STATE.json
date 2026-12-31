@@ -3257,11 +3257,11 @@
       "next": "Stage 4: integrate historical knowledge and bounded recovery, validate allowed actions/unknown/error classification with logs and metadata only; do not create artificial APKs."
     },
     "master_stage_4": {
-      "status": "correction_1_ci_running",
+      "status": "correction_2_pending_ci",
       "branch": "autolab/master-4",
       "base_stage_3": "8f9c0a3c72df298d84de906936e00c80d5bdb9dc",
-      "commit": "2f8fd9675a1de361b0c2737a170afdc89611a88a",
-      "run_id": 52978172512,
+      "commit": "2a7e40c216d1e009f315768442a3a3c4317f39f4",
+      "run_id": 52978392384,
       "workflow_blob": "4f4c8cb7469ba8f4706273c81d89302592a63d5f",
       "changed_files": 16,
       "historical_records": 6,
@@ -3290,6 +3290,16 @@
         "cause": "text replacement corrupted regex ending and following section assignment",
         "corrected_commit": "2f8fd9675a1de361b0c2737a170afdc89611a88a",
         "correction_attempt": 1
+      },
+      "second_failed_run": {
+        "run_id": 52978172512,
+        "commit": "2f8fd9675a1de361b0c2737a170afdc89611a88a",
+        "preflight_job": 164030498707,
+        "summary_job": 164030662093,
+        "error": "SyntaxError: unmatched ')' at dependency_retry.py line 71",
+        "cause": "duplicate suffix from first text replacement persisted",
+        "corrected_commit": "2a7e40c216d1e009f315768442a3a3c4317f39f4",
+        "correction_attempt": 2
       }
     }
   }
