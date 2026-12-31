@@ -55,6 +55,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Seguridad: rama autolab/security-probe-4 preparada, commit a2b0f2f653ceb7ae5eaef5af0769e1a2a4822ea0, 19/19 pruebas locales simuladas de transporte de texto público; no ejecución GitHub ni token, no secretos reales. Pendiente revisión/PR autorizado y prueba real. Ver security_setup.public_probe.
 
+- Seguridad: PR #5 abierto en borrador para prueba pública, dos archivos nuevos; no fusionado. Confirmar reglas de entorno y acceso de Apps/deploy keys antes de autorizar fusión y token puntual. Sin ejecución ni cambios de claves. Ver security_setup.public_probe.pull_request.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
