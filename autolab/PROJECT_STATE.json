@@ -3517,7 +3517,7 @@
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     },
     "security_setup": {
-      "status": "four_repository_secret_names_confirmed_owner_screenshot_migration_pending",
+      "status": "owner_branch_rule_list_confirmed_details_pending",
       "environment": "truchapp-production",
       "branch_rule": "selected branches, Branch main only, no tag rule",
       "required_reviewers": false,
@@ -3552,7 +3552,7 @@
         "environment_variables_count": 0,
         "verification": "user screenshot; bypass checkbox visibly unchecked, persistence to be confirmed by saving/reloading; no independent admin API verification"
       },
-      "next": "Owner inspect protected main branch rules via Settings > Branches, without changing them; verify trusted write/merge boundary before proposing a one-time migration. No secrets or token requested yet, no migration executed. Preserve current secrets and production.",
+      "next": "Owner opens the main rule via ellipsis > Edit and sends screenshots of existing rule settings without changes. Inspect PR requirements, required approvals/status checks, bypass restrictions, force push and deletion permissions. No secrets migration or token yet.",
       "owner_backup": {
         "local_original_key_and_passwords_available": false,
         "only_known_copy": "existing GitHub Actions secrets, user reported",
@@ -3590,6 +3590,16 @@
         "destination_environment": "truchapp-production",
         "destination_secret_count": 0,
         "verification": "owner screenshot; names and scope only, not values or usability"
+      },
+      "branch_protection_observation": {
+        "source": "owner screenshot",
+        "rules_displayed": [
+          "main (translated as principal)",
+          "autolab/baseline-165"
+        ],
+        "both_apply_to_one_branch": true,
+        "main_rule_details_verified": false,
+        "baseline_165_version_not_inferred": true
       }
     }
   }
