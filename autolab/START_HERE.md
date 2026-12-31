@@ -31,6 +31,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Etapa 4 AutoLab 4.0: motor histórico de diagnóstico y recuperación acotada integrado, commit 2a7e40c216d1e009f315768442a3a3c4317f39f4, run 52978392384; 104/104 pruebas, 10 registros, dos ZIP verificados localmente, dos fallos de sintaxis corregidos manualmente. Sin APK ni firma; etapa 4 verificada en infraestructura. Siguiente etapa 5. Ver master_stage_4.
 
+- Etapa 5 AutoLab 4.0: política de autorización y firmador de referencia preparados, 151/151 unitarias y dos ZIP verificados, commit 879cbbf196d8b23ce7d9996ba1336592a8f87669, run 52980449137. Producción bloqueada: entorno/secretos no verificables, harness/actores/acciones pendientes, ledger y orquestador main pendientes. Sin APK ni firma. Ver master_stage_5. Siguiente etapa 6 empaquetado y memoria/ledger; no activar sin resolver requisitos.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
