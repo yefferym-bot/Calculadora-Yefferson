@@ -3517,7 +3517,7 @@
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     },
     "security_setup": {
-      "status": "owner_branch_rule_list_confirmed_details_pending",
+      "status": "main_classic_protection_reviewed_owner_screenshot_migration_pending",
       "environment": "truchapp-production",
       "branch_rule": "selected branches, Branch main only, no tag rule",
       "required_reviewers": false,
@@ -3552,7 +3552,7 @@
         "environment_variables_count": 0,
         "verification": "user screenshot; bypass checkbox visibly unchecked, persistence to be confirmed by saving/reloading; no independent admin API verification"
       },
-      "next": "Owner opens the main rule via ellipsis > Edit and sends screenshots of existing rule settings without changes. Inspect PR requirements, required approvals/status checks, bypass restrictions, force push and deletion permissions. No secrets migration or token yet.",
+      "next": "Review repository Actions general permissions and collaborator access without changes; then prepare reviewed safe migration and recovery plan. No token creation, secret value access, transfer or deletion yet. Preserve main and existing signing route.",
       "owner_backup": {
         "local_original_key_and_passwords_available": false,
         "only_known_copy": "existing GitHub Actions secrets, user reported",
@@ -3598,8 +3598,26 @@
           "autolab/baseline-165"
         ],
         "both_apply_to_one_branch": true,
-        "main_rule_details_verified": false,
-        "baseline_165_version_not_inferred": true
+        "main_rule_details_verified": "owner screenshot, not independently verified by API",
+        "baseline_165_version_not_inferred": true,
+        "main_rule": {
+          "pattern": "main",
+          "require_pull_request": true,
+          "require_approvals": false,
+          "dismiss_stale_approvals": false,
+          "require_code_owner_review": false,
+          "require_last_push_approval": false,
+          "require_status_checks": false,
+          "require_conversation_resolution": false,
+          "require_signed_commits": false,
+          "require_linear_history": false,
+          "require_deployments": false,
+          "lock_branch": false,
+          "no_bypass": true,
+          "allow_force_push": false,
+          "allow_deletions": false
+        },
+        "limitations": "PR requirement alone does not establish independent review or mandatory CI; repository-scoped signing secrets still potentially accessible to authorized branch workflows. Do not claim isolation yet."
       }
     }
   }
