@@ -34,18 +34,29 @@ jobs:
           mkdir -p master-results
           python3 -m pip install --disable-pip-version-check PyYAML==6.0.2
           python3 autolab/master/test_coordinator.py 2>&1 | tee master-results/tests.txt
+          python3 autolab/master/test_artifacts.py 2>&1 | tee master-results/artifact-tests.txt
           python3 -m compileall -q autolab/master autolab/reusable autolab/flow
           python3 autolab/reusable/master_bridge.py graph .github/workflows/autolab-master.yml | tee master-results/graph.json
       - name: Verify exact source and actual candidate inputs
         id: plan
         run: python3 autolab/reusable/master_bridge.py plan master-results/plan.json
+      - name: Seal preflight artifact
+        if: success()
+        run: python3 autolab/master/artifacts.py seal "preflight" "master-results"
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: success()
         with:
           name: AutoLab-4-preflight-${{ github.run_id }}-${{ github.run_attempt }}
           path: master-results/
           retention-days: 7
           if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: AutoLab-4-preflight-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-results/
+          retention-days: 7
+          if-no-files-found: warn
 
   candidate-build:
     needs: preflight
@@ -60,6 +71,9 @@ jobs:
         with:
           name: AutoLab-4-preflight-${{ github.run_id }}-${{ github.run_attempt }}
           path: master-plan
+      - name: Verify preflight artifact
+        run: python3 autolab/master/artifacts.py verify "preflight" "master-plan"
+
       - name: Verify manifest and reconstruct candidate
         shell: bash
         run: |
@@ -117,17 +131,20 @@ jobs:
       - name: Remove disposable key
         if: always()
         run: rm -f "$RUNNER_TEMP/autolab-disposable.jks"
+      - name: Seal build artifact
+        if: success()
+        run: python3 autolab/master/artifacts.py seal "build" "${{ runner.temp }}/autolab-build"
       - uses: actions/upload-artifact@v6
         if: success()
         with:
-          name: AutoLab-candidate-build-NO-INSTALAR
+          name: AutoLab-candidate-build-NO-INSTALAR-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/autolab-build/
           retention-days: 7
           if-no-files-found: error
       - uses: actions/upload-artifact@v6
         if: failure()
         with:
-          name: AutoLab-build-failure-logs
+          name: AutoLab-build-failure-logs-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/autolab-build/gradle.log
             ${{ runner.temp }}/autolab-build/transfer.json
@@ -155,8 +172,11 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-candidate-build-NO-INSTALAR
+          name: AutoLab-candidate-build-NO-INSTALAR-${{ github.run_id }}-${{ github.run_attempt }}
           path: lab-build
+      - name: Verify build artifact
+        run: python3 autolab/master/artifacts.py verify "build" "lab-build"
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -228,10 +248,20 @@ jobs:
           assert len(p['steps']) == 4
           print('Android functional, trace and candidate identity: PASS')
           PY
+      - name: Seal android-${{ matrix.api }} artifact
+        if: success()
+        run: python3 autolab/master/artifacts.py seal "android-${{ matrix.api }}" "lab-results"
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: success()
         with:
-          name: AutoLab-Android-API-${{ matrix.api }}
+          name: AutoLab-Android-API-${{ matrix.api }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: lab-results/
+          retention-days: 3
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: AutoLab-Android-API-${{ matrix.api }}-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
           path: lab-results/
           retention-days: 3
           if-no-files-found: warn
@@ -247,8 +277,11 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-candidate-build-NO-INSTALAR
+          name: AutoLab-candidate-build-NO-INSTALAR-${{ github.run_id }}-${{ github.run_attempt }}
           path: lab-build
+      - name: Verify build artifact
+        run: python3 autolab/master/artifacts.py verify "build" "lab-build"
+
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -264,10 +297,20 @@ jobs:
         run: python3 "$RUNNER_TEMP/truchapp-browser-src/tools/test-lab/interactions/selftest.py"
       - name: Run browser interactions
         run: python3 "$RUNNER_TEMP/truchapp-browser-src/tools/test-lab/interactions/browser.py" --out browser-results
+      - name: Seal browser artifact
+        if: success()
+        run: python3 autolab/master/artifacts.py seal "browser" "browser-results"
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: success()
         with:
-          name: AutoLab-Playwright
+          name: AutoLab-Playwright-${{ github.run_id }}-${{ github.run_attempt }}
+          path: browser-results/
+          retention-days: 3
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: AutoLab-Playwright-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
           path: browser-results/
           retention-days: 3
           if-no-files-found: warn
@@ -283,8 +326,11 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-candidate-build-NO-INSTALAR
+          name: AutoLab-candidate-build-NO-INSTALAR-${{ github.run_id }}-${{ github.run_attempt }}
           path: build
+      - name: Verify build artifact
+        run: python3 autolab/master/artifacts.py verify "build" "build"
+
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -370,10 +416,20 @@ jobs:
       - name: Delete disposable key
         if: always()
         run: rm -f "$RUNNER_TEMP/disposable.jks"
+      - name: Seal storage artifact
+        if: success()
+        run: python3 autolab/master/artifacts.py seal "storage" "upgrade-results"
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: success()
         with:
-          name: AutoLab-upgrade-and-storage-evidence
+          name: AutoLab-upgrade-and-storage-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: upgrade-results/
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: AutoLab-upgrade-and-storage-evidence-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
           path: upgrade-results/
           retention-days: 7
           if-no-files-found: warn
@@ -389,40 +445,64 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-candidate-build-NO-INSTALAR
+          name: AutoLab-candidate-build-NO-INSTALAR-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/build
+      - name: Verify build artifact
+        run: python3 autolab/master/artifacts.py verify "build" "evidence/build"
+
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-Android-API-29
+          name: AutoLab-Android-API-29-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/29
+      - name: Verify android-29 artifact
+        run: python3 autolab/master/artifacts.py verify "android-29" "evidence/29"
+
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-Android-API-33
+          name: AutoLab-Android-API-33-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/33
+      - name: Verify android-33 artifact
+        run: python3 autolab/master/artifacts.py verify "android-33" "evidence/33"
+
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-Android-API-35
+          name: AutoLab-Android-API-35-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/35
+      - name: Verify android-35 artifact
+        run: python3 autolab/master/artifacts.py verify "android-35" "evidence/35"
+
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-Playwright
+          name: AutoLab-Playwright-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/browser
+      - name: Verify browser artifact
+        run: python3 autolab/master/artifacts.py verify "browser" "evidence/browser"
+
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-upgrade-and-storage-evidence
+          name: AutoLab-upgrade-and-storage-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/upgrade
+      - name: Verify storage artifact
+        run: python3 autolab/master/artifacts.py verify "storage" "evidence/upgrade"
+
       - uses: actions/download-artifact@v7
         with:
           name: AutoLab-4-preflight-${{ github.run_id }}-${{ github.run_attempt }}
           path: master-plan
+      - name: Verify preflight artifact
+        run: python3 autolab/master/artifacts.py verify "preflight" "master-plan"
+
       - name: Validate candidate and same-run laboratory and upgrade
         run: |
           mkdir -p release-gate
           python3 autolab/reusable/master_bridge.py prepare master-plan/plan.json
           python3 autolab/reusable/gate_candidate.py evidence release-gate/decision.json
+      - name: Seal gate artifact
+        if: success()
+        run: python3 autolab/master/artifacts.py seal "gate" "release-gate"
       - uses: actions/upload-artifact@v6
         with:
-          name: AutoLab-reusable-gate
+          name: AutoLab-reusable-gate-${{ github.run_id }}-${{ github.run_attempt }}
           path: release-gate/
           retention-days: 7
           if-no-files-found: error
@@ -438,12 +518,18 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-reusable-gate
+          name: AutoLab-reusable-gate-${{ github.run_id }}-${{ github.run_attempt }}
           path: gate
+      - name: Verify gate artifact
+        run: python3 autolab/master/artifacts.py verify "gate" "gate"
+
       - uses: actions/download-artifact@v7
         with:
-          name: AutoLab-candidate-build-NO-INSTALAR
+          name: AutoLab-candidate-build-NO-INSTALAR-${{ github.run_id }}-${{ github.run_attempt }}
           path: build
+      - name: Verify build artifact
+        run: python3 autolab/master/artifacts.py verify "build" "build"
+
       - name: Authorize only disposable signing and recover clean candidate
         run: |
           mkdir -p "$RUNNER_TEMP/release-source" release-results
@@ -486,17 +572,20 @@ jobs:
       - name: Delete temporary key
         if: always()
         run: rm -f "$RUNNER_TEMP/rehearsal-only.jks"
+      - name: Seal release artifact
+        if: success()
+        run: python3 autolab/master/artifacts.py seal "release" "release-results"
       - uses: actions/upload-artifact@v6
         if: success()
         with:
-          name: AutoLab-reusable-ARM-NO-INSTALAR
+          name: AutoLab-reusable-ARM-NO-INSTALAR-${{ github.run_id }}-${{ github.run_attempt }}
           path: release-results/
           retention-days: 7
           if-no-files-found: error
       - uses: actions/upload-artifact@v6
         if: failure()
         with:
-          name: AutoLab-release-rehearsal-failure
+          name: AutoLab-release-rehearsal-failure-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             release-results/gradle-release.log
             release-results/decision.json
@@ -517,16 +606,40 @@ jobs:
         with:
           name: AutoLab-4-preflight-${{ github.run_id }}-${{ github.run_attempt }}
           path: master-plan
+      - name: Verify preflight artifact
+        if: needs.preflight.result == 'success'
+        run: python3 autolab/master/artifacts.py verify "preflight" "master-plan"
+
+      - uses: actions/download-artifact@v7
+        if: needs.release-rehearsal.result == 'success'
+        with:
+          name: AutoLab-reusable-ARM-NO-INSTALAR-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-release
+      - name: Verify release artifact
+        if: needs.release-rehearsal.result == 'success'
+        run: python3 autolab/master/artifacts.py verify "release" "master-release"
+
       - name: Record actual job results without authorizing production
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
         run: |
           mkdir -p master-summary
           python3 autolab/reusable/master_bridge.py summary master-summary/summary.json
+      - name: Seal summary artifact
+        if: success()
+        run: python3 autolab/master/artifacts.py seal "summary" "master-summary"
       - uses: actions/upload-artifact@v6
-        if: always()
+        if: success()
         with:
           name: AutoLab-4-summary-${{ github.run_id }}-${{ github.run_attempt }}
           path: master-summary/
           retention-days: 7
           if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: AutoLab-4-summary-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-summary/
+          retention-days: 7
+          if-no-files-found: warn
+
