@@ -2681,5 +2681,29 @@
     "public_repository_privacy_required": true,
     "history_preserved": true,
     "fresh_chat_recovery": "verified entrypoint and state read, main and CI cross-check 2026-12-31; additional optional full recovery checks remain possible"
+  },
+  "workflow_master_proposal": {
+    "name": "AutoLab 4.0 (provisional)",
+    "status": "proposal_only_not_implemented",
+    "user_idea": "one intelligent workflow coordinating multiple workstreams",
+    "entrypoint": "autolab-master.yml (proposed)",
+    "production_version_unchanged": 164,
+    "implementation_authorized": false,
+    "design": [
+      "single visible entrypoint",
+      "modular jobs and helper scripts",
+      "parallel tests",
+      "risk based feedback only",
+      "integral production gate",
+      "protected signing boundary and exact human authorization",
+      "bounded recovery",
+      "verified memory checkpoints"
+    ],
+    "next": "Review and approve architecture before isolated prototype; audit existing workflow contracts and signing boundary",
+    "sources": [
+      "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
+      "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
+      "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
+    ]
   }
 }
