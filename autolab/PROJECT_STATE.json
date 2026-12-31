@@ -3517,7 +3517,7 @@
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     },
     "security_setup": {
-      "status": "actions_permissions_reviewed_external_approval_recommended_collaborators_pending",
+      "status": "collaborator_inventory_reviewed_migration_design_pending",
       "environment": "truchapp-production",
       "branch_rule": "selected branches, Branch main only, no tag rule",
       "required_reviewers": false,
@@ -3552,7 +3552,7 @@
         "environment_variables_count": 0,
         "verification": "user screenshot; bypass checkbox visibly unchecked, persistence to be confirmed by saving/reloading; no independent admin API verification"
       },
-      "next": "Owner may select approval for all external contributors and save that section only; confirm collaborator access by names/roles or counts only, no invitations or permission changes. Keep read-only defaults, PR creation/approval disabled, SHA requirement off until all used actions are pinned and audited. No migration, token creation or deletion of signing secrets yet.",
+      "next": "Finish one-time migration/recovery design with owner authorization, review trusted signing workflows and temporary authorization scope before any secret transfer. Confirm external contributor approval setting persisted and environment rules remain intact. No secret values or token in chat, no deletion/rotation, no activation; stage6 not started.",
       "owner_backup": {
         "local_original_key_and_passwords_available": false,
         "only_known_copy": "existing GitHub Actions secrets, user reported",
@@ -3628,6 +3628,13 @@
         "default_github_token_permissions": "read repository contents and packages",
         "allow_actions_create_and_approve_pull_requests": false,
         "limitations": "Read-only defaults are not an absolute permission ceiling; repository-scoped signing secrets remain unisolated; settings not independently verified by API."
+      },
+      "collaborator_observation": {
+        "source": "owner screenshot",
+        "repository_public": true,
+        "invited_collaborators": 0,
+        "direct_collaborator_access": "none shown",
+        "limitations": "Does not verify installed GitHub Apps, deploy keys, authorized tokens, account security, or prior access. Repository secrets are not yet isolated."
       }
     }
   }
