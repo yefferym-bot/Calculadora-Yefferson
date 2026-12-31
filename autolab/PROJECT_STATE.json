@@ -3517,7 +3517,7 @@
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     },
     "security_setup": {
-      "status": "public_probe_prepared_offline_verified_live_not_executed",
+      "status": "draft_pr_open_live_probe_pending",
       "environment": "truchapp-production",
       "branch_rule": "selected branches, Branch main only, no tag rule",
       "required_reviewers": false,
@@ -3552,7 +3552,7 @@
         "environment_variables_count": 0,
         "verification": "user screenshot; bypass checkbox visibly unchecked, persistence to be confirmed by saving/reloading; no independent admin API verification"
       },
-      "next": "Owner confirm installed app/deploy key access and persisted environment rules; review isolated branch and authorize PR before live public-only probe. Temporary narrowly scoped credential only after review; no secret or token in chat. No migration of real signing values until successful probe and reviewed recovery plan.",
+      "next": "Owner confirms persisted environment protection, installed GitHub Apps and deploy keys (names and permissions only). Then review and explicitly authorize PR #5 merge; do not create token yet. After merge and trust review, use short-lived owner-controlled authorization for public probe only, then verify real run. No real signing secret migration or deletion authorized.",
       "owner_backup": {
         "local_original_key_and_passwords_available": false,
         "only_known_copy": "existing GitHub Actions secrets, user reported",
@@ -3687,7 +3687,7 @@
         ]
       },
       "public_probe": {
-        "status": "public_probe_prepared_offline_verified_live_not_executed",
+        "status": "draft_pr_open_live_probe_pending",
         "branch": "autolab/security-probe-4",
         "base_main": "d637bac39de881e8ca30e08c0ea083520c08bc3b",
         "head": "a2b0f2f653ceb7ae5eaef5af0769e1a2a4822ea0",
@@ -3709,7 +3709,19 @@
         "probe_environment_secret_created": false,
         "apk_generated": false,
         "stage6_not_started": true,
-        "next": "Owner confirm installed app/deploy key access and persisted environment rules; review isolated branch and authorize PR before live public-only probe. Temporary narrowly scoped credential only after review; no secret or token in chat. No migration of real signing values until successful probe and reviewed recovery plan."
+        "next": "Owner confirms persisted environment protection, installed GitHub Apps and deploy keys (names and permissions only). Then review and explicitly authorize PR #5 merge; do not create token yet. After merge and trust review, use short-lived owner-controlled authorization for public probe only, then verify real run. No real signing secret migration or deletion authorized.",
+        "pull_request": {
+          "number": 5,
+          "url": "https://github.com/yefferym-bot/Calculadora-Yefferson/pull/5",
+          "draft": true,
+          "merged": false,
+          "base_sha": "d637bac39de881e8ca30e08c0ea083520c08bc3b",
+          "head_sha": "a2b0f2f653ceb7ae5eaef5af0769e1a2a4822ea0",
+          "changed_files": 2,
+          "additions": 117,
+          "deletions": 0,
+          "review": "same two added files and exact blobs as previous checkpoint; no new offline test run in this turn"
+        }
       }
     }
   }
