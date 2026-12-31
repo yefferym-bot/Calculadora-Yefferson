@@ -1,9 +1,10 @@
 name: AutoLab 3.0 - Coordinated feedback
 on:
   push:
-    branches: [autolab/optimization-3, autolab/validation-quick, autolab/validation-selective]
+    branches: [autolab/release-164, autolab/validation-quick, autolab/validation-selective]
     paths:
       - 'autolab/flow/**'
+      - 'autolab/release164/**'
       - 'autolab/optimization/**'
       - 'autolab/reusable/**'
       - '.github/workflows/autolab-3-flow.yml'
@@ -15,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   plan:
-    if: github.ref == 'refs/heads/autolab/optimization-3' || github.ref == 'refs/heads/autolab/validation-quick' || github.ref == 'refs/heads/autolab/validation-selective'
+    if: github.ref == 'refs/heads/autolab/release-164' || github.ref == 'refs/heads/autolab/validation-quick' || github.ref == 'refs/heads/autolab/validation-selective'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     outputs:
@@ -34,6 +35,8 @@ jobs:
           python3 autolab/flow/test_flow.py 2>&1 | tee plan-results/tests.txt
           python3 autolab/flow/test_dependency.py 2>&1 | tee plan-results/dependency-tests.txt
           python3 autolab/optimization/test_diagnosis.py 2>&1 | tee plan-results/diagnosis-tests.txt
+          python3 autolab/release164/prepare.py .
+          cp autolab/reusable/candidate.json plan-results/candidate.json
           python3 autolab/flow/flow.py plan . plan-results
       - uses: actions/upload-artifact@v6
         with:
@@ -88,6 +91,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 autolab/release164/prepare.py .
           D="$RUNNER_TEMP/autolab-build"
           mkdir -p "$D" "$RUNNER_TEMP/truchapp-lab-src"
           python3 autolab/reusable/recipe.py Calculadora-Yefferson-Proyecto.zip autolab/reusable/previous.json autolab/reusable/candidate.json "$D"
@@ -331,6 +335,7 @@ jobs:
       - name: Validate candidate and same-run laboratory and upgrade
         run: |
           mkdir -p release-gate
+          python3 autolab/release164/prepare.py .
           python3 autolab/reusable/gate_candidate.py evidence release-gate/decision.json
       - uses: actions/upload-artifact@v6
         with:

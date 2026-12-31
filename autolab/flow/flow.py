@@ -12,7 +12,7 @@ from fixtures import branch,prepare,fixture_mode,NORMAL,FIXTURES
 from evidence import browser,verify
 from failure_evidence import storage_excerpt
 REPO='yefferym-bot/Calculadora-Yefferson'
-REF='refs/heads/autolab/optimization-3'
+REF='refs/heads/autolab/release-164'
 FLOW='.github/workflows/autolab-3-flow.yml'
 MODES={'quick':{'quick-browser'},'selective':{'candidate-build','browser-interactions','android-smoke'},'integral':{'candidate-build','browser-interactions','android-smoke','upgrade-and-storage','release-gate','release-rehearsal'}}
 CORE=set.union(*MODES.values())
@@ -59,11 +59,19 @@ def check_workflow(root):
             original_cmd='gradle :app:testDebugUnitTest --tests com.yefferson.calculadora.data.StorageTest --no-daemon --stacktrace 2>&1 | tee "$D/storage-tests.log"'
             require(step['run'].count(wrapped)==1,'Wrong dependency retry wrapper')
             step['run']=step['run'].replace(wrapped,original_cmd);steps[index]=step;body['steps']=steps
+        if name in ('candidate-build','release-gate'):
+            steps=list(body['steps'])
+            label='Verify manifest and reconstruct candidate' if name=='candidate-build' else 'Validate candidate and same-run laboratory and upgrade'
+            found=[i for i,x in enumerate(steps) if x.get('name')==label]
+            require(len(found)==1,'Missing exact reconstruction step')
+            i=found[0];step=dict(steps[i]);needle='python3 autolab/release164/prepare.py .\n'
+            require(step['run'].count(needle)==1,'Wrong exact reconstruction command')
+            step['run']=step['run'].replace(needle,'',1);steps[i]=step;body['steps']=steps
         require(body=={k:v for k,v in j.items() if k not in ('if','needs')},'Original job body changed '+name)
     require(as_needs(w['jobs']['quick-browser']['needs'])=={'plan'} and w['jobs']['quick-browser']['if']=="needs.plan.outputs.mode == 'quick'",'Quick routing')
     require(as_needs(w['jobs']['summary']['needs'])==CORE|{'plan'} and w['jobs']['summary']['if']=='always()','Missing final reporting')
     lock=read(root/'autolab/flow/harness-lock.json')
-    require(lock['reference']=='aa1992cb3544579b78b74d7ea16f5d5cd05824c9' and set(lock['files'])=={p.relative_to(root).as_posix() for p in (root/'autolab/reusable').iterdir() if p.is_file() and p.name not in ('candidate.json','previous.json')}|{'autolab/flow/reference-workflow.yml'},'Incomplete harness lock')
+    require(lock['reference']=='aa1992cb3544579b78b74d7ea16f5d5cd05824c9' and set(lock['files'])=={p.relative_to(root).as_posix() for p in (root/'autolab/reusable').iterdir() if p.is_file() and p.name not in ('candidate.json','previous.json')}|{'autolab/flow/reference-workflow.yml','autolab/release164/prepare.py'},'Incomplete harness lock')
     for path,h in lock['files'].items():require(blob(root/path)==h,'Harness blob mismatch '+path)
     return p
 def make_plan(root,out):

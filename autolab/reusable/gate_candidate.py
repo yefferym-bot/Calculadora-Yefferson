@@ -31,7 +31,7 @@ def decide(e,commit,run,expected):
     return {'status':'passed','rehearsal_allowed':True,'release_allowed':False,'main_merge_allowed':False,'commit':commit,'run_id':run,'candidate_sha256':b['candidate_sha256'],'recipe_sha256':b['recipe_sha256'],'previous_recipe_sha256':b['previous_recipe_sha256'],'previous_source_sha256':b['previous_source_sha256'],'previous_version_code':b['previous_version_code'],'version_code':b['version_code'],'version_name':b['version_name'],'test_only':b['test_only'],'lab_apk_sha256':b['apk_sha256'],'environments':4,'interactions':52,'trace_checks':6,'signing':'disposable_only'}
 def main(root,out):
     root,out=map(Path,(root,out));commit=os.environ['GITHUB_SHA'];run=int(os.environ['GITHUB_RUN_ID'])
-    gate.require(os.environ['GITHUB_REF']=='refs/heads/autolab/optimization-3' and os.environ['GITHUB_RUN_ATTEMPT']=='1','Wrong run')
+    gate.require(os.environ['GITHUB_REF']=='refs/heads/autolab/release-164' and os.environ['GITHUB_RUN_ATTEMPT']=='1','Wrong run')
     b=gate.read(root/'build/build-report.json')
     e={'build':b,'android':{str(a):{'identity':gate.read(root/str(a)/'source-identity.json'),'functional':gate.read(root/str(a)/'report.json'),'interaction':gate.read(root/str(a)/'interactions/report.json'),'performance':gate.read(root/str(a)/'performance/report.json')} for a in (29,33,35)},'browser':gate.read(root/'browser/report.json'),'browser_identity':gate.read(root/'browser/source-identity.json')}
     import tempfile
