@@ -2684,11 +2684,11 @@
   },
   "workflow_master_proposal": {
     "name": "AutoLab 4.0 (provisional)",
-    "status": "proposal_only_not_implemented",
+    "status": "implementation_started_initial_audit_no_workflow_changes",
     "user_idea": "one intelligent workflow coordinating multiple workstreams",
     "entrypoint": "autolab-master.yml (proposed)",
     "production_version_unchanged": 164,
-    "implementation_authorized": false,
+    "implementation_authorized": true,
     "design": [
       "single visible entrypoint",
       "modular jobs and helper scripts",
@@ -2699,7 +2699,7 @@
       "bounded recovery",
       "verified memory checkpoints"
     ],
-    "next": "Audit workflow contracts and design automatic gate and signing isolation; prototype only after implementation authorization. Production remains 164 on AutoLab 3.0.",
+    "next": "Implement reusable master infrastructure in isolated non-production branch with static/logic tests only; generalize cumulative recipe and trusted gate, recovery and delivery, verify signing-secret boundary before activation. First full Android run uses user-approved real HTML change; no artificial APK candidates.",
     "sources": [
       "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
       "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
@@ -2719,11 +2719,11 @@
       "implementation_authorized": false,
       "physical_validation_pending": true,
       "activation_requirements": [
-        "audit current trust boundaries",
-        "isolated prototype with disposable signing key",
-        "positive and negative policy tests",
-        "verify exact payload and historical signer verification path",
-        "review activation of new production policy"
+        "audit trust boundaries and signing secret placement",
+        "static and policy unit tests without creating provisional APK candidates",
+        "first real authorized HTML candidate integral run, internal debug and disposable release rehearsal from same source",
+        "verify exact payload and historical signer path",
+        "safe activation of automatic production policy, without bypassing main protection"
       ]
     },
     "artifact_flow": {
@@ -2931,8 +2931,79 @@
         "free_form_auto_patch": false,
         "never_sign_on_failure": true
       },
-      "next": "Audit actual historical knowledge and evidence, curate rules by scope, implement isolated prototype and positive/negative regression fixtures; benchmark accuracy, false positives, bounded retries and full quality gate before activation.",
+      "next": "Reuse historical catalog; implement and test rules using logs and metadata, no artificial APK candidates; verify actual recovery on real candidate if failure occurs.",
       "implementation_authorized": false
+    },
+    "real_candidate_strategy": {
+      "status": "user_approved",
+      "no_new_synthetic_apk_candidates": true,
+      "no_extra_provisional_apk_lab": true,
+      "first_end_to_end_run": "actual authorized HTML improvement on current production 164 with cumulative recipe, not a version-only or artificial modification",
+      "retain_internal_debug_and_release_tests_on_same_real_candidate": true,
+      "static_and_unit_tests_without_new_APKs": true,
+      "fix_real_failures_in_session_and_record_verified_solutions": true,
+      "do_not_skip_required_tests": true,
+      "existing_production_rules_remain_until_safe_activation": true,
+      "production_auto_merge_not_authorized": true
+    },
+    "initial_audit": {
+      "status": "initial_read_only_audit_completed_further_security_and_contract_review_pending",
+      "main_commit": "d637bac39de881e8ca30e08c0ea083520c08bc3b",
+      "current_recipe": {
+        "path": "autolab/promotion/current.json",
+        "blob": "f98d387e0828e1952102ab0ea786a54181afeaa3",
+        "version_code": 164,
+        "test_only": false
+      },
+      "legacy_build": {
+        "path": ".github/workflows/build-from-zip.yml",
+        "blob": "c8709822d626143d9596a38231c5904e5869d590",
+        "manual": true,
+        "uses_signing_secrets": true,
+        "base_zip_historical_161": true
+      },
+      "legacy_lab": {
+        "path": ".github/workflows/truchapp-test-lab.yml",
+        "blob": "213bde627b4e990a6408b54617bdbc7478c4e3d9",
+        "manual": true
+      },
+      "actual_3_flow": {
+        "commit": "b5f43ece60f949ffa268b7567fc722146c57cae7",
+        "path": ".github/workflows/autolab-3-flow.yml",
+        "blob": "ce371ebc8cd6fb5af3006ba1cb44d988bc9f526b",
+        "lines": 557,
+        "run_id": 52890496808,
+        "findings": [
+          "branch-specific push triggers",
+          "release164/prepare.py tied to exact 164",
+          "matrix and evidence jobs already implemented",
+          "summary always collects result"
+        ]
+      },
+      "production_promotion": {
+        "path": ".github/workflows/autolab-promote-approved.yml",
+        "blob": "619641e418e3fbd02346acdb4d6672a4505542aa",
+        "trigger": "main push changing approval.json",
+        "preflight_and_sign": true,
+        "approval_blob": "1a44cbce9fd32d3ccb4b60453b2740948f57fde8",
+        "approval_164_only": true,
+        "verifier_blob": "93a9e556961f1aee68b3cce50741fc6843e49875",
+        "findings": [
+          "existing main-only signing job",
+          "legacy 2.1 exact run and trusted tree checks",
+          "3.0 bridge matches exact authorized 164",
+          "legacy manual builder also references signing secrets; environment/secret access isolation must be verified before activation"
+        ]
+      },
+      "knowledge": {
+        "path": "autolab/optimization/knowledge.json",
+        "commit": "b5f43ece60f949ffa268b7567fc722146c57cae7",
+        "blob": "6962588491303559636d382f893e54461bad9001",
+        "reusable": true
+      },
+      "no_ci_started": true,
+      "no_apk_generated": true,
+      "no_production_changes": true
     }
   }
 }
