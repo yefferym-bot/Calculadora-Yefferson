@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "repository": "yefferym-bot/Calculadora-Yefferson",
+  "records": [
+    {
+      "id": "maven_429",
+      "category": "dependency_rate_limited",
+      "job": "upgrade-and-storage",
+      "marker": "Received status code 429 from server: Too Many Requests",
+      "status": "controlled_retry_verified",
+      "failure_run": 52767273905,
+      "validation_run": 52773092677,
+      "action": "bounded_storage_retry",
+      "limit": 1,
+      "limitations": "Only complete exact dependency resolution failure before tests. Controlled retry tested; later real run passed without retry."
+    },
+    {
+      "id": "api29_cleanup",
+      "category": "emulator_cleanup",
+      "job": "android-smoke (29, 2048M)",
+      "marker": "Permission denied",
+      "status": "correction_validated_in_isolated_harness",
+      "failure_run": 52588442247,
+      "validation_run": 52609551627,
+      "action": "review_existing_cleanup",
+      "limit": 0,
+      "limitations": "Existing harness contains the validated correction; generic permission errors never authorize additional actions."
+    },
+    {
+      "id": "prepare_temp",
+      "category": "workflow_validation_failure",
+      "job": "candidate-build",
+      "marker": "temporary",
+      "status": "correction_validated",
+      "failure_run": 52607359052,
+      "validation_run": 52607610203,
+      "action": "review_runner_temp",
+      "limit": 0,
+      "limitations": "Related only; require the actual prepare.py guard and exact context; never disable guard."
+    },
+    {
+      "id": "missing_seal",
+      "category": "workflow_validation_failure",
+      "job": "Verify real source and coordinator (no APK)",
+      "marker": "ValueError: Missing seal: AutoLab-4-preflight",
+      "status": "correction_validated",
+      "failure_run": 52976284928,
+      "validation_run": 52976416972,
+      "action": "review_graph_contract",
+      "limit": 0,
+      "limitations": "Graph and YAML must agree; no automatic workflow rewriting."
+    }
+  ]
+}
