@@ -3517,7 +3517,7 @@
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     },
     "security_setup": {
-      "status": "owner_ui_configuration_pending",
+      "status": "environment_created_rules_pending_user_screenshot",
       "environment": "truchapp-production",
       "branch_rule": "selected branches, Branch main only, no tag rule",
       "required_reviewers": false,
@@ -3541,7 +3541,17 @@
       "settings_changed_by_assistant": false,
       "secret_values_accessed": false,
       "stage6_not_started": true,
-      "production_activation": false
+      "production_activation": false,
+      "owner_screenshot_observation": {
+        "environment_created": true,
+        "required_reviewers": false,
+        "wait_timer": false,
+        "administrator_bypass": true,
+        "branch_restrictions": "none",
+        "environment_secrets_count": 0,
+        "environment_variables_count": 0,
+        "verification": "user screenshot only; saved restrictive settings not yet confirmed"
+      }
     }
   }
 }
