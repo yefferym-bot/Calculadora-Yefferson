@@ -73,12 +73,41 @@ def verify_graph(path):
     matrix = w["jobs"]["android-smoke"]["strategy"]
     require(matrix["fail-fast"] == "false" and matrix["matrix"]["include"] == [
         {"api": "29", "ram": "2048M"}, {"api": "33", "ram": "3072M"}, {"api": "35", "ram": "4096M"}], "Matrix changed")
-    # Artifact contract: all downloads must match a single producer, including matrix expansion.
+    # Verify the transport contract, not just the graph.
+    suffix = "-${{ github.run_id }}-${{ github.run_attempt }}"
+    kind_names = {
+        "AutoLab-4-preflight": "preflight",
+        "AutoLab-candidate-build-NO-INSTALAR": "build",
+        "AutoLab-Android-API-${{ matrix.api }}": "android-${{ matrix.api }}",
+        "AutoLab-Android-API-29": "android-29",
+        "AutoLab-Android-API-33": "android-33",
+        "AutoLab-Android-API-35": "android-35",
+        "AutoLab-Playwright": "browser",
+        "AutoLab-upgrade-and-storage-evidence": "storage",
+        "AutoLab-reusable-gate": "gate",
+        "AutoLab-reusable-ARM-NO-INSTALAR": "release",
+        "AutoLab-4-summary": "summary",
+    }
+    def kind(artifact):
+        require(artifact.endswith(suffix), "Missing run/attempt in artifact name")
+        return kind_names.get(artifact[:-len(suffix)])
+    def command(action, k, folder):
+        return f'python3 autolab/master/artifacts.py {action} "{k}" "{folder.rstrip("/")}"'
     producers = {}
+    seals = 0
     for name, job in w["jobs"].items():
-        for step in job["steps"]:
+        steps = job["steps"]
+        for i, step in enumerate(steps):
             if step.get("uses", "").startswith("actions/upload-artifact@"):
                 artifact = step["with"]["name"]
+                k = kind(artifact)
+                if k:
+                    folder = step["with"]["path"]
+                    require(i > 0 and steps[i-1].get("run") == command("seal", k, folder)
+                            and steps[i-1].get("if") == "success()", "Missing seal: " + artifact)
+                    seals += 1
+                else:
+                    require(step.get("if") == "failure()", "Unsealed successful artifact")
                 for n in ([artifact.replace("${{ matrix.api }}", a) for a in ("29","33","35")] if "matrix.api" in artifact else [artifact]):
                     require(n not in producers, "Duplicate artifact: " + n)
                     producers[n] = name
@@ -86,15 +115,21 @@ def verify_graph(path):
         return JOBS[name] | set().union(*(ancestors(n) for n in JOBS[name]))
     edges = 0
     for name, job in w["jobs"].items():
-        for step in job["steps"]:
+        steps = job["steps"]
+        for i, step in enumerate(steps):
             if step.get("uses", "").startswith("actions/download-artifact@"):
                 inputs = step["with"]
                 require(set(inputs) == {"name", "path"}, "Unexpected cross-run download")
-                require(producers.get(inputs["name"]) in ancestors(name), "Artifact producer mismatch: " + name)
+                k = kind(inputs["name"])
+                require(k and producers.get(inputs["name"]) in ancestors(name), "Artifact producer mismatch: " + name)
+                require(i+1 < len(steps) and steps[i+1].get("run") == command("verify", k, inputs["path"])
+                        and steps[i+1].get("if") == step.get("if"), "Missing consumer integrity check: " + name)
                 edges += 1
-    require(edges == 14, "Unexpected download edge count")
+    require(edges == 15 and seals == 8, "Unexpected artifact contract count")
     print(json.dumps({"jobs": len(JOBS), "android_matrix": 3, "artifact_download_edges": edges,
-                      "production_secrets": False, "real_candidate_required": True}, indent=2))
+                      "sealed_artifact_producers": seals, "production_secrets": False,
+                      "real_candidate_required": True}, indent=2))
+
 def summary(out):
     needs = json.loads(os.environ["NEEDS_JSON"])
     require(set(needs) == JOBS["summary"], "Unexpected result graph")
