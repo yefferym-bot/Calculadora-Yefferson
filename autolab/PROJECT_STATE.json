@@ -3257,11 +3257,11 @@
       "next": "Stage 4: integrate historical knowledge and bounded recovery, validate allowed actions/unknown/error classification with logs and metadata only; do not create artificial APKs."
     },
     "master_stage_4": {
-      "status": "implemented_pending_ci",
+      "status": "correction_1_ci_running",
       "branch": "autolab/master-4",
       "base_stage_3": "8f9c0a3c72df298d84de906936e00c80d5bdb9dc",
-      "commit": "2a41940a04b291f9f72de8754af64f0c1a2257a2",
-      "run_id": 52977952052,
+      "commit": "2f8fd9675a1de361b0c2737a170afdc89611a88a",
+      "run_id": 52978172512,
       "workflow_blob": "4f4c8cb7469ba8f4706273c81d89302592a63d5f",
       "changed_files": 16,
       "historical_records": 6,
@@ -3279,57 +3279,18 @@
       "main_unchanged": true,
       "apk_generated": false,
       "artifact_download_edges": 16,
-      "jobs": [
-        {
-          "id": 164029763660,
-          "name": "Verify real source and coordinator (no APK)",
-          "status": "completed",
-          "conclusion": "failure"
-        },
-        {
-          "id": 164029847087,
-          "name": "candidate-build",
-          "status": "completed",
-          "conclusion": "skipped"
-        },
-        {
-          "id": 164029847343,
-          "name": "summary",
-          "status": "completed",
-          "conclusion": "failure"
-        },
-        {
-          "id": 164029848003,
-          "name": "browser-interactions",
-          "status": "completed",
-          "conclusion": "skipped"
-        },
-        {
-          "id": 164029848219,
-          "name": "upgrade-and-storage",
-          "status": "completed",
-          "conclusion": "skipped"
-        },
-        {
-          "id": 164029848565,
-          "name": "android-smoke",
-          "status": "completed",
-          "conclusion": "skipped"
-        },
-        {
-          "id": 164029848796,
-          "name": "release-gate",
-          "status": "completed",
-          "conclusion": "skipped"
-        },
-        {
-          "id": 164029848896,
-          "name": "release-rehearsal",
-          "status": "completed",
-          "conclusion": "skipped"
-        }
-      ],
-      "next": "Verify stage 4 CI, logs, historical replay and sealed evidence; first real failure recovery remains untested until real candidate."
+      "jobs": [],
+      "next": "Verify stage 4 CI, logs, historical replay and sealed evidence; first real failure recovery remains untested until real candidate.",
+      "initial_failed_run": {
+        "run_id": 52977952052,
+        "commit": "2a41940a04b291f9f72de8754af64f0c1a2257a2",
+        "preflight_job": 164029763660,
+        "summary_job": 164029847343,
+        "error": "SyntaxError: unterminated string literal in dependency_retry.py line 21",
+        "cause": "text replacement corrupted regex ending and following section assignment",
+        "corrected_commit": "2f8fd9675a1de361b0c2737a170afdc89611a88a",
+        "correction_attempt": 1
+      }
     }
   }
 }
