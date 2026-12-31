@@ -18,7 +18,8 @@ def dependency_429(raw):
     s='\n'.join(lines(raw))
     if s.count('FAILURE: Build failed with an exception.')!=1 or s.count('* What went wrong:')!=1:return False
     if re.search(r'(?im)^(?:.*\b\d+ tests? completed, \d+ failed\b|.*\bFAILED\s*$|FAIL:|.*\bAssertionError:|.*\bStorage suite failed\b|.*\bUpgrade changed data\b|.*\bSignature verification failed\b)',s.replace('BUILD FAILED','BUILD_FAILED').replace('> Task :app:testDebugUnitTest FAILED','> Task :app:testDebugUnitTest TASK_FAILED')):return False
-    if re.search(r'(?im)^(?:ValueError|AssertionError|ERROR): (?:Invalid final signer|Wrong release metadata|Invalid disposable signer|Signature verification failed|Artifact identity mismatch|Artifact file inventory or SHA256 mismatch|Missing or invalid manifest|Candidate source identity mismatch|Recipe identity mismatch|Wrong candidate or recipe|Archive digest mismatch|Database snapshot mismatch|Data loss detected|Entry SHA-256 mismatch)\s*
+    if re.search(r'(?im)^(?:ValueError|AssertionError|ERROR): (?:Invalid final signer|Wrong release metadata|Invalid disposable signer|Signature verification failed|Artifact identity mismatch|Artifact file inventory or SHA256 mismatch|Missing or invalid manifest|Candidate source identity mismatch|Recipe identity mismatch|Wrong candidate or recipe|Archive digest mismatch|Database snapshot mismatch|Data loss detected|Entry SHA-256 mismatch)\s*$',s):return False
+    section=s.split('* What went wrong:',1)[1].split('* Try:',1)
     if len(section)!=2:return False
     block=[x for x in section[0].splitlines() if x]
     return len(block)==6 and block[0]==TASK and block[1]==CONFIG and block[2].startswith('> Failed to transform nativeruntime-dist-compat-1.0.16.jar (org.robolectric:nativeruntime-dist-compat:1.0.16) to match attributes ') and block[3]==DOWNLOAD and block[4]==f"> Could not get resource '{URL}'." and block[5]==HTTP
