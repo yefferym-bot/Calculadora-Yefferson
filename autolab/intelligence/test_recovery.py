@@ -33,6 +33,8 @@ class Tests(unittest.TestCase):
     def test_other_host(self):self.assertFalse(dependency_429(HISTORY.replace("repo.maven.apache.org","example.org")))
     def test_conflict_data(self):self.assertFalse(dependency_429(HISTORY+"\nValueError: Upgrade changed data"))
     def test_failed_tests(self):self.assertFalse(dependency_429(HISTORY+"\n24 tests completed, 1 failed"))
+    def test_conflict_signature(self):self.assertFalse(dependency_429(HISTORY+"\nValueError: Invalid final signer"))
+    def test_conflict_artifact(self):self.assertFalse(dependency_429(HISTORY+"\nValueError: Artifact identity mismatch"))
     def test_delay_limit(self):self.assertIsNone(retry_delay(HISTORY+"\nRetry-After: 600"))
     def scenario(self,outputs,wanted,delays):
         with tempfile.TemporaryDirectory() as t:

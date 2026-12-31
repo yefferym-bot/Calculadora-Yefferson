@@ -6,6 +6,7 @@ on:
       - 'autolab/master/**'
       - 'autolab/reusable/**'
       - 'autolab/flow/**'
+      - 'autolab/intelligence/**'
       - '.github/workflows/autolab-master.yml'
   workflow_dispatch:
 permissions:
@@ -35,7 +36,11 @@ jobs:
           python3 -m pip install --disable-pip-version-check PyYAML==6.0.2
           python3 autolab/master/test_coordinator.py 2>&1 | tee master-results/tests.txt
           python3 autolab/master/test_artifacts.py 2>&1 | tee master-results/artifact-tests.txt
-          python3 -m compileall -q autolab/master autolab/reusable autolab/flow
+          python3 autolab/intelligence/test_diagnosis.py 2>&1 | tee master-results/diagnosis-tests.txt
+          python3 autolab/intelligence/test_knowledge.py 2>&1 | tee master-results/knowledge-tests.txt
+          python3 autolab/intelligence/test_recovery.py 2>&1 | tee master-results/recovery-tests.txt
+          python3 autolab/intelligence/recovery.py replay master-results/knowledge-replay.json
+          python3 -m compileall -q autolab/master autolab/reusable autolab/flow autolab/intelligence
           python3 autolab/reusable/master_bridge.py graph .github/workflows/autolab-master.yml | tee master-results/graph.json
       - name: Verify exact source and actual candidate inputs
         id: plan
@@ -496,6 +501,7 @@ jobs:
         run: |
           mkdir -p release-gate
           python3 autolab/reusable/master_bridge.py prepare master-plan/plan.json
+          python3 autolab/intelligence/recovery.py verify-retry evidence/upgrade/dependency-retry.json
           python3 autolab/reusable/gate_candidate.py evidence release-gate/decision.json
       - name: Seal gate artifact
         if: success()
@@ -593,6 +599,9 @@ jobs:
           if-no-files-found: warn
 
   summary:
+    permissions:
+      contents: read
+      actions: read
     needs: [preflight, candidate-build, android-smoke, browser-interactions, upgrade-and-storage, release-gate, release-rehearsal]
     if: always()
     runs-on: ubuntu-24.04
@@ -619,6 +628,19 @@ jobs:
         if: needs.release-rehearsal.result == 'success'
         run: python3 autolab/master/artifacts.py verify "release" "master-release"
 
+      - uses: actions/download-artifact@v7
+        if: needs.upgrade-and-storage.result == 'success'
+        with:
+          name: AutoLab-upgrade-and-storage-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-storage
+      - name: Verify storage artifact
+        if: needs.upgrade-and-storage.result == 'success'
+        run: python3 autolab/master/artifacts.py verify "storage" "master-storage"
+      - name: Diagnose completed jobs and check recovery evidence
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 autolab/intelligence/recovery.py collect master-summary/recovery.json master-storage/dependency-retry.json
       - name: Record actual job results without authorizing production
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}

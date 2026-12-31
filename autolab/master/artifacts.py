@@ -14,7 +14,7 @@ MAX_FILES = 2000
 MAX_BYTES = 2 * 1024**3
 HEX = re.compile(r"[0-9a-f]{64}")
 SPECS = {
-    "preflight": {"plan.json", "graph.json", "tests.txt", "artifact-tests.txt"},
+    "preflight": {"plan.json", "graph.json", "tests.txt", "artifact-tests.txt", "diagnosis-tests.txt", "knowledge-tests.txt", "recovery-tests.txt", "knowledge-replay.json"},
     "build": {"candidate-NO-INSTALAR.zip", "previous.zip", "build-report.json", "transfer.json",
               "TruchApp-AutoLab-debug-NO-INSTALAR.apk", "generated-assets.json", "signature-check.txt"},
     "android-29": {"source-identity.json", "report.json", "interactions/report.json",
@@ -29,7 +29,7 @@ SPECS = {
     "gate": {"decision.json", "diagnosis.json", "storage-report.json", "upgrade-report.json"},
     "release": {"release-report.json", "decision.json", "TruchApp-ARM-REHEARSAL-NO-INSTALAR.apk",
                 "generated-assets.json", "signature.txt", "badging.txt", "disposable-cert-sha256.txt"},
-    "summary": {"summary.json"},
+    "summary": {"summary.json", "recovery.json"},
 }
 def require(ok, msg):
     if not ok:

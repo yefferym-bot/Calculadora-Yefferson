@@ -23,7 +23,7 @@ class ArtifactTests(unittest.TestCase):
             verify(self.root, "preflight", self.ctx)
     def test_valid(self):
         self.sealed()
-        self.assertEqual(len(verify(self.root, "preflight", self.ctx)["files"]), 4)
+        self.assertEqual(len(verify(self.root, "preflight", self.ctx)["files"]), len(SPECS["preflight"]))
     def test_tampering_same_length(self):
         self.sealed()
         p = self.root/"plan.json"

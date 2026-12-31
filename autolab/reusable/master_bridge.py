@@ -67,7 +67,11 @@ def verify_graph(path):
         require(set(needs) == expected and len(needs) == len(expected), "Wrong dependencies: " + name)
         if name not in ("preflight", "summary"):
             require(job.get("if") == ROUTE, "Missing real-candidate guard: " + name)
-        require(not any(k in job for k in ("environment", "permissions", "uses", "secrets")), "Unexpected trust boundary: " + name)
+        require(not any(k in job for k in ("environment", "uses", "secrets")), "Unexpected trust boundary: " + name)
+        if name == "summary":
+            require(job.get("permissions") == {"contents": "read", "actions": "read"}, "Unexpected diagnostic permissions")
+        else:
+            require("permissions" not in job, "Unexpected job permissions")
     require(w["jobs"]["preflight"]["if"] == "github.ref == 'refs/heads/autolab/master-4'", "Wrong preflight scope")
     require(w["jobs"]["summary"]["if"] == "always()", "Missing summary")
     matrix = w["jobs"]["android-smoke"]["strategy"]
@@ -125,7 +129,10 @@ def verify_graph(path):
                 require(i+1 < len(steps) and steps[i+1].get("run") == command("verify", k, inputs["path"])
                         and steps[i+1].get("if") == step.get("if"), "Missing consumer integrity check: " + name)
                 edges += 1
-    require(edges == 15 and seals == 8, "Unexpected artifact contract count")
+    require(edges == 16 and seals == 8, "Unexpected artifact contract count")
+    diagnostic = [s for s in w["jobs"]["summary"]["steps"] if s.get("name") == "Diagnose completed jobs and check recovery evidence"]
+    require(len(diagnostic) == 1 and diagnostic[0].get("if") == "always()" and diagnostic[0].get("env") == {"GH_TOKEN": "${{ github.token }}"} and diagnostic[0].get("run") == "python3 autolab/intelligence/recovery.py collect master-summary/recovery.json master-storage/dependency-retry.json", "Missing read-only diagnosis")
+    require("python3 autolab/intelligence/recovery.py verify-retry evidence/upgrade/dependency-retry.json" in raw, "Missing storage retry gate")
     print(json.dumps({"jobs": len(JOBS), "android_matrix": 3, "artifact_download_edges": edges,
                       "sealed_artifact_producers": seals, "production_secrets": False,
                       "real_candidate_required": True}, indent=2))

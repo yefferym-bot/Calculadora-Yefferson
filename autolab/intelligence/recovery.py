@@ -59,6 +59,8 @@ def assess(job, lines, conclusion, scope="bounded_excerpt"):
         r"(?:ValueError|AssertionError|ERROR): (?:Artifact identity mismatch|Artifact file inventory or SHA256 mismatch|Missing or invalid manifest|Candidate source identity mismatch|Recipe identity mismatch|Wrong run scope|Plan or real candidate identity mismatch|Unsafe or hidden artifact path|Artifact symlink rejected|Required evidence missing: .+|Empty required evidence: .+)",x)]
     if explicit and d["severity"] != "critical":
         d.update(category="artifact_integrity_failure",severity="critical",recommendation="block_and_review_provenance")
+    if d["severity"] != "critical" and any(re.fullmatch(r"ValueError: Missing seal: .+", x) for x in clean):
+        d.update(category="workflow_validation_failure",severity="high",recommendation="review_graph_contract")
     matches = []
     if conclusion == "failure" and d["severity"] != "critical":
         for x in added:
@@ -151,4 +153,5 @@ def replay_all(out):
 if __name__=="__main__":
     if sys.argv[1]=="replay":replay_all(sys.argv[2])
     elif sys.argv[1]=="collect":collect(*sys.argv[2:])
+    elif sys.argv[1]=="verify-retry":print(json.dumps(retry_report(read(sys.argv[2]))))
     else:raise ValueError("Unknown command")
