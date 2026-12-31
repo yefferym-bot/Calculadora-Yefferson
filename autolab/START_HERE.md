@@ -49,6 +49,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Seguridad: captura Actions confirma permisos predeterminados lectura y PR automáticos desactivados; todas las acciones permitidas, SHA completo no exigido, retención 90 días. Recomendada aprobación para todos los externos, pendiente confirmación; revisar colaboradores. Ver security_setup.actions_permissions_observation.
 
+- Seguridad: captura confirma repositorio público sin colaboradores invitados. Auditoría visual básica completada; no equivale a aislamiento de secretos. Pendiente diseño de migración y recuperación revisado, sin token todavía ni modificación de secretos. Ver security_setup.collaborator_observation.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
