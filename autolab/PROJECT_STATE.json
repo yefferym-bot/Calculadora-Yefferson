@@ -2395,7 +2395,7 @@
     }
   },
   "release_164": {
-    "status": "approved_production_signing_pending_verified_delivery",
+    "status": "production_signed_verified_delivered_physical_validation_pending",
     "version_code": 164,
     "version_name": "4.16.102",
     "previous_version": 161,
@@ -2422,11 +2422,11 @@
     "risk": "critical",
     "mode": "integral",
     "candidate_test_only": false,
-    "production_signature": false,
+    "production_signature": true,
     "production_approved_user_intent": true,
     "production_gate_exact_evidence_approval_pending": false,
     "production_bridge_blocker": null,
-    "next": "Verify production run 52938275383, original certificate and APK payload before delivery. No next candidate until verified.",
+    "next": "User physical upgrade validation and backup; current approved production code 164. Preserve 161 archive and no changes to independent HTML V5.",
     "expected_certificate_sha256": "4e9e5117da74ce74896871d87a2b679489eb633da158d90711b4d9d057750733",
     "excluded": [
       "Fourier",
@@ -2564,15 +2564,30 @@
       "physical_arm_validated": false
     },
     "production": {
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "run_id": 52938275383,
       "head_commit": "d637bac39de881e8ca30e08c0ea083520c08bc3b",
       "approval_pr": 4,
       "approval_commit": "26aa932ff34722a46dc7478f4a527d940da9c8d4",
       "recipe_blob": "f98d387e0828e1952102ab0ea786a54181afeaa3",
-      "signature_verified": false,
-      "delivered": false
+      "signature_verified": true,
+      "delivered": true,
+      "artifact_id": 18318303822,
+      "artifact_sha256": "4be3e507396bd4488b76836c50b863894e935fd7827586b7aa689b74542e5e26",
+      "apk_sha256": "2f38fa11040d1619903e620c0fc164ba3d6c07df4c83e37386123913f232ae20",
+      "apk_bytes": 17534224,
+      "certificate_sha256": "4e9e5117da74ce74896871d87a2b679489eb633da158d90711b4d9d057750733",
+      "payload_entries_verified": 249,
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a"
+      ],
+      "v1_v2_verified": true,
+      "physical_arm_validated": false,
+      "real_data_upgrade_validated": false,
+      "filename": "TruchApp-164-4.16.102-FIRMADO.apk",
+      "artifact_expires_at": "2027-01-07T09:19:07Z"
     }
   },
   "feeding_html_work": {
