@@ -2684,7 +2684,7 @@
   },
   "workflow_master_proposal": {
     "name": "AutoLab 4.0 (provisional)",
-    "status": "master_recovery_implemented_pending_ci",
+    "status": "master_recovery_ci_verified",
     "user_idea": "one intelligent workflow coordinating multiple workstreams",
     "entrypoint": "autolab-master.yml (proposed)",
     "production_version_unchanged": 164,
@@ -2699,7 +2699,7 @@
       "bounded recovery",
       "verified memory checkpoints"
     ],
-    "next": "Verify stage 4 CI, logs, historical replay and sealed evidence; first real failure recovery remains untested until real candidate.",
+    "next": "Stage 5: design and implement protected policy-based automatic authorization and signing boundary; audit secret placement and preserve production controls; validate without fictitious APKs, no live signing activation until safe.",
     "sources": [
       "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
       "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
@@ -2877,7 +2877,7 @@
       "implemented": false
     },
     "self_recovery_engine": {
-      "status": "integrated_bounded_retry_and_advisory_diagnosis_pending_ci",
+      "status": "implemented_bounded_storage_retry_and_advisory_diagnosis_ci_verified",
       "requested": "learn from historical problems and verified solutions to correct recurring failures automatically",
       "approach": "deterministic curated knowledge base, versioned rules and regression tests; no paid AI or model training required",
       "reuse": {
@@ -2931,7 +2931,7 @@
         "free_form_auto_patch": false,
         "never_sign_on_failure": true
       },
-      "next": "Reuse historical catalog; implement and test rules using logs and metadata, no artificial APK candidates; verify actual recovery on real candidate if failure occurs.",
+      "next": "Expand verified catalog with real failures and regression tests; no autonomous patching. Stage 5 protected signing.",
       "implementation_authorized": true
     },
     "real_candidate_strategy": {
@@ -3257,7 +3257,7 @@
       "next": "Stage 4: integrate historical knowledge and bounded recovery, validate allowed actions/unknown/error classification with logs and metadata only; do not create artificial APKs."
     },
     "master_stage_4": {
-      "status": "correction_2_pending_ci",
+      "status": "implemented_ci_verified_waiting_real_candidate",
       "branch": "autolab/master-4",
       "base_stage_3": "8f9c0a3c72df298d84de906936e00c80d5bdb9dc",
       "commit": "2a7e40c216d1e009f315768442a3a3c4317f39f4",
@@ -3279,8 +3279,57 @@
       "main_unchanged": true,
       "apk_generated": false,
       "artifact_download_edges": 16,
-      "jobs": [],
-      "next": "Verify stage 4 CI, logs, historical replay and sealed evidence; first real failure recovery remains untested until real candidate.",
+      "jobs": [
+        {
+          "id": 164031215845,
+          "name": "Verify real source and coordinator (no APK)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 164031317127,
+          "name": "android-smoke",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164031317373,
+          "name": "summary",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 164031317692,
+          "name": "upgrade-and-storage",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164031317709,
+          "name": "candidate-build",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164031317774,
+          "name": "browser-interactions",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164031318995,
+          "name": "release-gate",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164031319727,
+          "name": "release-rehearsal",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "next": "Stage 5: design and implement protected policy-based automatic authorization and signing boundary; audit secret placement and preserve production controls; validate without fictitious APKs, no live signing activation until safe.",
       "initial_failed_run": {
         "run_id": 52977952052,
         "commit": "2a41940a04b291f9f72de8754af64f0c1a2257a2",
@@ -3300,7 +3349,46 @@
         "cause": "duplicate suffix from first text replacement persisted",
         "corrected_commit": "2a7e40c216d1e009f315768442a3a3c4317f39f4",
         "correction_attempt": 2
-      }
+      },
+      "tests": {
+        "coordinator": 14,
+        "artifacts": 18,
+        "diagnosis": 24,
+        "knowledge": 20,
+        "recovery": 28,
+        "total_passed": 104
+      },
+      "historical_replay_cases": 6,
+      "catalog_records": 10,
+      "ci_success": true,
+      "source_reconstruction_verified": true,
+      "source_sha256": "3dd20486b5a374d2b06178e7a02c5c794158b03c733ff547439a6f39b575fbb9",
+      "jobs_passed": 2,
+      "jobs_skipped": 6,
+      "diagnosis_status": "no_failed_jobs_observed",
+      "storage_recovery_observed": false,
+      "controlled_recovery_verified": true,
+      "actual_integral_lab_executed": false,
+      "artifacts_verified_local": [
+        {
+          "id": 18334839885,
+          "size": 4130,
+          "sha256": "4fad397ccd93f081c7481b62b218de244c1c100dcbc1a5044bcbc928d99f959c",
+          "entries": 9,
+          "crc": "pass",
+          "per_file_hashes": "pass"
+        },
+        {
+          "id": 18333924077,
+          "size": 1577,
+          "sha256": "5cd2d3f59f9658433ad72897f9b071400a554a57f2d8b7a53890aa5515e49a2e",
+          "entries": 3,
+          "crc": "pass",
+          "per_file_hashes": "pass"
+        }
+      ],
+      "dependency_retry_blob": "47f9658eed2a1fa0847235098c2040aecbf5e50c",
+      "limitations": "Curated historical replay and controlled text/metadata tests, no blind diagnosis accuracy measurement; no actual failure or retry in final run; no autonomous patching or learning, no APK, no production authorization. Two syntax corrections performed manually, not by engine."
     }
   }
 }
