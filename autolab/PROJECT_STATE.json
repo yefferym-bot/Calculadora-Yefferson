@@ -3769,6 +3769,25 @@
         "repository_scope_verified": true,
         "scope_evidence": "owner screenshot and live installation/repository listing",
         "owner_changed_repository_selection": true
+      },
+      "environment_persistence_observation": {
+        "date": "2026-12-31",
+        "source": "owner screenshots after reopening settings",
+        "environment": "truchapp-production",
+        "required_reviewers": false,
+        "wait_timer": false,
+        "administrator_bypass": false,
+        "selected_branch_count": 1,
+        "selected_tag_count": 0,
+        "branch_display_translated": "principal",
+        "consistent_with_previously_recorded_main": true,
+        "literal_branch_name_verified_in_current_screenshot": false,
+        "environment_secrets_count": 0,
+        "environment_variables_count": 0,
+        "visual_persistence_confirmed": true,
+        "api_verified": false,
+        "effective_secret_isolation_verified": false,
+        "next": "Confirm external contributor approval in Actions; do not merge PR #5 or migrate secrets without review and explicit authorization."
       }
     }
   }
