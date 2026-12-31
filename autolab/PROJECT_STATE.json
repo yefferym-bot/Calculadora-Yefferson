@@ -2684,7 +2684,7 @@
   },
   "workflow_master_proposal": {
     "name": "AutoLab 4.0 (provisional)",
-    "status": "master_recovery_ci_verified",
+    "status": "master_production_policy_ci_verified_activation_blocked",
     "user_idea": "one intelligent workflow coordinating multiple workstreams",
     "entrypoint": "autolab-master.yml (proposed)",
     "production_version_unchanged": 164,
@@ -2699,14 +2699,14 @@
       "bounded recovery",
       "verified memory checkpoints"
     ],
-    "next": "Stage 5: design and implement protected policy-based automatic authorization and signing boundary; audit secret placement and preserve production controls; validate without fictitious APKs, no live signing activation until safe.",
+    "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production.",
     "sources": [
       "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
       "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
       "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
     ],
     "automatic_delivery": {
-      "status": "user_requested_design_not_enabled",
+      "status": "policy_and_signer_reference_prepared_not_activated",
       "remove_intermediate_human_approval": true,
       "release_policy": "pre-authorized production scope plus trusted provenance and full verified evidence; fail closed",
       "package": "ZIP with final signed APK ready to extract and install; checksum/report and GitHub download reference",
@@ -2716,7 +2716,7 @@
       "experimental_signing_forbidden": true,
       "main_auto_merge_authorized": false,
       "live_signing_policy_changed": false,
-      "implementation_authorized": false,
+      "implementation_authorized": true,
       "physical_validation_pending": true,
       "activation_requirements": [
         "audit trust boundaries and signing secret placement",
@@ -3389,6 +3389,132 @@
       ],
       "dependency_retry_blob": "47f9658eed2a1fa0847235098c2040aecbf5e50c",
       "limitations": "Curated historical replay and controlled text/metadata tests, no blind diagnosis accuracy measurement; no actual failure or retry in final run; no autonomous patching or learning, no APK, no production authorization. Two syntax corrections performed manually, not by engine."
+    },
+    "master_stage_5": {
+      "status": "policy_and_signing_reference_implemented_ci_verified_activation_blocked",
+      "branch": "autolab/master-4",
+      "base_stage_4": "2a7e40c216d1e009f315768442a3a3c4317f39f4",
+      "commit": "879cbbf196d8b23ce7d9996ba1336592a8f87669",
+      "run_id": 52980449137,
+      "workflow_blob": "4c36f7b0c04dd3aafac916da90c43d220479a0d8",
+      "changed_files": 10,
+      "files": {
+        "autolab/production4/policy.json": "c02729ddd7f1bbbfbc9ad0bcbabd7ee3cdbf6d73",
+        "autolab/production4/policy.py": "e297e34c7009f44e8a1322ebca8641093627f9e3",
+        "autolab/production4/authorize.py": "4806c3da1e4929e94734b7ebc21a1008cbef6afa",
+        "autolab/production4/sign.py": "f32b6d65c2f9e3f020a6b804223b68dfd2d03701",
+        "autolab/production4/test_policy.py": "0bd146303a0641923cf78034581bb5dfbf93e9ba",
+        "autolab/production4/README.md": "6ced92a051aedaedb713705279f03abb41444659"
+      },
+      "tests": {
+        "coordinator": 14,
+        "artifacts": 18,
+        "diagnosis": 24,
+        "knowledge": 20,
+        "recovery": 28,
+        "production_policy": 47,
+        "total_passed": 151
+      },
+      "jobs": [
+        {
+          "id": 164038045268,
+          "name": "Verify real source and coordinator (no APK)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 164038143467,
+          "name": "candidate-build",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164038144272,
+          "name": "summary",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 164038144795,
+          "name": "browser-interactions",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164038144871,
+          "name": "android-smoke",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164038145599,
+          "name": "upgrade-and-storage",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164038146275,
+          "name": "release-gate",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164038147499,
+          "name": "release-rehearsal",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "jobs_passed": 2,
+      "jobs_skipped": 6,
+      "ci_success": true,
+      "source_sha256": "3dd20486b5a374d2b06178e7a02c5c794158b03c733ff547439a6f39b575fbb9",
+      "required_full_jobs": 10,
+      "required_full_artifacts": 10,
+      "policy_enabled": false,
+      "live_authorizer": false,
+      "live_signer": false,
+      "apk_generated": false,
+      "production_authorized": false,
+      "main_unchanged": true,
+      "secret_values_accessed": false,
+      "existing_production_workflows_unchanged": true,
+      "audit": {
+        "main_protected": true,
+        "branch_protection_details": "403 integration access unavailable",
+        "environments": "connector endpoint unavailable",
+        "rulesets_observed": [],
+        "secret_scope": "not verified; existing legacy manual build-from-zip.yml and autolab-promote-approved.yml reference same signing secret names; legacy builder runs product build with secrets",
+        "historical_policy_161_preserved": true,
+        "create_file_422": "existing autolab/production/policy.json was not changed; new directory production4 used"
+      },
+      "activation_blockers": [
+        "verify and restrict production environment to main; ensure original signing secrets are not accessible from candidate branch or legacy builder",
+        "freeze and approve reviewed harness commit and authorized submitters",
+        "pin reviewed third-party actions",
+        "durable version reservation/ledger and serialization across signing paths; cumulative baseline advancement",
+        "review and install trusted main production orchestrator; do not enable until first real candidate evidence verified"
+      ],
+      "artifacts_verified_local": [
+        {
+          "id": 18336940505,
+          "size": 5444,
+          "sha256": "40552764a276c4dd2948c302c351988f5502c1b585aac86c7520db2bb1624077",
+          "entries": 11,
+          "crc": "pass",
+          "per_file_hashes": "pass"
+        },
+        {
+          "id": 18336317244,
+          "size": 1579,
+          "sha256": "86adcbbd57f53f9fbb9a3f033ee88ce54d4e7294abd2de7bfa960100903854f2",
+          "entries": 3,
+          "crc": "pass",
+          "per_file_hashes": "pass"
+        }
+      ],
+      "limitations": "47 tests cover metadata, tree, versions, readiness, text archive integrity, trusted context and disabled signer. No end-to-end verifier on a real 4.0 candidate, no APK build, no live signer, no secret/config changes. authorize.py main deliberately rejects until durable reservation; sign.py entrypoint disabled. Production orchestrator not installed. Stage 5 not fully operational or certified. No per-release manual approval intended after one-time secure activation.",
+      "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     }
   }
 }
