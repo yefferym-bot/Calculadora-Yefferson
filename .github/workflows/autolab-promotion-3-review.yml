@@ -1,0 +1,122 @@
+name: AutoLab 3.0 - Promotion bridge policy tests
+on:
+  push:
+    branches: [autolab/promotion-3-review]
+    paths:
+      - 'autolab/promotion/**'
+      - '.github/workflows/autolab-promote-approved.yml'
+      - '.github/workflows/autolab-promotion-3-review.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Exercise legacy and pinned 3.0 gate
+        run: |
+          set -euo pipefail
+          mkdir reports
+          python3 autolab/promotion/selftest.py 2>&1 | tee reports/legacy.txt
+          python3 autolab/promotion/test_bridge3.py 2>&1 | tee reports/bridge3.txt
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: AutoLab-3-promotion-policy
+          path: reports/
+          retention-days: 7
+          if-no-files-found: error
+
+  real-evidence:
+    needs: policy
+    if: github.ref == 'refs/heads/autolab/promotion-3-review' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check pinned run and resolve evidence only if completed
+        id: ready
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir evidence reports
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52890496808" > evidence/run.json
+          python3 - <<'PY'
+          import json,os
+          r=json.load(open('evidence/run.json'))
+          assert r['head_sha']=='b5f43ece60f949ffa268b7567fc722146c57cae7' and r['run_attempt']==1
+          ready=r['status']=='completed' and r['conclusion']=='success'
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:print('ready='+str(ready).lower(),file=f)
+          if not ready:
+              json.dump({'status':'candidate_evidence_not_ready','candidate_status':r['status'],'conclusion':r['conclusion'],'permanent_key_used':False,'production_authorized':False},open('reports/pending.json','w'))
+          PY
+          if [ "$(python3 -c "import json; r=json.load(open('evidence/run.json')); print(r['status']=='completed' and r['conclusion']=='success')")" != True ]; then exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52890496808/jobs?per_page=100" > evidence/jobs.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52890496808/artifacts?per_page=100" > evidence/artifacts.json
+          gh api "repos/$GITHUB_REPOSITORY/git/trees/9571e7cc2dcab164912f6d44011b94e066338035?recursive=1" > evidence/tree.json
+          python3 - <<'PY'
+          import json,os
+          a={x['name']:x['id'] for x in json.load(open('evidence/artifacts.json'))['artifacts']}
+          names={'plan':'AutoLab-3-flow-plan','build':'AutoLab-candidate-build-NO-INSTALAR','gate':'AutoLab-reusable-gate','release':'AutoLab-reusable-ARM-NO-INSTALAR'}
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              for k,n in names.items():print(k+'='+str(a[n]),file=f)
+          PY
+      - uses: actions/download-artifact@v7
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          artifact-ids: ${{ steps.ready.outputs.plan }}
+          run-id: 52890496808
+          github-token: ${{ github.token }}
+          path: evidence/plan
+      - uses: actions/download-artifact@v7
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          artifact-ids: ${{ steps.ready.outputs.build }}
+          run-id: 52890496808
+          github-token: ${{ github.token }}
+          path: evidence/build
+      - uses: actions/download-artifact@v7
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          artifact-ids: ${{ steps.ready.outputs.gate }}
+          run-id: 52890496808
+          github-token: ${{ github.token }}
+          path: evidence/gate
+      - uses: actions/download-artifact@v7
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          artifact-ids: ${{ steps.ready.outputs.release }}
+          run-id: 52890496808
+          github-token: ${{ github.token }}
+          path: evidence/release
+      - uses: actions/setup-java@v5
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        if: steps.ready.outputs.ready == 'true'
+        with:
+          packages: platform-tools
+      - name: Install verifier
+        if: steps.ready.outputs.ready == 'true'
+        run: sdkmanager 'build-tools;35.0.0'
+      - name: Rehearse exact promotion without permanent key
+        if: steps.ready.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 autolab/promotion/rehearse_bridge3.py evidence reports
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: AutoLab-3-promotion-rehearsal
+          path: reports/
+          retention-days: 7
+          if-no-files-found: error
