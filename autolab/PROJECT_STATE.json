@@ -3515,6 +3515,33 @@
       ],
       "limitations": "47 tests cover metadata, tree, versions, readiness, text archive integrity, trusted context and disabled signer. No end-to-end verifier on a real 4.0 candidate, no APK build, no live signer, no secret/config changes. authorize.py main deliberately rejects until durable reservation; sign.py entrypoint disabled. Production orchestrator not installed. Stage 5 not fully operational or certified. No per-release manual approval intended after one-time secure activation.",
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
+    },
+    "security_setup": {
+      "status": "owner_ui_configuration_pending",
+      "environment": "truchapp-production",
+      "branch_rule": "selected branches, Branch main only, no tag rule",
+      "required_reviewers": false,
+      "wait_timer": false,
+      "administrator_bypass": false,
+      "steps": [
+        "Owner creates empty environment and restricts main; verify screenshots without secret values",
+        "Confirm original keystore and credentials are backed up locally; if missing, pause migration; never regenerate signing key or retrieve secrets through logs",
+        "Review and migrate current signing workflows through protected main, coordinate legacy retirement and signed-version ledger before activation",
+        "Owner enters same original secret values directly into environment; verify certificate and access boundaries without exposing values",
+        "Only after verified cutover and rollback readiness remove redundant repository/organization access; no deletion now"
+      ],
+      "secret_names": [
+        "KEYSTORE_BASE64",
+        "KEYSTORE_PASSWORD",
+        "KEY_ALIAS",
+        "KEY_PASSWORD"
+      ],
+      "connector": "operational for repository and CI; admin settings unavailable, no broader token requested",
+      "main_unchanged": true,
+      "settings_changed_by_assistant": false,
+      "secret_values_accessed": false,
+      "stage6_not_started": true,
+      "production_activation": false
     }
   }
 }
