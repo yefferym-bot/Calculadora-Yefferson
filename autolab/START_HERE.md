@@ -57,6 +57,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Seguridad: PR #5 abierto en borrador para prueba pública, dos archivos nuevos; no fusionado. Confirmar reglas de entorno y acceso de Apps/deploy keys antes de autorizar fusión y token puntual. Sin ejecución ni cambios de claves. Ver security_setup.public_probe.pull_request.
 
+- Seguridad: capturas confirman cero deploy keys y única App visible ChatGPT Codex Connector. Falta confirmar persistencia de entorno y permisos de App; PR #5 en borrador, sin fusión ni token. Ver security_setup.access_inventory_observation.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
