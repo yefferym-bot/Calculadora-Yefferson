@@ -39,6 +39,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Seguridad: nueva captura confirma regla main guardada (1 rama, 0 etiquetas) y bypass visualmente desmarcado; confirmar guardado de protección al recargar. Entorno sin secretos. Siguiente: confirmar respaldo privado de clave original antes de migración; firma 4.0 bloqueada.
 
+- Seguridad: propietario declara que solo conserva los secretos de firma en GitHub, sin respaldo local conocido. No borrar/rotar/regenerar. Revisar opción de migración cifrada interna y confirmar alcance/nombres, sin valores. No ejecutada; firma 4.0 bloqueada. Ver security_setup.owner_backup y migration_option.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
