@@ -2695,15 +2695,36 @@
       "parallel tests",
       "risk based feedback only",
       "integral production gate",
-      "protected signing boundary and exact human authorization",
+      "protected signing boundary and policy-based automatic release authorization (proposed)",
       "bounded recovery",
       "verified memory checkpoints"
     ],
-    "next": "Review and approve architecture before isolated prototype; audit existing workflow contracts and signing boundary",
+    "next": "Audit workflow contracts and design automatic gate and signing isolation; prototype only after implementation authorization. Production remains 164 on AutoLab 3.0.",
     "sources": [
       "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
       "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
       "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
-    ]
+    ],
+    "automatic_delivery": {
+      "status": "user_requested_design_not_enabled",
+      "remove_intermediate_human_approval": true,
+      "release_policy": "pre-authorized production scope plus trusted provenance and full verified evidence; fail closed",
+      "package": "ZIP with final signed APK ready to extract and install; checksum/report and GitHub download reference",
+      "sign_exact_tested_release_payload": true,
+      "protected_signing_boundary": true,
+      "production_integral_required": true,
+      "experimental_signing_forbidden": true,
+      "main_auto_merge_authorized": false,
+      "live_signing_policy_changed": false,
+      "implementation_authorized": false,
+      "physical_validation_pending": true,
+      "activation_requirements": [
+        "audit current trust boundaries",
+        "isolated prototype with disposable signing key",
+        "positive and negative policy tests",
+        "verify exact payload and historical signer verification path",
+        "review activation of new production policy"
+      ]
+    }
   }
 }
