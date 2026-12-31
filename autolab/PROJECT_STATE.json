@@ -3729,18 +3729,39 @@
         "installed_github_apps": [
           "ChatGPT Codex Connector (OpenAI)"
         ],
-        "app_permissions_verified": false,
-        "limitations": "Visual inventory only; token grants and detailed app permissions not established. No access changes."
+        "app_permissions_verified": true,
+        "limitations": "Visible permission list verified via owner screenshot; effective secret isolation and account token grants not established."
       },
       "connector_installation_observation": {
         "date": "2026-12-31",
-        "source": "GitHub connector list installations read-only",
+        "source": "GitHub installation metadata and owner screenshot 2026-12-31",
         "repository_selection": "all",
         "permission_map_verified": false,
         "viewer_can_administer_verified": false,
         "secret_values_accessed": false,
         "settings_changed": false,
-        "next": "Review visible detailed app permissions and environment protection; do not modify settings or secrets."
+        "next": "Confirm persisted environment main-only and bypass disabled; check external approval setting. Recommend selected repositories if other repositories not needed.",
+        "visible_permission_map_reviewed": true,
+        "visible_permissions": {
+          "read": [
+            "checks",
+            "commit_statuses",
+            "metadata"
+          ],
+          "write": [
+            "actions",
+            "contents",
+            "issues",
+            "pull_requests",
+            "workflows"
+          ]
+        },
+        "not_listed": [
+          "administration",
+          "secrets",
+          "environments"
+        ],
+        "effective_isolation_verified": false
       }
     }
   }
