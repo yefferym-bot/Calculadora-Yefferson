@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "repository": "yefferym-bot/Calculadora-Yefferson",
+  "repository_id": 1408084116,
+  "branch": "autolab/release-164",
+  "run_id": 52890496808,
+  "commit": "b5f43ece60f949ffa268b7567fc722146c57cae7",
+  "tree_sha": "9571e7cc2dcab164912f6d44011b94e066338035",
+  "version_code": 164,
+  "version_name": "4.16.102",
+  "candidate_sha256": "3dd20486b5a374d2b06178e7a02c5c794158b03c733ff547439a6f39b575fbb9",
+  "recipe_sha256": "34a35c3c41786dff6485a5319b44ff01b441ae34ad1887ac144c62c6de7811ca",
+  "previous_recipe_sha256": "e5a0defb3f9d122dbdf6710ccf03c3dcb7dff6bcb74cfcc2d971bbbfb496d24d",
+  "files": [
+    {
+      "path": ".github/workflows/autolab-3-audit.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b034f985d21a3971fdd55a74b60662169940a4b"
+    },
+    {
+      "path": ".github/workflows/autolab-3-cache.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00e09849fc3d3413ef6d7d48b55e11e4c017107c"
+    },
+    {
+      "path": ".github/workflows/autolab-3-decision.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c1b1b986c46c7d1bdcbe2356fc5ef7d0c155aa1"
+    },
+    {
+      "path": ".github/workflows/autolab-3-diagnosis.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80fee8456c825c9b82343b8a29b4fc309cd0089e"
+    },
+    {
+      "path": ".github/workflows/autolab-3-flow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce371ebc8cd6fb5af3006ba1cb44d988bc9f526b"
+    },
+    {
+      "path": ".github/workflows/autolab-3-knowledge.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fe2d83be038f9b0b7740937739440834d7886e9"
+    },
+    {
+      "path": ".github/workflows/autolab-3-recovery.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a489f8e799e47ea00bb153df874a865f56738244"
+    },
+    {
+      "path": ".github/workflows/autolab-production-delivery.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0d5237572486f405c4f46b1a95df7500737810c"
+    },
+    {
+      "path": ".github/workflows/autolab-promote-approved.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df5421203d7929b973cb7d93ec6994f56a31c989"
+    },
+    {
+      "path": ".github/workflows/autolab-promotion-selftest.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "734faf93f5d2ec9c88156356f51b0c3f2f0099b7"
+    },
+    {
+      "path": ".github/workflows/build-from-zip.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8709822d626143d9596a38231c5904e5869d590"
+    },
+    {
+      "path": ".github/workflows/truchapp-test-lab.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "213bde627b4e990a6408b54617bdbc7478c4e3d9"
+    },
+    {
+      "path": "Calculadora-Yefferson-Proyecto.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2eb31b3dbb357b0b285410e474d3e0b0da845c8a"
+    },
+    {
+      "path": "autolab/flow/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fd15353b740cab7035487abc04d42d2ce55d120"
+    },
+    {
+      "path": "autolab/flow/dependency-429.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fffe3ed757286c6f01ee436305f1c5cf78c353fa"
+    },
+    {
+      "path": "autolab/flow/dependency_retry.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e189cde15d88c485dd82c6badd35ca43263b3001"
+    },
+    {
+      "path": "autolab/flow/evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e92b9b703d828bb2ea6c5cd344246dc592273937"
+    },
+    {
+      "path": "autolab/flow/failure_evidence.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e7917bde73b483dfc1d0e67a29955ff786766077"
+    },
+    {
+      "path": "autolab/flow/fixtures.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e46742565317346f0d0266467bd3b839998b00"
+    },
+    {
+      "path": "autolab/flow/flow.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53c29bc7e6ee8b28da695bad56456c46d381c1af"
+    },
+    {
+      "path": "autolab/flow/harness-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "914105f2d1a1b7d8a1fd196b3ed59a394c175742"
+    },
+    {
+      "path": "autolab/flow/reference-workflow.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4321e294f6f712749c09918ad8bd0d72312f0f25"
+    },
+    {
+      "path": "autolab/flow/request.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8b927dfeb31b7fd821dcad8ba13217cfd457141"
+    },
+    {
+      "path": "autolab/flow/test_dependency.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "593fcd23079e65892d2b05470f15e6a94399523a"
+    },
+    {
+      "path": "autolab/flow/test_flow.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9255f1857eaa6b7f4bbf28674df3fb58f1e3f5c6"
+    },
+    {
+      "path": "autolab/optimization/AUDIT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80f30eb0de2a8671571613eb41b8c465bfb3cc4f"
+    },
+    {
+      "path": "autolab/optimization/CACHE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44cfb4506597495e0bcf64fe5048270f3bce8286"
+    },
+    {
+      "path": "autolab/optimization/DECISION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "151eb0c141b261206a2af3a2073e8faad5fbb94a"
+    },
+    {
+      "path": "autolab/optimization/DIAGNOSIS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0d776bf3bbd2df668d75ee006801218572db9c3"
+    },
+    {
+      "path": "autolab/optimization/KNOWLEDGE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2be058c3d52652e5c879be201a16e139f2641cea"
+    },
+    {
+      "path": "autolab/optimization/RECOVERY.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92fc8b81999d74176e7ef64f3e142e2e13592460"
+    },
+    {
+      "path": "autolab/optimization/audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c344661c5c38dc7e1b916c2dc2eb6ae0ac11ed95"
+    },
+    {
+      "path": "autolab/optimization/baseline-metadata.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4b6f9614bba044c2291b0013909708173f699e2"
+    },
+    {
+      "path": "autolab/optimization/cache_bench.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "626b4d60d5bbedffc2723bcf3cbe82dec47ffa51"
+    },
+    {
+      "path": "autolab/optimization/classifier.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbc80644fd4fed1cf482a7a84312a87902d917ee"
+    },
+    {
+      "path": "autolab/optimization/diagnosis-history.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f0ea66cd5ef21063d8b7d90aa9f88f7a50e6b51"
+    },
+    {
+      "path": "autolab/optimization/diagnosis.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d97e324858cf1113abe8e3d6741bdbf067953a2"
+    },
+    {
+      "path": "autolab/optimization/knowledge.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6962588491303559636d382f893e54461bad9001"
+    },
+    {
+      "path": "autolab/optimization/knowledge.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2646f638b411d0603bf08439c0ba77f692b5c962"
+    },
+    {
+      "path": "autolab/optimization/knowledge_provenance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e50a189f84ebd779c2ce94893a9d04b3e0be0cbb"
+    },
+    {
+      "path": "autolab/optimization/preflight.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5422ec9841df90b1d2ac7f34472cfcf26be5a71a"
+    },
+    {
+      "path": "autolab/optimization/recovery.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56a5fce885e8633d0e7b04ebdf83cab152cf8bb5"
+    },
+    {
+      "path": "autolab/optimization/recovery_demo.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3ba1243de872d53b18ca890f240a502e590278b"
+    },
+    {
+      "path": "autolab/optimization/test_audit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d46f3749e07f232aae22cfa914f0288b958081da"
+    },
+    {
+      "path": "autolab/optimization/test_cache_bench.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c70360221af24654fdbf6e44414a5501ed5b64c7"
+    },
+    {
+      "path": "autolab/optimization/test_decision.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d0574ad0cfcfcdf4f9e95c55e806997da1a1983"
+    },
+    {
+      "path": "autolab/optimization/test_diagnosis.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0edc8cb4f0e9b2994c8d0f5629af6b8994987c4"
+    },
+    {
+      "path": "autolab/optimization/test_knowledge.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28bfff955152f9d0d4b54e56449b522bb285c062"
+    },
+    {
+      "path": "autolab/optimization/test_recovery.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94761bfb9e5e2936a1d119a9581b35b958fde3bc"
+    },
+    {
+      "path": "autolab/production/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d87fa66e0057da5a9994d04096224e916c86449"
+    },
+    {
+      "path": "autolab/production/policy.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b52fbb2a1ce1a4f9b267f31a85db1ea57d796688"
+    },
+    {
+      "path": "autolab/production/preflight.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b2a3907853265cee3a7668017bcccdd97c3d23c"
+    },
+    {
+      "path": "autolab/production/verify_signed.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a254fb3d577208489888f6a69a9c966b652ecec"
+    },
+    {
+      "path": "autolab/promotion/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95933af93440f48dd22dafaf00e2ac2ea2214cbd"
+    },
+    {
+      "path": "autolab/promotion/apply_zip_patch.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e1d5e5c10851dd6e4b2a113ce5177abda41c9e6"
+    },
+    {
+      "path": "autolab/promotion/approval.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc1289f276e69e27b314b93b08402bad27a7138c"
+    },
+    {
+      "path": "autolab/promotion/current.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f4f3dd8ba41210a69606c2a1e5bc7b237bbb5a5"
+    },
+    {
+      "path": "autolab/promotion/recipe.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac641d44e56f2e316cc6818942875200ac471568"
+    },
+    {
+      "path": "autolab/promotion/rehearsal-evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd4925c5648dedf8def7bdc660df33d362a2c2f1"
+    },
+    {
+      "path": "autolab/promotion/rehearse.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffc2d4747fcfee5cd005c8c7e80a940b063eaab2"
+    },
+    {
+      "path": "autolab/promotion/selftest.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecbba42aa4e6b30ef6d163212f1215e662aa6774"
+    },
+    {
+      "path": "autolab/promotion/trusted-tree.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fe85a8f2827f955ea8862adca60aaf811b31a2c"
+    },
+    {
+      "path": "autolab/promotion/verify_signed.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a3b59493029bf58ba531192e1e810033eacfd1a"
+    },
+    {
+      "path": "autolab/release164/prepare.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2e9e353b3f07b5548bfc226d3f56da5cc9f8ecb"
+    },
+    {
+      "path": "autolab/reusable/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75217a5f07c6287ee274eab114054d6c0f381535"
+    },
+    {
+      "path": "autolab/reusable/UpgradeProbe.java",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e1e02b168dfa7d47fce0959881b7d8d46ddf842"
+    },
+    {
+      "path": "autolab/reusable/analyze.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9867cacc5dde2dd243d14ba0fd8d4f6032cd86a"
+    },
+    {
+      "path": "autolab/reusable/apply_zip_patch.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e1d5e5c10851dd6e4b2a113ce5177abda41c9e6"
+    },
+    {
+      "path": "autolab/reusable/assets.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fa0acc6926c00f1a4f0fc4c1f651b1954f0ed9b"
+    },
+    {
+      "path": "autolab/reusable/candidate.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8df0981daa6b876a14c7a38dc50405fca031212e"
+    },
+    {
+      "path": "autolab/reusable/cleanup_selftest.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90380ad793dbeda5c749c1de4984efe2fd98cda5"
+    },
+    {
+      "path": "autolab/reusable/gate_candidate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c086e661d93da0df5ce464c8d9bd5207104feb87"
+    },
+    {
+      "path": "autolab/reusable/patch_perfetto_cleanup.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad4dbde995353e76b80199a2a135d521e282d48b"
+    },
+    {
+      "path": "autolab/reusable/prepare_release.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1851ff0fb96641bac2f80f3a45559da30a5bea69"
+    },
+    {
+      "path": "autolab/reusable/prepare_upgrade.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d88b65c57b8a2ab205da1e4622c4111af6f40be7"
+    },
+    {
+      "path": "autolab/reusable/previous.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f4f3dd8ba41210a69606c2a1e5bc7b237bbb5a5"
+    },
+    {
+      "path": "autolab/reusable/quality_checks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "45b025ac973164a91dcf004ae6fd8b6b2e6d6c3e"
+    },
+    {
+      "path": "autolab/reusable/recipe.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac641d44e56f2e316cc6818942875200ac471568"
+    },
+    {
+      "path": "autolab/reusable/upgrade_test.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9fd8a2439b2ab097b0c0ae62e4905b4111dbafd"
+    },
+    {
+      "path": "autolab/reusable/verify_candidate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76dffa135ea9a3e181c9db99b42c5b8ee2dc20bc"
+    },
+    {
+      "path": "autolab/reusable/verify_release.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c1067dbf275bf51290b4779d4e9639e3ce4d63a"
+    }
+  ]
+}

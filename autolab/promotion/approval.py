@@ -48,8 +48,13 @@ def verify_evidence(evidence,a,cur,old,*,test_only):
     validate_shape(a,c,p)
     require(c['test_only'] is test_only,'Recipe scope mismatch')
     require(hashlib.sha256(cur).hexdigest()==a['recipe_sha256'] and hashlib.sha256(old).hexdigest()==a['previous_recipe_sha256'],'Approval does not match reviewed recipes')
-    verify_tree(read(evidence/'tree.json'),read(ROOT/'trusted-tree.json'),cur,old)
-    validate_runs(a,read(evidence/'run.json'),read(evidence/'jobs.json'),read(evidence/'artifacts.json'))
+    import bridge3
+    if bridge3.matches(a):
+        require(test_only is False,'3.0 bridge does not accept experimental promotion')
+        bridge3.verify(evidence,a,cur,old)
+    else:
+        verify_tree(read(evidence/'tree.json'),read(ROOT/'trusted-tree.json'),cur,old)
+        validate_runs(a,read(evidence/'run.json'),read(evidence/'jobs.json'),read(evidence/'artifacts.json'))
     b=read(evidence/'build/build-report.json');g=read(evidence/'gate/decision.json');r=read(evidence/'release/release-report.json');u=read(evidence/'gate/upgrade-report.json');s=read(evidence/'gate/storage-report.json')
     require(g==read(evidence/'release/decision.json'),'Gate not identical')
     src=Path('Calculadora-Yefferson-Proyecto.zip')

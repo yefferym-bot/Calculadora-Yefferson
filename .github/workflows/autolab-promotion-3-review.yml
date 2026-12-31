@@ -1,0 +1,32 @@
+name: AutoLab 3.0 - Promotion bridge policy tests
+on:
+  push:
+    branches: [autolab/promotion-3-review]
+    paths:
+      - 'autolab/promotion/**'
+      - '.github/workflows/autolab-promote-approved.yml'
+      - '.github/workflows/autolab-promotion-3-review.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  policy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Exercise legacy and pinned 3.0 gate
+        run: |
+          set -euo pipefail
+          mkdir reports
+          python3 autolab/promotion/selftest.py 2>&1 | tee reports/legacy.txt
+          python3 autolab/promotion/test_bridge3.py 2>&1 | tee reports/bridge3.txt
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: AutoLab-3-promotion-policy
+          path: reports/
+          retention-days: 7
+          if-no-files-found: error
