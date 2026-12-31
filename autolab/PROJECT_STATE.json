@@ -2725,6 +2725,156 @@
         "verify exact payload and historical signer verification path",
         "review activation of new production policy"
       ]
+    },
+    "artifact_flow": {
+      "status": "design_only",
+      "scope": "single logical master workflow; protected signing may use isolated trusted job or workflow",
+      "jobs": [
+        {
+          "id": "plan",
+          "needs": [],
+          "inputs": [
+            "authorized change scope",
+            "trusted base identity"
+          ],
+          "outputs": [
+            "plan.json"
+          ]
+        },
+        {
+          "id": "prepare",
+          "needs": [
+            "plan"
+          ],
+          "inputs": [
+            "plan.json",
+            "source baseline and recipe"
+          ],
+          "outputs": [
+            "codigo-fuente.zip",
+            "source manifest"
+          ]
+        },
+        {
+          "id": "build",
+          "needs": [
+            "prepare"
+          ],
+          "inputs": [
+            "verified source ZIP"
+          ],
+          "outputs": [
+            "build.zip",
+            "debug APK",
+            "build manifest"
+          ]
+        },
+        {
+          "id": "lab",
+          "needs": [
+            "build"
+          ],
+          "inputs": [
+            "exact debug APK and manifest"
+          ],
+          "outputs": [
+            "per-job resultados-*.zip",
+            "test reports and performance evidence"
+          ],
+          "parallel": [
+            "Chromium",
+            "API 29",
+            "API 33",
+            "API 35",
+            "storage and migration",
+            "performance"
+          ]
+        },
+        {
+          "id": "release_rehearsal",
+          "needs": [
+            "prepare",
+            "lab"
+          ],
+          "inputs": [
+            "verified source",
+            "lab results"
+          ],
+          "outputs": [
+            "release.zip",
+            "ARM32/64 rehearsal report",
+            "exact signable release payload"
+          ]
+        },
+        {
+          "id": "quality_gate",
+          "needs": [
+            "plan",
+            "prepare",
+            "build",
+            "lab",
+            "release_rehearsal"
+          ],
+          "inputs": [
+            "all expected verified evidence"
+          ],
+          "outputs": [
+            "trusted policy decision bound to exact candidate"
+          ]
+        },
+        {
+          "id": "sign",
+          "needs": [
+            "quality_gate",
+            "release_rehearsal"
+          ],
+          "inputs": [
+            "trusted authorization",
+            "exact tested release payload"
+          ],
+          "outputs": [
+            "APK-FIRMADO.apk",
+            "signature verification"
+          ]
+        },
+        {
+          "id": "package",
+          "needs": [
+            "sign"
+          ],
+          "inputs": [
+            "signed APK and verification"
+          ],
+          "outputs": [
+            "TruchApp-FIRMADO.zip",
+            "SHA256 and report"
+          ]
+        },
+        {
+          "id": "record",
+          "needs": [
+            "package"
+          ],
+          "inputs": [
+            "verified delivery and execution result"
+          ],
+          "outputs": [
+            "download reference and memory checkpoint"
+          ]
+        }
+      ],
+      "artifact_contract": [
+        "unique artifact names",
+        "repository/run/attempt/commit/source and APK identity",
+        "SHA256 and size/CRC as applicable",
+        "required reports checked independently",
+        "no stale, missing or unexpected evidence",
+        "no trust in candidate-produced approval alone"
+      ],
+      "failure": "always collect diagnostics where safe; no signature or package upon failed/missing evidence; bounded recovery and fresh cycle for changed candidate; no bypass of integral gate",
+      "memory": "verified checkpoints throughout active session plus proposed automatic CI evidence registration",
+      "download": "GitHub artifact retention applies; delivery persistence policy to design",
+      "implemented": false
     }
   }
 }
