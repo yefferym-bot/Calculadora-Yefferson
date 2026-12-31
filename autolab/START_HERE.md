@@ -25,7 +25,7 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Preflight maestro 4.0 aprobado en CI: run 52974339907, 14/14 unitarias y reconstrucción exacta de fuente 164 confirmadas en logs; awaiting_real_candidate, sin APK ni firma. Artefacto 18334186126 descargado y comprobado independientemente: SHA256 y CRC correctos, plan.json/tests.txt, 14/14. Siguiente: integración build/lab y artefactos.
 
-- Etapa 2 AutoLab 4.0: jobs integrales incorporados, commit 83707ce0d816f47a45b2fc332320cd38e7771bb3, run 52975371338; CI de estructura/preflight pendiente de cierre, sin APK nuevo. Ver master_stage_2 en PROJECT_STATE.json.
+- Etapa 2 AutoLab 4.0: jobs integrales incorporados, commit 83707ce0d816f47a45b2fc332320cd38e7771bb3, run 52975371338; CI estructural aprobado: 14/14, dos jobs exitosos, seis omitidos, dos artefactos verificados SHA256/CRC localmente. Sin APK nuevo; laboratorio integral pendiente de candidato real. Ver master_stage_2 en PROJECT_STATE.json.
 
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
