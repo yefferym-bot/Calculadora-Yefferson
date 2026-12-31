@@ -3735,12 +3735,12 @@
       "connector_installation_observation": {
         "date": "2026-12-31",
         "source": "GitHub installation metadata and owner screenshot 2026-12-31",
-        "repository_selection": "all",
+        "repository_selection": "selected",
         "permission_map_verified": false,
         "viewer_can_administer_verified": false,
         "secret_values_accessed": false,
-        "settings_changed": false,
-        "next": "Confirm persisted environment main-only and bypass disabled; check external approval setting. Recommend selected repositories if other repositories not needed.",
+        "settings_changed": true,
+        "next": "Verify persisted truchapp-production main-only branch restriction and bypass disabled; confirm approval for external contributors.",
         "visible_permission_map_reviewed": true,
         "visible_permissions": {
           "read": [
@@ -3761,7 +3761,14 @@
           "secrets",
           "environments"
         ],
-        "effective_isolation_verified": false
+        "effective_isolation_verified": false,
+        "previous_repository_selection": "all",
+        "selected_repositories": [
+          "yefferym-bot/Calculadora-Yefferson"
+        ],
+        "repository_scope_verified": true,
+        "scope_evidence": "owner screenshot and live installation/repository listing",
+        "owner_changed_repository_selection": true
       }
     }
   }
