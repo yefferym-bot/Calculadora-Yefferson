@@ -3517,7 +3517,7 @@
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     },
     "security_setup": {
-      "status": "collaborator_inventory_reviewed_migration_design_pending",
+      "status": "cutover_plan_documented_not_implemented_or_executed",
       "environment": "truchapp-production",
       "branch_rule": "selected branches, Branch main only, no tag rule",
       "required_reviewers": false,
@@ -3552,7 +3552,7 @@
         "environment_variables_count": 0,
         "verification": "user screenshot; bypass checkbox visibly unchecked, persistence to be confirmed by saving/reloading; no independent admin API verification"
       },
-      "next": "Finish one-time migration/recovery design with owner authorization, review trusted signing workflows and temporary authorization scope before any secret transfer. Confirm external contributor approval setting persisted and environment rules remain intact. No secret values or token in chat, no deletion/rotation, no activation; stage6 not started.",
+      "next": "Prepare and review executable one-time migration and nonsecret probe, after owner confirms environment persistence and installed Apps/deploy keys access; owner authorizes protected main PR and temporary credential only after review. No production activation or deletion. Stage6 not started.",
       "owner_backup": {
         "local_original_key_and_passwords_available": false,
         "only_known_copy": "existing GitHub Actions secrets, user reported",
@@ -3635,6 +3635,56 @@
         "invited_collaborators": 0,
         "direct_collaborator_access": "none shown",
         "limitations": "Does not verify installed GitHub Apps, deploy keys, authorized tokens, account security, or prior access. Repository secrets are not yet isolated."
+      },
+      "cutover_plan": {
+        "path": "autolab/SECURITY_CUTOVER_4.md",
+        "commit": "4a9f8a80d332555cc73ac374906c214f601e415d",
+        "blob": "d2c33d069d1df1dd31d868108950b7563376a280",
+        "main_workflows_reviewed": 6,
+        "signing_routes": [
+          {
+            "path": ".github/workflows/autolab-production-delivery.yml",
+            "blob": "a0d5237572486f405c4f46b1a95df7500737810c",
+            "historical": true,
+            "workflow_edit_may_trigger": true
+          },
+          {
+            "path": ".github/workflows/autolab-promote-approved.yml",
+            "blob": "619641e418e3fbd02346acdb4d6672a4505542aa",
+            "current": true
+          },
+          {
+            "path": ".github/workflows/build-from-zip.yml",
+            "blob": "c8709822d626143d9596a38231c5904e5869d590",
+            "manual": true,
+            "no_job_branch_guard": true
+          }
+        ],
+        "destination_names": [
+          "PROD_KEYSTORE_BASE64",
+          "PROD_KEYSTORE_PASSWORD",
+          "PROD_KEY_ALIAS",
+          "PROD_KEY_PASSWORD"
+        ],
+        "reason": "distinct names prevent repository fallback when checking environment copies",
+        "plan_only": true,
+        "token_created": false,
+        "secret_transfer": false,
+        "secret_values_accessed": false,
+        "originals_deleted": false,
+        "production_activation": false,
+        "preconditions": [
+          "confirm environment and external approval persisted, installed Apps/deploy keys access",
+          "review manual main-only migration and demonstrate nonsecret probe before real transfer",
+          "verify access to private key and historical certificate from destination-only names",
+          "adapt or retire all signing routes without triggering historical signing",
+          "durable version ledger, secure recoverable backup before removing origin, verify isolation"
+        ],
+        "sources": [
+          "https://docs.github.com/en/rest/actions/secrets",
+          "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets",
+          "https://docs.github.com/en/actions/reference/security/secure-use"
+        ]
       }
     }
   }
