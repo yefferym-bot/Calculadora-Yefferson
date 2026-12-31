@@ -3517,7 +3517,7 @@
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     },
     "security_setup": {
-      "status": "environment_created_rules_pending_user_screenshot",
+      "status": "main_rule_saved_owner_screenshot_backup_confirmation_pending",
       "environment": "truchapp-production",
       "branch_rule": "selected branches, Branch main only, no tag rule",
       "required_reviewers": false,
@@ -3546,12 +3546,13 @@
         "environment_created": true,
         "required_reviewers": false,
         "wait_timer": false,
-        "administrator_bypass": true,
-        "branch_restrictions": "none",
+        "administrator_bypass": false,
+        "branch_restrictions": "selected branches and tags; one branch main, zero tags; GitHub success banner confirms main saved",
         "environment_secrets_count": 0,
         "environment_variables_count": 0,
-        "verification": "user screenshot only; saved restrictive settings not yet confirmed"
-      }
+        "verification": "user screenshot; bypass checkbox visibly unchecked, persistence to be confirmed by saving/reloading; no independent admin API verification"
+      },
+      "next": "Confirm user retains original keystore and signing credentials privately; do not add, delete or rotate existing secrets yet. Confirm bypass setting persisted. Adapt signing routes via protected main and plan safe migration."
     }
   }
 }
