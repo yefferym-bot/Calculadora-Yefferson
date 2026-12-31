@@ -2684,7 +2684,7 @@
   },
   "workflow_master_proposal": {
     "name": "AutoLab 4.0 (provisional)",
-    "status": "master_preflight_ci_passed_infrastructure_only",
+    "status": "master_integral_jobs_implemented_pending_ci",
     "user_idea": "one intelligent workflow coordinating multiple workstreams",
     "entrypoint": "autolab-master.yml (proposed)",
     "production_version_unchanged": 164,
@@ -2699,7 +2699,7 @@
       "bounded recovery",
       "verified memory checkpoints"
     ],
-    "next": "Integrate reusable build and laboratory jobs on master branch, with exact artifact identity; then recovery, automatic authorization and signing isolation, packaging and record. No artificial APKs.",
+    "next": "Verify CI and logs, ensure no candidate jobs executed; then extend artifact contract.",
     "sources": [
       "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
       "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
@@ -3053,6 +3053,92 @@
       "artifact_digest_api": "sha256:ab55a4aaaa5feeb4a041565a6eed917f8464b38283c938b8c2f285f659c911c3",
       "artifact_downloaded": true,
       "artifact_validation_scope": "Downloaded ZIP independently verified in local container: 818 bytes, SHA256 equals API, CRC pass, exactly plan.json and tests.txt; 14/14 and exact production 164 source digest; no APK, no production authority."
+    },
+    "master_stage_2": {
+      "status": "implemented_ci_validation_pending",
+      "branch": "autolab/master-4",
+      "commit": "83707ce0d816f47a45b2fc332320cd38e7771bb3",
+      "base_stage_1": "ae20977a68cf1b5b8d907a57925e9350fc741852",
+      "run_id": 52975371338,
+      "workflow_blob": "4f39de53ca0f2e658f38d16604dfe53557eff7e7",
+      "workflow_lines": 533,
+      "changed_files": 17,
+      "integrated_job_ids": [
+        "preflight",
+        "candidate-build",
+        "android-smoke",
+        "browser-interactions",
+        "upgrade-and-storage",
+        "release-gate",
+        "release-rehearsal",
+        "summary"
+      ],
+      "android_apis": [
+        29,
+        33,
+        35
+      ],
+      "artifact_download_edges": 14,
+      "source_reference": "b5f43ece60f949ffa268b7567fc722146c57cae7",
+      "reused_modules": 15,
+      "bridge_blob": "0611d858ddb02041da2d28b5a2618b7b5f0fb49e",
+      "jobs": [
+        {
+          "name": "Verify real source and coordinator (no APK)",
+          "id": 164021185845,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "candidate-build",
+          "id": 164021268786,
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "summary",
+          "id": 164021269733,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "upgrade-and-storage",
+          "id": 164021270224,
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "browser-interactions",
+          "id": 164021270741,
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "android-smoke",
+          "id": 164021270931,
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "release-rehearsal",
+          "id": 164021271995,
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "release-gate",
+          "id": 164021272460,
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "main_unchanged": true,
+      "real_candidate_created": false,
+      "apk_generated": false,
+      "production_authorized": false,
+      "signing_enabled": false,
+      "validation_scope": "Static graph, unit tests and real source preflight only; integral jobs wait for approved real candidate",
+      "next": "Verify CI and logs, ensure no candidate jobs executed; then extend artifact contract."
     }
   }
 }
