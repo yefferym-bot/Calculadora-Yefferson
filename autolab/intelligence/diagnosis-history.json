@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "source": "Selected actual GitHub Actions log excerpts, not complete logs",
+  "cases": [
+    {
+      "id": "provider_death",
+      "run_id": 52646166956,
+      "job_id": 162921003504,
+      "conclusion": "failure",
+      "controlled_fixture": false,
+      "expected_category": "external_provider_death",
+      "lines": [
+        "\"error\": \"12-30 00:35:05.452   487   699 I ActivityManager: Killing 6121:com.yefferson.calculadora/u0a174 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)\","
+      ]
+    },
+    {
+      "id": "artifact_name",
+      "run_id": 52647304376,
+      "job_id": 162930714588,
+      "conclusion": "failure",
+      "controlled_fixture": false,
+      "expected_category": "artifact_missing",
+      "lines": [
+        "##[error]Unable to download artifact(s): Artifact not found for name: AutoLab-release-rehearsal-gate"
+      ]
+    },
+    {
+      "id": "signer_check",
+      "run_id": 52737907722,
+      "job_id": 163223622395,
+      "conclusion": "failure",
+      "controlled_fixture": false,
+      "expected_category": "signature_validation_failure",
+      "lines": [
+        "ValueError: Invalid final signer"
+      ]
+    },
+    {
+      "id": "matrix_duplicate",
+      "run_id": 52743193862,
+      "job_id": 163241310316,
+      "conclusion": "failure",
+      "controlled_fixture": false,
+      "expected_category": "workflow_validation_failure",
+      "lines": [
+        "ValueError: Duplicate download: android-smoke AutoLab-candidate-build-NO-INSTALAR"
+      ]
+    },
+    {
+      "id": "risk_regression",
+      "run_id": 52743255306,
+      "job_id": 163241516648,
+      "conclusion": "failure",
+      "controlled_fixture": false,
+      "expected_category": "risk_classification_failure",
+      "lines": [
+        "AssertionError: 'low' != 'critical'"
+      ]
+    },
+    {
+      "id": "controlled_android",
+      "run_id": 52745897350,
+      "job_id": 163251731973,
+      "conclusion": "failure",
+      "controlled_fixture": true,
+      "expected_category": "controlled_failure",
+      "lines": [
+        "CONTROLLED_ANDROID_RECOVERY: intentional failure before emulator, experimental feedback only",
+        "##[error]Process completed with exit code 17."
+      ]
+    }
+  ]
+}
