@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "candidate_run": 52890496808,
+  "candidate_commit": "b5f43ece60f949ffa268b7567fc722146c57cae7",
+  "artifacts": {
+    "build": 18299361040,
+    "gate": 18299004907,
+    "release": 18300561311
+  },
+  "candidate_sha256": "3dd20486b5a374d2b06178e7a02c5c794158b03c733ff547439a6f39b575fbb9",
+  "recipe_sha256": "34a35c3c41786dff6485a5319b44ff01b441ae34ad1887ac144c62c6de7811ca",
+  "previous_recipe_sha256": "e5a0defb3f9d122dbdf6710ccf03c3dcb7dff6bcb74cfcc2d971bbbfb496d24d",
+  "version_code": 164,
+  "version_name": "4.16.102",
+  "apk_sha256": "fa86d66d58296a35a77b7d1ccc09d9cfe5d1948e8c566d3c8c6c6dba0e134d53"
+}
