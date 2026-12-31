@@ -1,0 +1,67 @@
+name: AutoLab 4 - Public environment transport probe
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type PROBE to transfer only a public test string'
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: autolab4-environment-public-probe
+  cancel-in-progress: false
+jobs:
+  write-public-probe:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && github.repository == 'yefferym-bot/Calculadora-Yefferson' && github.repository_id == '1408084116' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && inputs.confirm == 'PROBE'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: truchapp-production
+    steps:
+      - name: Check environment and create only public probe
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.AUTOLAB4_PROBE_ADMIN }}
+          GH_HOST: github.com
+          GH_PROMPT_DISABLED: '1'
+          GH_NO_UPDATE_NOTIFIER: '1'
+          GH_DEBUG: ''
+        run: |
+          set -euo pipefail
+          set +x
+          test "$GITHUB_REPOSITORY" = 'yefferym-bot/Calculadora-Yefferson'
+          test "$GITHUB_REF" = 'refs/heads/main'
+          test "$GITHUB_REF_PROTECTED" = 'true'
+          test "$GITHUB_EVENT_NAME" = 'workflow_dispatch'
+          test "$GITHUB_RUN_ATTEMPT" = '1'
+          test -n "$GH_TOKEN"
+          endpoint='repos/yefferym-bot/Calculadora-Yefferson/environments/truchapp-production'
+          env_meta=$(gh api "$endpoint")
+          printf '%s' "$env_meta" | jq -e '.name == "truchapp-production" and .deployment_branch_policy.custom_branch_policies == true and .deployment_branch_policy.protected_branches == false' >/dev/null
+          rules=$(gh api "$endpoint/deployment-branch-policies?per_page=100")
+          printf '%s' "$rules" | jq -e '.total_count == 1 and (.branch_policies | length) == 1 and .branch_policies[0].name == "main" and .branch_policies[0].type == "branch"' >/dev/null
+          before=$(gh api "$endpoint/secrets?per_page=100")
+          printf '%s' "$before" | jq -e '.total_count == 1 and (.secrets | length) == 1 and .secrets[0].name == "AUTOLAB4_PROBE_ADMIN"' >/dev/null
+          printf '%s' 'AUTOLAB4_PUBLIC_TRANSPORT_PROBE_V1' | gh secret set AUTOLAB4_ENV_PROBE_20261231 --repo yefferym-bot/Calculadora-Yefferson --env truchapp-production >/dev/null
+          after=$(gh api "$endpoint/secrets?per_page=100")
+          printf '%s' "$after" | jq -e '.total_count == 2 and (.secrets | length) == 2 and ([.secrets[].name] | sort) == ["AUTOLAB4_ENV_PROBE_20261231","AUTOLAB4_PROBE_ADMIN"]' >/dev/null
+          echo 'Public probe creation metadata verified; no signing credentials used.'
+  verify-public-probe:
+    needs: write-public-probe
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && github.repository == 'yefferym-bot/Calculadora-Yefferson' && github.repository_id == '1408084116' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && inputs.confirm == 'PROBE'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: truchapp-production
+    steps:
+      - name: Verify the public value in a new protected job
+        shell: bash
+        env:
+          PUBLIC_PROBE: ${{ secrets.AUTOLAB4_ENV_PROBE_20261231 }}
+        run: |
+          set -euo pipefail
+          set +x
+          test "$GITHUB_REPOSITORY" = 'yefferym-bot/Calculadora-Yefferson'
+          test "$GITHUB_REF" = 'refs/heads/main'
+          test "$GITHUB_REF_PROTECTED" = 'true'
+          test "$GITHUB_RUN_ATTEMPT" = '1'
+          test "$PUBLIC_PROBE" = 'AUTOLAB4_PUBLIC_TRANSPORT_PROBE_V1'
+          echo 'Public probe verified in a separate job. Production signing remains disabled.'
