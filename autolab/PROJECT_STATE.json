@@ -464,20 +464,19 @@
     }
   },
   "latest_observed_ci": {
-    "run_id": 52588442247,
-    "run_number": 10,
-    "status": "failure",
-    "jobs_passed": 4,
-    "jobs_total": 5,
-    "failed_api": 29,
-    "issue": "LAB-165-API29-CLEANUP"
+    "run_id": 52938275383,
+    "status": "success",
+    "jobs_passed": 2,
+    "jobs_total": 2,
+    "scope": "latest_verified_production_release_164",
+    "failed_api": null,
+    "issue": null
   },
   "pending": [
-    "first_real_authorized_candidate_with_reusable_promotion",
+    "generalize_verified_164_promotion_for_next_authorized_candidate",
     "physical_ARM_multidevice_data_and_release_validation",
     "LAB-165-JANK-DIAGNOSTIC",
     "persist_cleanup_fix_when_authorized",
-    "optional_fresh_chat_recovery_test",
     "direct_large_zip_upload_not_verified_use_incremental_for_supported_changes"
   ],
   "limits": {
@@ -803,17 +802,21 @@
     },
     "documentation": "autolab/PRODUCTION_BRIDGE.md"
   },
-  "current_main_commit": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
+  "current_main_commit": "d637bac39de881e8ca30e08c0ea083520c08bc3b",
   "latest_production_delivery": {
-    "run_id": 52644674909,
-    "artifact_id": 18196981063,
-    "version_code": 161,
-    "version_name": "4.16.99",
-    "apk_sha256": "48c96a7f9e9412e95aaf978e6ba441947e2198f104f1ef2bd8ea27cd8dc8fb8e",
-    "scope": "signed_delivery_verified_user_reported_successful_installation_partial_physical_check",
-    "user_reported_install_success": true,
-    "user_reported_lot_screen_accessible": true,
-    "full_physical_validation": false
+    "run_id": 52938275383,
+    "artifact_id": 18318303822,
+    "version_code": 164,
+    "version_name": "4.16.102",
+    "apk_sha256": "2f38fa11040d1619903e620c0fc164ba3d6c07df4c83e37386123913f232ae20",
+    "scope": "signed_delivery_verified_physical_validation_pending",
+    "user_reported_install_success": null,
+    "user_reported_lot_screen_accessible": null,
+    "full_physical_validation": false,
+    "signature_verified": true,
+    "source_sha256": "3dd20486b5a374d2b06178e7a02c5c794158b03c733ff547439a6f39b575fbb9",
+    "main_commit": "d637bac39de881e8ca30e08c0ea083520c08bc3b",
+    "artifact_expires_at": "2027-01-07T09:19:07Z"
   },
   "reusable_pipeline": {
     "version": "2.1",
@@ -2612,6 +2615,71 @@
       }
     ],
     "files_archived_in_repo": false,
-    "notes": "V1 extracted from 161, V2 Fourier 72 simulated hourly records configurable 13.5C not universal optimum, V3 move efficiency from summary to feeding no duplication, V4 stronger text/borders and standalone allocation popup. Only contrast approved for 164; retain V4 sample separate."
+    "notes": "V1 extracted from 161, V2 Fourier 72 simulated hourly records configurable 13.5C not universal optimum, V3 move efficiency from summary to feeding no duplication, V4 stronger text/borders and standalone allocation popup. Only contrast approved for 164; retain V4 sample separate.",
+    "latest_history_reference": "V5 (mentioned, separate from APK, bytes and SHA256 not archived in repository)"
+  },
+  "historical_production_delivery_161": {
+    "run_id": 52644674909,
+    "artifact_id": 18196981063,
+    "version_code": 161,
+    "version_name": "4.16.99",
+    "apk_sha256": "48c96a7f9e9412e95aaf978e6ba441947e2198f104f1ef2bd8ea27cd8dc8fb8e",
+    "scope": "signed_delivery_verified_user_reported_successful_installation_partial_physical_check",
+    "user_reported_install_success": true,
+    "user_reported_lot_screen_accessible": true,
+    "full_physical_validation": false
+  },
+  "historical_latest_observed_ci_run10": {
+    "run_id": 52588442247,
+    "run_number": 10,
+    "status": "failure",
+    "jobs_passed": 4,
+    "jobs_total": 5,
+    "failed_api": 29,
+    "issue": "LAB-165-API29-CLEANUP"
+  },
+  "previous_main_commit_before_164": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
+  "current_production": {
+    "version_code": 164,
+    "version_name": "4.16.102",
+    "main_commit": "d637bac39de881e8ca30e08c0ea083520c08bc3b",
+    "source_sha256": "3dd20486b5a374d2b06178e7a02c5c794158b03c733ff547439a6f39b575fbb9",
+    "source_entries": 418,
+    "recipe_sha256": "34a35c3c41786dff6485a5319b44ff01b441ae34ad1887ac144c62c6de7811ca",
+    "apk_sha256": "2f38fa11040d1619903e620c0fc164ba3d6c07df4c83e37386123913f232ae20",
+    "production_run_id": 52938275383,
+    "integral_lab_run_id": 52890496808,
+    "integral_lab_jobs_passed": 10,
+    "signature_verified": true,
+    "physical_validation": "pending",
+    "source_strategy": "reconstruct from immutable baseline 161 using exact approved recipe 164"
+  },
+  "current_autolab": {
+    "version": "3.0",
+    "experimental_stages_completed": 8,
+    "experimental_stages_total": 8,
+    "release_164_integral_verified": true,
+    "release_164_production_bridge_verified": true,
+    "scope": "release_164_specific_production_bridge; full generic integration and speedup not certified"
+  },
+  "memory_checkpoint_policy": {
+    "required": true,
+    "scope": "each active project interaction and verified milestone; save before advancing or delivering",
+    "triggers": [
+      "verified_progress",
+      "approved_design",
+      "ci_started",
+      "blocker",
+      "stage_completed",
+      "delivery"
+    ],
+    "branch": "autolab/project-memory",
+    "readback_required": true,
+    "state_updated_last": true,
+    "report_commit_or_failure": true,
+    "background_saving": false,
+    "public_repository_privacy_required": true,
+    "history_preserved": true,
+    "fresh_chat_recovery": "verified entrypoint and state read, main and CI cross-check 2026-12-31; additional optional full recovery checks remain possible"
   }
 }
