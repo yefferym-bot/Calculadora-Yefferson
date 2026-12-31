@@ -2699,7 +2699,7 @@
       "bounded recovery",
       "verified memory checkpoints"
     ],
-    "next": "Integrate reusable build and laboratory jobs on master branch, with exact artifact identity. No artificial APKs. Verify artifact archive independently if needed.",
+    "next": "Integrate reusable build and laboratory jobs on master branch, with exact artifact identity; then recovery, automatic authorization and signing isolation, packaging and record. No artificial APKs.",
     "sources": [
       "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
       "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
@@ -3036,7 +3036,7 @@
         }
       ],
       "ci_observed_success": true,
-      "artifact_verified": false,
+      "artifact_verified": true,
       "planned_unit_tests": 14,
       "source_reconstruction_target": "real 164 exact source and recipe",
       "candidate_created": false,
@@ -3044,7 +3044,7 @@
       "signing_enabled": false,
       "production_authorized": false,
       "scope": "first preflight only; no build, lab, signing, recovery or delivery integration yet",
-      "next": "Integrate reusable build and laboratory jobs on master branch, with exact artifact identity. No artificial APKs. Verify artifact archive independently if needed.",
+      "next": "Integrate reusable build and laboratory jobs on master branch, with exact artifact identity; then recovery, automatic authorization and signing isolation, packaging and record. No artificial APKs.",
       "unit_tests_passed": 14,
       "source_reconstruction_verified_in_ci": true,
       "verified_source_sha256": "3dd20486b5a374d2b06178e7a02c5c794158b03c733ff547439a6f39b575fbb9",
@@ -3052,7 +3052,7 @@
       "artifact_id": 18334186126,
       "artifact_digest_api": "sha256:ab55a4aaaa5feeb4a041565a6eed917f8464b38283c938b8c2f285f659c911c3",
       "artifact_downloaded": true,
-      "artifact_validation_scope": "CI logs and API metadata verified; independent local ZIP digest/CRC and contents not verified"
+      "artifact_validation_scope": "Downloaded ZIP independently verified in local container: 818 bytes, SHA256 equals API, CRC pass, exactly plan.json and tests.txt; 14/14 and exact production 164 source digest; no APK, no production authority."
     }
   }
 }
