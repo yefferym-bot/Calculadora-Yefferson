@@ -133,6 +133,8 @@ def verify_graph(path):
     diagnostic = [s for s in w["jobs"]["summary"]["steps"] if s.get("name") == "Diagnose completed jobs and check recovery evidence"]
     require(len(diagnostic) == 1 and diagnostic[0].get("if") == "always()" and diagnostic[0].get("env") == {"GH_TOKEN": "${{ github.token }}"} and diagnostic[0].get("run") == "python3 autolab/intelligence/recovery.py collect master-summary/recovery.json master-storage/dependency-retry.json", "Missing read-only diagnosis")
     require("python3 autolab/intelligence/recovery.py verify-retry evidence/upgrade/dependency-retry.json" in raw, "Missing storage retry gate")
+    require("python3 autolab/production4/test_policy.py" in raw and "python3 autolab/production4/policy.py autolab/production4/policy.json master-results/production-policy.json" in raw, "Missing disabled production policy verification")
+    require("autolab/production4/authorize.py" not in raw and "autolab/production4/sign.py" not in raw, "Development must never invoke production verifier or signer")
     print(json.dumps({"jobs": len(JOBS), "android_matrix": 3, "artifact_download_edges": edges,
                       "sealed_artifact_producers": seals, "production_secrets": False,
                       "real_candidate_required": True}, indent=2))
