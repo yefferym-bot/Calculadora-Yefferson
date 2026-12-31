@@ -17,6 +17,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Diagrama consolidado AutoLab 4.0: cada job intercambia artefactos verificados (plan, ZIP fuente, build, resultados de pruebas, Release ensayado, decisión confiable, APK firmado, ZIP de entrega). Ver workflow_master_proposal.artifact_flow en PROJECT_STATE.json y CHANGELOG.md. Sigue siendo propuesta, no activada.
 
+- Nueva propuesta AutoLab 4.0: motor de conocimiento y autocorrección basado en errores/soluciones históricas verificadas, recuperación acotada y pruebas; casos desconocidos bloquean y requieren diagnóstico. Ver workflow_master_proposal.self_recovery_engine. No implementado.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
