@@ -3517,7 +3517,7 @@
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     },
     "security_setup": {
-      "status": "owner_reports_no_local_key_backup_migration_planning_required",
+      "status": "four_repository_secret_names_confirmed_owner_screenshot_migration_pending",
       "environment": "truchapp-production",
       "branch_rule": "selected branches, Branch main only, no tag rule",
       "required_reviewers": false,
@@ -3552,7 +3552,7 @@
         "environment_variables_count": 0,
         "verification": "user screenshot; bypass checkbox visibly unchecked, persistence to be confirmed by saving/reloading; no independent admin API verification"
       },
-      "next": "Owner verify saved environment rules and list existing Actions secret names and scope only; then design/review safe migration without disclosing values. Do not delete, rotate or regenerate secrets, or activate production. Stage 6 not started.",
+      "next": "Owner inspect protected main branch rules via Settings > Branches, without changing them; verify trusted write/merge boundary before proposing a one-time migration. No secrets or token requested yet, no migration executed. Preserve current secrets and production.",
       "owner_backup": {
         "local_original_key_and_passwords_available": false,
         "only_known_copy": "existing GitHub Actions secrets, user reported",
@@ -3571,7 +3571,25 @@
           "migration permission and trusted execution review",
           "protected environment persistence and legacy signer migration",
           "durable version ledger before automatic production activation"
-        ]
+        ],
+        "permission_review": {
+          "endpoint": "GitHub REST Create or update an environment secret",
+          "fine_grained_permission": "Environments: write (specific repository only)",
+          "limitation": "permission is administrative for environments; use only temporary owner-controlled authorization after review; do not request token in chat or create before workflow review",
+          "source": "https://docs.github.com/en/rest/actions/secrets"
+        }
+      },
+      "secret_inventory": {
+        "source_scope": "repository Actions secrets",
+        "names": [
+          "KEY_ALIAS",
+          "KEY_PASSWORD",
+          "KEYSTORE_BASE64",
+          "KEYSTORE_PASSWORD"
+        ],
+        "destination_environment": "truchapp-production",
+        "destination_secret_count": 0,
+        "verification": "owner screenshot; names and scope only, not values or usability"
       }
     }
   }
