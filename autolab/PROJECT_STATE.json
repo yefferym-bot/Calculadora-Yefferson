@@ -2395,7 +2395,7 @@
     }
   },
   "release_164": {
-    "status": "integral_passed_real_bridge_rehearsal_running_not_signed",
+    "status": "approved_production_signing_pending_verified_delivery",
     "version_code": 164,
     "version_name": "4.16.102",
     "previous_version": 161,
@@ -2424,9 +2424,9 @@
     "candidate_test_only": false,
     "production_signature": false,
     "production_approved_user_intent": true,
-    "production_gate_exact_evidence_approval_pending": true,
-    "production_bridge_blocker": "Existing protected-main promotion validates only trusted AutoLab 2.1 next-candidate tree/run; AutoLab 3.0 evidence not accepted until separately reviewed bridge or exact same recipe validated by trusted pipeline. Never bypass.",
-    "next": "verify real bridge rehearsal 52937367431 and report before review PR and exact production approval; no main merge or production signing yet",
+    "production_gate_exact_evidence_approval_pending": false,
+    "production_bridge_blocker": null,
+    "next": "Verify production run 52938275383, original certificate and APK payload before delivery. No next candidate until verified.",
     "expected_certificate_sha256": "4e9e5117da74ce74896871d87a2b679489eb633da158d90711b4d9d057750733",
     "excluded": [
       "Fourier",
@@ -2434,9 +2434,9 @@
       "HTML-only popup repair",
       "experimental 163 UI/CPU/browser changes"
     ],
-    "main_unchanged": true,
+    "main_unchanged": false,
     "bridge": {
-      "status": "real_evidence_rehearsal_triggered",
+      "status": "real_evidence_rehearsal_passed_merged",
       "branch": "autolab/promotion-3-review",
       "commit": "6e91a17e004847091bce0f3cb16f6ade2e9b57d1",
       "base_main": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
@@ -2451,16 +2451,26 @@
       "pending_artifact_id": 18299766155,
       "pending_artifact_sha256": "53a5e3fe7fe59b0e260ec640ae3aaa4774e1615aacb53ae7321b6f69b36674b4",
       "pending_artifact_crc_verified": true,
-      "real_evidence_verified": false,
+      "real_evidence_verified": true,
       "permanent_key_used": false,
       "sign_job_unchanged": true,
       "legacy_route_retained": true,
-      "merged": false,
-      "main_approval_pending": true,
+      "merged": true,
+      "main_approval_pending": false,
       "observed_next_candidate_head": "077ead60a34b3f2aed91522b73edb2f7c6d7e62a",
       "observed_next_candidate_note": "External/other-session change relative to prior observed head; recipe 164, not modified in bridge task; inspect exact identity before use.",
       "real_review_run": 52937367431,
-      "real_review_run_status": "in_progress"
+      "real_review_run_status": "completed",
+      "real_rehearsal_artifact": {
+        "id": 18317109756,
+        "sha256": "5b6c6f406e1f56c6ac3dcb1265b311113e06a98bd01d63822e7e1cfc2f1714f0",
+        "crc_verified": true,
+        "payload_entries_unchanged": 249,
+        "v1_v2_verified": true,
+        "permanent_key_used": false
+      },
+      "merge_commit": "fc2b6e671076433c0a33f32842d65d3129109178",
+      "pr": 3
     },
     "latest_ci": {
       "status": "completed",
@@ -2552,6 +2562,17 @@
       "dependency_attempts": 1,
       "real_data_validated": false,
       "physical_arm_validated": false
+    },
+    "production": {
+      "status": "in_progress",
+      "conclusion": null,
+      "run_id": 52938275383,
+      "head_commit": "d637bac39de881e8ca30e08c0ea083520c08bc3b",
+      "approval_pr": 4,
+      "approval_commit": "26aa932ff34722a46dc7478f4a527d940da9c8d4",
+      "recipe_blob": "f98d387e0828e1952102ab0ea786a54181afeaa3",
+      "signature_verified": false,
+      "delivered": false
     }
   },
   "feeding_html_work": {
