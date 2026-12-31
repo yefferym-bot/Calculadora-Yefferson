@@ -59,6 +59,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Seguridad: capturas confirman cero deploy keys y única App visible ChatGPT Codex Connector. Falta confirmar persistencia de entorno y permisos de App; PR #5 en borrador, sin fusión ni token. Ver security_setup.access_inventory_observation.
 
+- Seguridad: Consulta de solo lectura de la instalación ChatGPT Codex Connector: repository_selection=all en cuenta propietaria, eventos disponibles pero sin mapa de permisos detallados ni confirmación de administración. Pendiente revisar pantalla Configure/Permissions y persistencia del entorno; no cambiar acceso, secretos ni PR #5. La selección de todos los repositorios no demuestra acceso a valores de secretos.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
