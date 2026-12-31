@@ -2393,5 +2393,71 @@
         }
       }
     }
+  },
+  "release_164": {
+    "status": "autolab3_integral_validation_running_not_signed",
+    "version_code": 164,
+    "version_name": "4.16.102",
+    "previous_version": 161,
+    "branch": "autolab/release-164",
+    "commit": "b5f43ece60f949ffa268b7567fc722146c57cae7",
+    "run_id": 52890496808,
+    "attempt": 1,
+    "source_sha256": "3dd20486b5a374d2b06178e7a02c5c794158b03c733ff547439a6f39b575fbb9",
+    "recipe_sha256": "34a35c3c41786dff6485a5319b44ff01b441ae34ad1887ac144c62c6de7811ca",
+    "previous_recipe_sha256": "e5a0defb3f9d122dbdf6710ccf03c3dcb7dff6bcb74cfcc2d971bbbfb496d24d",
+    "base_sha256": "240f2da275ef1a797cb3e7bdf91a693acaa7772e22d044ed89d4fa1d68193f76",
+    "source_entries": 418,
+    "source_exact_local_reconstruction": true,
+    "changed_assets": [
+      "ui/lotes/detail/index.html",
+      "ui/lotes/allocations/allocation.css",
+      "ui/lotes/allocations/food-lot.html",
+      "ui/lotes/detail/premium.css"
+    ],
+    "plan_artifact_id": 18299001992,
+    "plan_artifact_sha256": "37dedd612c4a654610f72474e3ef190040c2eb7bb208c1f1d19549cd60afb908",
+    "plan_verified": true,
+    "plan_unit_tests_passed": 73,
+    "risk": "critical",
+    "mode": "integral",
+    "candidate_test_only": false,
+    "production_signature": false,
+    "production_approved_user_intent": true,
+    "production_gate_exact_evidence_approval_pending": true,
+    "production_bridge_blocker": "Existing protected-main promotion validates only trusted AutoLab 2.1 next-candidate tree/run; AutoLab 3.0 evidence not accepted until separately reviewed bridge or exact same recipe validated by trusted pipeline. Never bypass.",
+    "next": "verify full run and exact artifacts; review secure 3.0 promotion compatibility; protected main exact approval; original signing; independently verify APK before delivery",
+    "expected_certificate_sha256": "4e9e5117da74ce74896871d87a2b679489eb633da158d90711b4d9d057750733",
+    "excluded": [
+      "Fourier",
+      "relocation of feed efficiency",
+      "HTML-only popup repair",
+      "experimental 163 UI/CPU/browser changes"
+    ],
+    "main_unchanged": true
+  },
+  "feeding_html_work": {
+    "status": "v4_current_visual_sample_only",
+    "base_version": 161,
+    "files": [
+      {
+        "name": "TruchApp-Alimentacion-Codigo-161.html",
+        "sha256": "637673736266f6b3b177bbc01d440c1e9fd4909ca18c99f5e305178cc4f06f71"
+      },
+      {
+        "name": "TruchApp-Alimentacion-Fourier-v2.html",
+        "sha256": "99f0c38308b44277e0b1af12a9048fd3e0e36389e41c5e376d0c6e63d09248ff"
+      },
+      {
+        "name": "TruchApp-Alimentacion-Fourier-Eficiencia-v3.html",
+        "sha256": "a702aa8648f8602a21562a8d5d2539a0a2ac6c316be8f308b6b9ec9d7374d436"
+      },
+      {
+        "name": "TruchApp-Alimentacion-Fourier-Eficiencia-v4.html",
+        "sha256": "6d5650f9cdde5d6551460adaa7b7ad72a1932a99f54400f2201c2ebacd42a539"
+      }
+    ],
+    "files_archived_in_repo": false,
+    "notes": "V1 extracted from 161, V2 Fourier 72 simulated hourly records configurable 13.5C not universal optimum, V3 move efficiency from summary to feeding no duplication, V4 stronger text/borders and standalone allocation popup. Only contrast approved for 164; retain V4 sample separate."
   }
 }
