@@ -2395,7 +2395,7 @@
     }
   },
   "release_164": {
-    "status": "autolab3_integral_validation_running_not_signed",
+    "status": "autolab3_validation_and_bridge_review_pending_signature",
     "version_code": 164,
     "version_name": "4.16.102",
     "previous_version": 161,
@@ -2426,7 +2426,7 @@
     "production_approved_user_intent": true,
     "production_gate_exact_evidence_approval_pending": true,
     "production_bridge_blocker": "Existing protected-main promotion validates only trusted AutoLab 2.1 next-candidate tree/run; AutoLab 3.0 evidence not accepted until separately reviewed bridge or exact same recipe validated by trusted pipeline. Never bypass.",
-    "next": "verify full run and exact artifacts; review secure 3.0 promotion compatibility; protected main exact approval; original signing; independently verify APK before delivery",
+    "next": "check candidate 52890496808; verify ten artifacts; trigger real rehearsal on review branch only after success; validate rehearsal report; review bridge PR and exact approval before protected main signing",
     "expected_certificate_sha256": "4e9e5117da74ce74896871d87a2b679489eb633da158d90711b4d9d057750733",
     "excluded": [
       "Fourier",
@@ -2434,7 +2434,78 @@
       "HTML-only popup repair",
       "experimental 163 UI/CPU/browser changes"
     ],
-    "main_unchanged": true
+    "main_unchanged": true,
+    "bridge": {
+      "status": "implemented_review_branch_policy_passed_real_evidence_pending",
+      "branch": "autolab/promotion-3-review",
+      "commit": "cf89beda46663c255dfb51751d594a0d1250fb39",
+      "base_main": "23bfe08f35daa8c3418d868afe9c157db1c15b78",
+      "allowed_run": 52890496808,
+      "allowed_commit": "b5f43ece60f949ffa268b7567fc722146c57cae7",
+      "allowed_tree": "9571e7cc2dcab164912f6d44011b94e066338035",
+      "locked_tree_entries": 81,
+      "legacy_policy_tests": 9,
+      "bridge_policy_tests": 17,
+      "policy_run": 52891781840,
+      "review_run": 52891958041,
+      "pending_artifact_id": 18299766155,
+      "pending_artifact_sha256": "53a5e3fe7fe59b0e260ec640ae3aaa4774e1615aacb53ae7321b6f69b36674b4",
+      "pending_artifact_crc_verified": true,
+      "real_evidence_verified": false,
+      "permanent_key_used": false,
+      "sign_job_unchanged": true,
+      "legacy_route_retained": true,
+      "merged": false,
+      "main_approval_pending": true,
+      "observed_next_candidate_head": "077ead60a34b3f2aed91522b73edb2f7c6d7e62a",
+      "observed_next_candidate_note": "External/other-session change relative to prior observed head; recipe 164, not modified in bridge task; inspect exact identity before use."
+    },
+    "latest_ci": {
+      "status": "in_progress",
+      "conclusion": null,
+      "jobs": [
+        {
+          "name": "plan",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "candidate-build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "quick-browser",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "browser-interactions",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "upgrade-and-storage",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "android-smoke (29, 2048M)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "android-smoke (33, 3072M)",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "name": "android-smoke (35, 4096M)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
   },
   "feeding_html_work": {
     "status": "v4_current_visual_sample_only",
