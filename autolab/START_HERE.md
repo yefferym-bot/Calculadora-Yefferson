@@ -19,6 +19,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Nueva propuesta AutoLab 4.0: motor de conocimiento y autocorrección basado en errores/soluciones históricas verificadas, recuperación acotada y pruebas; casos desconocidos bloquean y requieren diagnóstico. Ver workflow_master_proposal.self_recovery_engine. No implementado.
 
+- AutoLab 4.0: usuario autorizó iniciar implementación, sin APK ficticios ni ciclos provisionales adicionales. Primera ejecución integral con mejora HTML real aprobada sobre código 164, mantener pruebas internas del mismo candidato y validación de seguridad. Auditoría inicial registrada; aún no se modificó workflow ni se activó 4.0. Ver workflow_master_proposal.real_candidate_strategy e initial_audit.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
