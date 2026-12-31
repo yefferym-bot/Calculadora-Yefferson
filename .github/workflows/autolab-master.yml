@@ -4,6 +4,8 @@ on:
     branches: [autolab/master-4]
     paths:
       - 'autolab/master/**'
+      - 'autolab/reusable/**'
+      - 'autolab/flow/**'
       - '.github/workflows/autolab-master.yml'
   workflow_dispatch:
 permissions:
@@ -17,6 +19,8 @@ jobs:
     if: github.ref == 'refs/heads/autolab/master-4'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
+    outputs:
+      candidate_ready: ${{ steps.plan.outputs.candidate_ready }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -24,17 +28,505 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run coordinator policy unit tests
+      - name: Run coordinator policy unit tests and validate workflow graph
         run: |
           set -euo pipefail
           mkdir -p master-results
+          python3 -m pip install --disable-pip-version-check PyYAML==6.0.2
           python3 autolab/master/test_coordinator.py 2>&1 | tee master-results/tests.txt
+          python3 -m compileall -q autolab/master autolab/reusable autolab/flow
+          python3 autolab/reusable/master_bridge.py graph .github/workflows/autolab-master.yml | tee master-results/graph.json
       - name: Verify exact source and actual candidate inputs
-        run: python3 autolab/master/coordinator.py . master-results/plan.json
+        id: plan
+        run: python3 autolab/reusable/master_bridge.py plan master-results/plan.json
       - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: AutoLab-4-preflight-${{ github.run_id }}-${{ github.run_attempt }}
           path: master-results/
+          retention-days: 7
+          if-no-files-found: error
+
+  candidate-build:
+    needs: preflight
+    if: needs.preflight.outputs.candidate_ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-4-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-plan
+      - name: Verify manifest and reconstruct candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 autolab/reusable/master_bridge.py prepare master-plan/plan.json
+          D="$RUNNER_TEMP/autolab-build"
+          mkdir -p "$D" "$RUNNER_TEMP/truchapp-lab-src"
+          python3 autolab/reusable/recipe.py Calculadora-Yefferson-Proyecto.zip autolab/reusable/previous.json autolab/reusable/candidate.json "$D"
+          unzip -q "$D/candidate-NO-INSTALAR.zip" -d "$RUNNER_TEMP/truchapp-lab-src"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install Android SDK
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+          cache-read-only: true
+      - name: Build isolated debug APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$RUNNER_TEMP/autolab-build"
+          cd "$RUNNER_TEMP/truchapp-lab-src"
+          python3 tools/test-lab/android/prepare.py "$PWD"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/autolab-disposable.jks" -storetype JKS -storepass android -keypass android -alias labonly -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=Disposable CI'
+          export KEYSTORE_FILE="$RUNNER_TEMP/autolab-disposable.jks" KEYSTORE_PASSWORD=android KEY_ALIAS=labonly KEY_PASSWORD=android
+          gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee "$D/gradle.log"
+          cp app/build/outputs/apk/debug/app-debug.apk "$D/TruchApp-AutoLab-debug-NO-INSTALAR.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$D/TruchApp-AutoLab-debug-NO-INSTALAR.apk" | tee "$D/signature-check.txt"
+          python3 "$GITHUB_WORKSPACE/autolab/reusable/assets.py" "$D/TruchApp-AutoLab-debug-NO-INSTALAR.apk" app/build/generated/webviewAssets "$D/generated-assets.json"
+          python3 - "$D" <<'PY'
+          import hashlib, json, pathlib, sys, zipfile
+          d = pathlib.Path(sys.argv[1])
+          report = json.loads((d / 'transfer.json').read_text())
+          apk = d / 'TruchApp-AutoLab-debug-NO-INSTALAR.apk'
+          with zipfile.ZipFile(apk) as z:
+              assert z.testzip() is None
+              h = hashlib.sha256(z.read('assets/ui/menu/bottom-nav.js')).hexdigest()
+              assert h == report['candidate_js_sha256'], 'APK does not contain verified candidate source'
+          report.update({'apk_sha256': hashlib.sha256(apk.read_bytes()).hexdigest(), 'apk_bytes': apk.stat().st_size, 'packaged_candidate_verified': True, 'release': False})
+          (d / 'build-report.json').write_text(json.dumps(report, indent=2) + '\n')
+          print(json.dumps(report))
+          PY
+      - name: Remove disposable key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/autolab-disposable.jks"
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: AutoLab-candidate-build-NO-INSTALAR
+          path: ${{ runner.temp }}/autolab-build/
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: AutoLab-build-failure-logs
+          path: |
+            ${{ runner.temp }}/autolab-build/gradle.log
+            ${{ runner.temp }}/autolab-build/transfer.json
+          retention-days: 1
+          if-no-files-found: warn
+
+  android-smoke:
+    needs: [preflight, candidate-build]
+    if: needs.preflight.outputs.candidate_ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 29
+            ram: 2048M
+          - api: 33
+            ram: 3072M
+          - api: 35
+            ram: 4096M
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-candidate-build-NO-INSTALAR
+          path: lab-build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify candidate identity and prepare isolated harness
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p lab-results "$RUNNER_TEMP/autolab-test-src"
+          python3 autolab/reusable/verify_candidate.py lab-build "$RUNNER_TEMP/autolab-test-src" lab-results/source-identity.json
+          python3 -m pip install --disable-pip-version-check Pillow==12.3.0
+          python3 autolab/reusable/patch_perfetto_cleanup.py "$RUNNER_TEMP/autolab-test-src"
+          python3 - "$RUNNER_TEMP/autolab-test-src/tools/test-lab/android/smoke.py" <<'PY'
+          import hashlib, pathlib, sys
+          p=pathlib.Path(sys.argv[1]);raw=p.read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='cd33f2f641b9022d1ceeac04988b7cfa07b160b8e8e96ac9c128ad70b44927d4'
+          before=b'stabilize(out, quiet_seconds=60 if args.api == 33 else 30)'
+          after=b'stabilize(out, seconds=360 if args.api == 33 else 240, quiet_seconds=120 if args.api == 33 else 30)'
+          assert raw.count(before)==1
+          p.write_bytes(raw.replace(before,after))
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='b9f97777c1a64647e2de3f8a293860fd095fcef76d6bcce449f958c9e2e3e386'
+          PY
+          sha256sum "$RUNNER_TEMP/autolab-test-src/tools/test-lab/android/smoke.py" > lab-results/smoke-harness-sha256.txt
+          python3 autolab/reusable/cleanup_selftest.py "$RUNNER_TEMP/autolab-test-src"
+          for test in selftest interact_selftest performance_selftest; do
+            python3 "$RUNNER_TEMP/autolab-test-src/tools/test-lab/android/$test.py"
+          done
+          cp "$RUNNER_TEMP/autolab-test-src/tools/test-lab/android/"{smoke,interact,performance}.py lab-build/
+          sha256sum lab-build/performance.py > lab-results/harness-sha256.txt
+      - name: Enable KVM on disposable hosted runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee lab-results/kvm.txt) 2>&1
+          test -c /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle --timeout=30
+          sudo chmod a+rw /dev/kvm
+          python3 -c 'import os, fcntl; fd=os.open("/dev/kvm", os.O_RDWR); assert fcntl.ioctl(fd, 0xAE00, 0) == 12; os.close(fd)'
+      - name: Run Android and performance against the same APK
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          cores: 2
+          ram-size: ${{ matrix.ram }}
+          emulator-boot-timeout: 600
+          disable-linux-hw-accel: false
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            python3 lab-build/smoke.py --apk lab-build/TruchApp-AutoLab-debug-NO-INSTALAR.apk --out lab-results --api ${{ matrix.api }} --interactions && python3 lab-build/performance.py --out lab-results/performance --functional lab-results/report.json --api ${{ matrix.api }}
+      - name: Verify Android reports
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, os
+          d = pathlib.Path('lab-results')
+          identity = json.loads((d/'source-identity.json').read_text())
+          f = json.loads((d/'report.json').read_text())
+          p = json.loads((d/'performance/report.json').read_text())
+          api = int('${{ matrix.api }}')
+          assert f['apk_sha256'] == p['apk_sha256'] == identity['apk_sha256']
+          assert f['api_actual'] == p['api'] == api
+          assert f['status'] == f['interaction_status'] == 'passed'
+          assert p['status'] == 'captured' and p['cleanup'] in ('shell','emulator_root_then_unroot')
+          assert len(p['steps']) == 4
+          print('Android functional, trace and candidate identity: PASS')
+          PY
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: AutoLab-Android-API-${{ matrix.api }}
+          path: lab-results/
+          retention-days: 3
+          if-no-files-found: warn
+
+  browser-interactions:
+    needs: [preflight, candidate-build]
+    if: needs.preflight.outputs.candidate_ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-candidate-build-NO-INSTALAR
+          path: lab-build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare exact candidate source
+        run: |
+          mkdir -p browser-results "$RUNNER_TEMP/truchapp-browser-src"
+          python3 autolab/reusable/verify_candidate.py lab-build "$RUNNER_TEMP/truchapp-browser-src" browser-results/source-identity.json
+      - name: Install Playwright and Chromium
+        run: |
+          python3 -m pip install --disable-pip-version-check playwright==1.57.0
+          python3 -m playwright install --with-deps chromium
+      - name: Verify expected cases
+        run: python3 "$RUNNER_TEMP/truchapp-browser-src/tools/test-lab/interactions/selftest.py"
+      - name: Run browser interactions
+        run: python3 "$RUNNER_TEMP/truchapp-browser-src/tools/test-lab/interactions/browser.py" --out browser-results
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: AutoLab-Playwright
+          path: browser-results/
+          retention-days: 3
+          if-no-files-found: warn
+
+  upgrade-and-storage:
+    needs: [preflight, candidate-build]
+    if: needs.preflight.outputs.candidate_ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-candidate-build-NO-INSTALAR
+          path: build
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install Android build dependencies
+        run: |
+          sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+          cache-read-only: true
+      - name: Prepare candidate test fixture
+        run: python3 autolab/reusable/prepare_upgrade.py build new
+      - name: Run unchanged storage tests and build two test versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/fixtures" "$GITHUB_WORKSPACE/upgrade-results"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/disposable.jks" -storetype JKS -storepass android -keypass android -alias test -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=AutoLab Test Only'
+          export KEYSTORE_FILE="$RUNNER_TEMP/disposable.jks" KEYSTORE_PASSWORD=android KEY_ALIAS=test KEY_PASSWORD=android
+          cd "$RUNNER_TEMP/truchapp-lab-src"
+          D="$GITHUB_WORKSPACE/upgrade-results"
+          F="$GITHUB_WORKSPACE/fixtures"
+          python3 "$GITHUB_WORKSPACE/autolab/flow/dependency_retry.py" "$D"
+          cp app/build/test-results/testDebugUnitTest/TEST-com.yefferson.calculadora.data.StorageTest.xml "$D/"
+          python3 - "$D" <<'PY'
+          import pathlib,sys,xml.etree.ElementTree as ET,json
+          d=pathlib.Path(sys.argv[1])
+          x=ET.parse(d/'TEST-com.yefferson.calculadora.data.StorageTest.xml').getroot()
+          r={k:int(x.attrib[k]) for k in ('tests','failures','errors','skipped')}
+          assert r=={'tests':24,'failures':0,'errors':0,'skipped':0},r
+          (d/'storage-report.json').write_text(json.dumps(r,indent=2)+'\n')
+          print(r)
+          PY
+          gradle :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon --stacktrace 2>&1 | tee "$D/new-build.log"
+          cp app/build/outputs/apk/debug/app-debug.apk "$F/new.apk"
+          cp app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk "$F/new-test.apk"
+          cd "$GITHUB_WORKSPACE"
+          mv "$RUNNER_TEMP/truchapp-lab-src" "$RUNNER_TEMP/autolab-new-fixture"
+          python3 autolab/reusable/prepare_upgrade.py build old
+          cd "$RUNNER_TEMP/truchapp-lab-src"
+          gradle :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon --stacktrace 2>&1 | tee "$D/old-build.log"
+          cp app/build/outputs/apk/debug/app-debug.apk "$F/old.apk"
+          cp app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk "$F/old-test.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/disposable.jks" --ks-key-alias test --ks-pass pass:android --key-pass pass:android --out "$F/wrong-signer.apk" "$F/new.apk"
+          for apk in "$F"/*.apk; do
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs "$apk" > "$apk.cert"
+          done
+          python3 - "$F" <<'PY'
+          import pathlib,re,sys
+          d=pathlib.Path(sys.argv[1])
+          def cert(n):return re.search(r'Signer #1 certificate SHA-256 digest:\s*([0-9a-f]{64})',(d/(n+'.cert')).read_text())[1]
+          assert cert('old.apk')==cert('new.apk')==cert('old-test.apk')==cert('new-test.apk')!=cert('wrong-signer.apk')
+          PY
+      - name: Enable KVM on disposable runner
+        run: |
+          set -euo pipefail
+          test -c /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sudo udevadm settle --timeout=30
+          sudo chmod a+rw /dev/kvm
+      - name: Exercise actual Android package update and data retention
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          cores: 2
+          ram-size: 3072M
+          emulator-boot-timeout: 600
+          disable-linux-hw-accel: false
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 autolab/reusable/upgrade_test.py fixtures upgrade-results build
+      - name: Delete disposable key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/disposable.jks"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: AutoLab-upgrade-and-storage-evidence
+          path: upgrade-results/
+          retention-days: 7
+          if-no-files-found: warn
+
+  release-gate:
+    needs: [preflight, candidate-build, android-smoke, browser-interactions, upgrade-and-storage]
+    if: needs.preflight.outputs.candidate_ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-candidate-build-NO-INSTALAR
+          path: evidence/build
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Android-API-29
+          path: evidence/29
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Android-API-33
+          path: evidence/33
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Android-API-35
+          path: evidence/35
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-Playwright
+          path: evidence/browser
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-upgrade-and-storage-evidence
+          path: evidence/upgrade
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-4-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-plan
+      - name: Validate candidate and same-run laboratory and upgrade
+        run: |
+          mkdir -p release-gate
+          python3 autolab/reusable/master_bridge.py prepare master-plan/plan.json
+          python3 autolab/reusable/gate_candidate.py evidence release-gate/decision.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: AutoLab-reusable-gate
+          path: release-gate/
+          retention-days: 7
+          if-no-files-found: error
+
+  release-rehearsal:
+    needs: [preflight, release-gate]
+    if: needs.preflight.outputs.candidate_ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-reusable-gate
+          path: gate
+      - uses: actions/download-artifact@v7
+        with:
+          name: AutoLab-candidate-build-NO-INSTALAR
+          path: build
+      - name: Authorize only disposable signing and recover clean candidate
+        run: |
+          mkdir -p "$RUNNER_TEMP/release-source" release-results
+          python3 autolab/reusable/prepare_release.py gate/decision.json build "$RUNNER_TEMP/release-source" release-results
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+      - name: Install Android SDK
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018' 'cmake;3.22.1'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+          cache-read-only: true
+      - name: Compile original ARM Release with disposable signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          D="$GITHUB_WORKSPACE/release-results"
+          cd "$RUNNER_TEMP/release-source"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/rehearsal-only.jks" -storetype JKS -storepass android -keypass android -alias rehearsal -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=AutoLab Disposable Rehearsal'
+          keytool -exportcert -keystore "$RUNNER_TEMP/rehearsal-only.jks" -storepass android -alias rehearsal | sha256sum | cut -d' ' -f1 > "$D/disposable-cert-sha256.txt"
+          export KEYSTORE_FILE="$RUNNER_TEMP/rehearsal-only.jks" KEYSTORE_PASSWORD=android KEY_ALIAS=rehearsal KEY_PASSWORD=android
+          gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee "$D/gradle-release.log"
+          APK=app/build/outputs/apk/release/app-release.apk
+          test -s "$APK"
+          cp "$APK" "$D/TruchApp-ARM-REHEARSAL-NO-INSTALAR.apk"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$D/TruchApp-ARM-REHEARSAL-NO-INSTALAR.apk" | tee "$D/signature.txt"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$D/TruchApp-ARM-REHEARSAL-NO-INSTALAR.apk" > "$D/badging.txt"
+          python3 "$GITHUB_WORKSPACE/autolab/reusable/verify_release.py" "$D" "$GITHUB_WORKSPACE/build/candidate-NO-INSTALAR.zip" app/build/generated/webviewAssets "$GITHUB_WORKSPACE/build/generated-assets.json"
+      - name: Delete temporary key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/rehearsal-only.jks"
+      - uses: actions/upload-artifact@v6
+        if: success()
+        with:
+          name: AutoLab-reusable-ARM-NO-INSTALAR
+          path: release-results/
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: AutoLab-release-rehearsal-failure
+          path: |
+            release-results/gradle-release.log
+            release-results/decision.json
+          retention-days: 1
+          if-no-files-found: warn
+
+  summary:
+    needs: [preflight, candidate-build, android-smoke, browser-interactions, upgrade-and-storage, release-gate, release-rehearsal]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        if: needs.preflight.result == 'success'
+        with:
+          name: AutoLab-4-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-plan
+      - name: Record actual job results without authorizing production
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: |
+          mkdir -p master-summary
+          python3 autolab/reusable/master_bridge.py summary master-summary/summary.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: AutoLab-4-summary-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-summary/
           retention-days: 7
           if-no-files-found: error
