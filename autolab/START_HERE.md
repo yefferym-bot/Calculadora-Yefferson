@@ -29,6 +29,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Etapa 3 AutoLab 4.0: intercambio de artefactos implementado y verificado, commit 8f9c0a3c72df298d84de906936e00c80d5bdb9dc, run 52976416972; 32/32 unitarias, 15 conexiones estructurales, 8 productores, transferencia real preflight -> summary, dos ZIP verificados localmente. Sin APK ni firma. Pendiente primera ejecución integral con mejora real. Ver master_stage_3; siguiente etapa 4 diagnóstico/autocorrección.
 
+- Etapa 4 AutoLab 4.0: motor histórico de diagnóstico y recuperación acotada integrado, commit 2a41940a04b291f9f72de8754af64f0c1a2257a2, run 52977952052; 10 registros, sin APK ficticio ni firma; pendiente cierre CI. Ver master_stage_4.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
