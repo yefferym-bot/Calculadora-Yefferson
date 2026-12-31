@@ -3517,7 +3517,7 @@
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     },
     "security_setup": {
-      "status": "draft_pr_open_live_probe_pending",
+      "status": "deploy_keys_and_app_inventory_reviewed_environment_persistence_pending",
       "environment": "truchapp-production",
       "branch_rule": "selected branches, Branch main only, no tag rule",
       "required_reviewers": false,
@@ -3552,7 +3552,7 @@
         "environment_variables_count": 0,
         "verification": "user screenshot; bypass checkbox visibly unchecked, persistence to be confirmed by saving/reloading; no independent admin API verification"
       },
-      "next": "Owner confirms persisted environment protection, installed GitHub Apps and deploy keys (names and permissions only). Then review and explicitly authorize PR #5 merge; do not create token yet. After merge and trust review, use short-lived owner-controlled authorization for public probe only, then verify real run. No real signing secret migration or deletion authorized.",
+      "next": "Owner reloads truchapp-production settings to confirm saved main-only rule and administrator bypass disabled, without adding secrets; inspect connector permissions via Configure if available, without expanding/revoking access. Confirm external collaborator approval if changed. Then explicitly authorize PR #5 merge for public-only probe, not migration of real signing secrets. No token yet.",
       "owner_backup": {
         "local_original_key_and_passwords_available": false,
         "only_known_copy": "existing GitHub Actions secrets, user reported",
@@ -3722,6 +3722,15 @@
           "deletions": 0,
           "review": "same two added files and exact blobs as previous checkpoint; no new offline test run in this turn"
         }
+      },
+      "access_inventory_observation": {
+        "source": "two owner screenshots",
+        "deploy_keys_count": 0,
+        "installed_github_apps": [
+          "ChatGPT Codex Connector (OpenAI)"
+        ],
+        "app_permissions_verified": false,
+        "limitations": "Visual inventory only; token grants and detailed app permissions not established. No access changes."
       }
     }
   }
