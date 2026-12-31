@@ -13,6 +13,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Propuesta de evolución AutoLab 4.0: workflow maestro coordinador, pendiente de aprobación de implementación; consultar PROJECT_STATE.json (workflow_master_proposal) y CHANGELOG.md. AutoLab 3.0 y código 164 siguen vigentes.
 
+- Actualización de la propuesta AutoLab 4.0: el usuario solicita autorización automática tras gate integral, firma histórica y ZIP listo para instalar, sin confirmación humana intermedia. Pendiente diseño/ensayo/activación segura; no cambia firma ni reglas de producción actuales. Ver workflow_master_proposal.automatic_delivery en PROJECT_STATE.json y CHANGELOG.md.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
