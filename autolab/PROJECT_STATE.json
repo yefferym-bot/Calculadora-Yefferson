@@ -3517,7 +3517,7 @@
       "next": "Stage 6: packaging and durable memory/version reservation with idempotency; complete trust boundary and activation prerequisites before first real candidate. No fictitious APKs; preserve main and existing production."
     },
     "security_setup": {
-      "status": "main_rule_saved_owner_screenshot_backup_confirmation_pending",
+      "status": "owner_reports_no_local_key_backup_migration_planning_required",
       "environment": "truchapp-production",
       "branch_rule": "selected branches, Branch main only, no tag rule",
       "required_reviewers": false,
@@ -3552,7 +3552,27 @@
         "environment_variables_count": 0,
         "verification": "user screenshot; bypass checkbox visibly unchecked, persistence to be confirmed by saving/reloading; no independent admin API verification"
       },
-      "next": "Confirm user retains original keystore and signing credentials privately; do not add, delete or rotate existing secrets yet. Confirm bypass setting persisted. Adapt signing routes via protected main and plan safe migration."
+      "next": "Owner verify saved environment rules and list existing Actions secret names and scope only; then design/review safe migration without disclosing values. Do not delete, rotate or regenerate secrets, or activate production. Stage 6 not started.",
+      "owner_backup": {
+        "local_original_key_and_passwords_available": false,
+        "only_known_copy": "existing GitHub Actions secrets, user reported",
+        "verified_independently": false
+      },
+      "migration_option": {
+        "status": "proposal_only_not_authorized_or_executed",
+        "approach": "review a one-time encrypted transfer inside trusted GitHub Actions to protected environment via GitHub documented API, owner-controlled temporary narrowly scoped authorization if required; no plaintext export, no secret values in logs/artifacts/chat; verify original certificate and isolation; preserve current working secrets until recovery and cutover verified",
+        "sources": [
+          "https://docs.github.com/en/rest/actions/secrets",
+          "https://docs.github.com/en/actions/concepts/security/secrets"
+        ],
+        "blockers": [
+          "secret names and source scope need owner UI confirmation",
+          "no independent backup known",
+          "migration permission and trusted execution review",
+          "protected environment persistence and legacy signer migration",
+          "durable version ledger before automatic production activation"
+        ]
+      }
     }
   }
 }
