@@ -2684,7 +2684,7 @@
   },
   "workflow_master_proposal": {
     "name": "AutoLab 4.0 (provisional)",
-    "status": "master_artifact_contract_ci_verified",
+    "status": "master_recovery_implemented_pending_ci",
     "user_idea": "one intelligent workflow coordinating multiple workstreams",
     "entrypoint": "autolab-master.yml (proposed)",
     "production_version_unchanged": 164,
@@ -2699,7 +2699,7 @@
       "bounded recovery",
       "verified memory checkpoints"
     ],
-    "next": "Stage 4: integrate historical knowledge and bounded recovery, validate allowed actions/unknown/error classification with logs and metadata only; do not create artificial APKs.",
+    "next": "Verify stage 4 CI, logs, historical replay and sealed evidence; first real failure recovery remains untested until real candidate.",
     "sources": [
       "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs",
       "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows",
@@ -2877,7 +2877,7 @@
       "implemented": false
     },
     "self_recovery_engine": {
-      "status": "design_only_not_implemented",
+      "status": "integrated_bounded_retry_and_advisory_diagnosis_pending_ci",
       "requested": "learn from historical problems and verified solutions to correct recurring failures automatically",
       "approach": "deterministic curated knowledge base, versioned rules and regression tests; no paid AI or model training required",
       "reuse": {
@@ -2932,7 +2932,7 @@
         "never_sign_on_failure": true
       },
       "next": "Reuse historical catalog; implement and test rules using logs and metadata, no artificial APK candidates; verify actual recovery on real candidate if failure occurs.",
-      "implementation_authorized": false
+      "implementation_authorized": true
     },
     "real_candidate_strategy": {
       "status": "user_approved",
@@ -3255,6 +3255,81 @@
       "production_authorized": false,
       "limitations": "Manifest integrity is not independent proof of authenticity; candidate-generated evidence cannot authorize production. Real APK/lab transfers remain unexecuted until approved real candidate. No production policy or signing changes.",
       "next": "Stage 4: integrate historical knowledge and bounded recovery, validate allowed actions/unknown/error classification with logs and metadata only; do not create artificial APKs."
+    },
+    "master_stage_4": {
+      "status": "implemented_pending_ci",
+      "branch": "autolab/master-4",
+      "base_stage_3": "8f9c0a3c72df298d84de906936e00c80d5bdb9dc",
+      "commit": "2a41940a04b291f9f72de8754af64f0c1a2257a2",
+      "run_id": 52977952052,
+      "workflow_blob": "4f4c8cb7469ba8f4706273c81d89302592a63d5f",
+      "changed_files": 16,
+      "historical_records": 6,
+      "additional_records": 4,
+      "automatic_actions": [
+        "exact pretest Maven HTTP429 StorageTest retry; existing wrapper hardened; maximum 1 retry, wait 120-300s"
+      ],
+      "advisory_cases_only": true,
+      "unknown_failure_blocks": true,
+      "automatic_workflow_retry": false,
+      "automatic_patch": false,
+      "learning_requires_review_and_regression": true,
+      "production_authorized": false,
+      "signing_enabled": false,
+      "main_unchanged": true,
+      "apk_generated": false,
+      "artifact_download_edges": 16,
+      "jobs": [
+        {
+          "id": 164029763660,
+          "name": "Verify real source and coordinator (no APK)",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 164029847087,
+          "name": "candidate-build",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164029847343,
+          "name": "summary",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "id": 164029848003,
+          "name": "browser-interactions",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164029848219,
+          "name": "upgrade-and-storage",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164029848565,
+          "name": "android-smoke",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164029848796,
+          "name": "release-gate",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "id": 164029848896,
+          "name": "release-rehearsal",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ],
+      "next": "Verify stage 4 CI, logs, historical replay and sealed evidence; first real failure recovery remains untested until real candidate."
     }
   }
 }
