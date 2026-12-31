@@ -11,6 +11,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 - Guardado obligatorio en cada avance, aprobación de muestra, inicio de CI, bloqueo y cierre de etapa durante chats activos. Guardar, releer y confirmar antes de pasar al siguiente avance; ver DEVELOPMENT_RULES.md. No depender del cierre de la conversación ni prometer guardado en segundo plano.
 - Los apartados fechados posteriores son historial acumulado. Si contienen un estado anterior (161, run fallido o etapa en curso), no interpretarlo como vigente; contrastar con PROJECT_STATE.json y GitHub.
 
+- Propuesta de evolución AutoLab 4.0: workflow maestro coordinador, pendiente de aprobación de implementación; consultar PROJECT_STATE.json (workflow_master_proposal) y CHANGELOG.md. AutoLab 3.0 y código 164 siguen vigentes.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
