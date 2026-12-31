@@ -2875,6 +2875,64 @@
       "memory": "verified checkpoints throughout active session plus proposed automatic CI evidence registration",
       "download": "GitHub artifact retention applies; delivery persistence policy to design",
       "implemented": false
+    },
+    "self_recovery_engine": {
+      "status": "design_only_not_implemented",
+      "requested": "learn from historical problems and verified solutions to correct recurring failures automatically",
+      "approach": "deterministic curated knowledge base, versioned rules and regression tests; no paid AI or model training required",
+      "reuse": {
+        "stage6_run": 52752551904,
+        "records": 6,
+        "validated_corrections": 4,
+        "observed_mitigations": 1,
+        "controlled_proofs": 1,
+        "lookup_tests": 20,
+        "diagnosis_regression_tests": 24,
+        "prior_scope": "advisory only"
+      },
+      "components": [
+        "failure evidence collector",
+        "structured error and context matcher",
+        "versioned solution catalog with evidence and preconditions",
+        "allowlisted bounded recovery executor in isolated context",
+        "independent verification and negative tests",
+        "unknown failure report and reviewed catalog update"
+      ],
+      "example_cases": [
+        {
+          "error": "Maven HTTP429 / transient dependency download",
+          "action": "bounded backoff retry of same dependency from trusted source",
+          "evidence": "controlled retry tested; historical 52889514337 failure, separate 3.0 success; not proof retry fixed real 429"
+        },
+        {
+          "error": "prepare.py wrong temp directory",
+          "action": "use required runner temporary path, never disable guard",
+          "evidence": "52607359052 -> 52607610203"
+        },
+        {
+          "error": "API29 Perfetto cleanup denied",
+          "action": "reuse validated isolated emulator cleanup procedure only in matching emulator context",
+          "evidence": "52609551627; original workflow persistent fix pending"
+        },
+        {
+          "error": "artifact name mismatch",
+          "action": "preflight checks exact producer/consumer naming; regenerate only from approved deterministic template and revalidate",
+          "evidence": "known historical case; do not bypass integrity checks"
+        }
+      ],
+      "policy": {
+        "known_safe_transient": "bounded retries and identity checks",
+        "known_deterministic_patch": "only previously approved allowlisted exact context, isolated branch, verify diff, new full candidate cycle",
+        "unknown_or_ambiguous": "block and report for active ChatGPT review",
+        "security_signature_data_integrity": "fail closed; never disable checks or change keys automatically",
+        "max_corrections_per_cycle": 3,
+        "production_gate_unchanged": true,
+        "auto_learning_from_untrusted_logs": false,
+        "free_form_auto_patch": false,
+        "never_sign_on_failure": true
+      },
+      "next": "Audit actual historical knowledge and evidence, curate rules by scope, implement isolated prototype and positive/negative regression fixtures; benchmark accuracy, false positives, bounded retries and full quality gate before activation.",
+      "implementation_authorized": false
     }
   }
 }
