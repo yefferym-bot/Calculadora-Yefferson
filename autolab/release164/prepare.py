@@ -70,7 +70,6 @@ html:not([data-theme="dark"]) #detailPanel #pane-resumen #feedingEfficiencyCard 
 html:not([data-theme="dark"]) #detailPanel #pane-resumen #feedingEfficiencyCard .s2state[data-tone=warn]{color:#865611}
 html:not([data-theme="dark"]) #detailPanel #pane-resumen #feedingEfficiencyCard .s1panel{border-color:#a7c0b7}
 html:not([data-theme="dark"]) #detailPanel #pane-resumen #feedingEfficiencyCard button:focus-visible,html:not([data-theme="dark"]) #detailPanel #pane-resumen #feedingEfficiencyCard summary:focus-visible{outline:2px solid #107b6a;outline-offset:2px}
-
 '''
 FOOD='''
 /* TruchApp 164: V4 contrast for the existing native food-lot view. */

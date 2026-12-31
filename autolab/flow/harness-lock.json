@@ -17,6 +17,6 @@
     "autolab/reusable/verify_release.py": "4c1067dbf275bf51290b4779d4e9639e3ce4d63a",
     "autolab/reusable/gate_candidate.py": "c086e661d93da0df5ce464c8d9bd5207104feb87",
     "autolab/flow/reference-workflow.yml": "4321e294f6f712749c09918ad8bd0d72312f0f25",
-    "autolab/release164/prepare.py": "89a8e28f724545af4c3db1d37506f05c93b3af2f"
+    "autolab/release164/prepare.py": "f2e9e353b3f07b5548bfc226d3f56da5cc9f8ecb"
   }
 }
