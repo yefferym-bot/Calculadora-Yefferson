@@ -21,6 +21,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - AutoLab 4.0: usuario autorizó iniciar implementación, sin APK ficticios ni ciclos provisionales adicionales. Primera ejecución integral con mejora HTML real aprobada sobre código 164, mantener pruebas internas del mismo candidato y validación de seguridad. Auditoría inicial registrada; aún no se modificó workflow ni se activó 4.0. Ver workflow_master_proposal.real_candidate_strategy e initial_audit.
 
+- Primera implementación AutoLab 4.0 en autolab/master-4, commit ae20977a68cf1b5b8d907a57925e9350fc741852; preflight real 164 y 14 pruebas previstas, run 52974339907; sin APK nuevo ni firma. Ver workflow_master_proposal.master_stage_1 en PROJECT_STATE.json; verificar CI y artefacto antes de cerrar etapa.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
