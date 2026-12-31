@@ -23,7 +23,7 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Primera implementación AutoLab 4.0 en autolab/master-4, commit ae20977a68cf1b5b8d907a57925e9350fc741852; preflight real 164 y 14 pruebas previstas, run 52974339907; sin APK nuevo ni firma. Ver workflow_master_proposal.master_stage_1 en PROJECT_STATE.json; verificar CI y artefacto antes de cerrar etapa.
 
-- Preflight maestro 4.0 aprobado en CI: run 52974339907, 14/14 unitarias y reconstrucción exacta de fuente 164 confirmadas en logs; awaiting_real_candidate, sin APK ni firma. Artefacto 18334186126, comprobación independiente de ZIP pendiente. Siguiente: integración build/lab y artefactos.
+- Preflight maestro 4.0 aprobado en CI: run 52974339907, 14/14 unitarias y reconstrucción exacta de fuente 164 confirmadas en logs; awaiting_real_candidate, sin APK ni firma. Artefacto 18334186126 descargado y comprobado independientemente: SHA256 y CRC correctos, plan.json/tests.txt, 14/14. Siguiente: integración build/lab y artefactos.
 
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
