@@ -1,0 +1,40 @@
+name: AutoLab 4.0 - Master
+on:
+  push:
+    branches: [autolab/master-4]
+    paths:
+      - 'autolab/master/**'
+      - '.github/workflows/autolab-master.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: autolab-master-4-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    name: Verify real source and coordinator (no APK)
+    if: github.ref == 'refs/heads/autolab/master-4'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run coordinator policy unit tests
+        run: |
+          set -euo pipefail
+          mkdir -p master-results
+          python3 autolab/master/test_coordinator.py 2>&1 | tee master-results/tests.txt
+      - name: Verify exact source and actual candidate inputs
+        run: python3 autolab/master/coordinator.py . master-results/plan.json
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: AutoLab-4-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: master-results/
+          retention-days: 7
+          if-no-files-found: error
