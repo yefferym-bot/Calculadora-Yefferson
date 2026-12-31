@@ -3714,7 +3714,7 @@
         "probe_environment_secret_created": false,
         "apk_generated": false,
         "stage6_not_started": true,
-        "next": "Owner confirms persisted environment protection, installed GitHub Apps and deploy keys (names and permissions only). Then review and explicitly authorize PR #5 merge; do not create token yet. After merge and trust review, use short-lived owner-controlled authorization for public probe only, then verify real run. No real signing secret migration or deletion authorized.",
+        "next": "Owner approval for redesign of initial nonprivileged test; review exact diff before any merge. No credential creation or migration.",
         "pull_request": {
           "number": 5,
           "url": "https://github.com/yefferym-bot/Calculadora-Yefferson/pull/5",
@@ -3726,6 +3726,30 @@
           "additions": 117,
           "deletions": 0,
           "review": "same two added files and exact blobs as previous checkpoint; no new offline test run in this turn"
+        },
+        "technical_review": {
+          "date": "2026-12-31",
+          "main": "d637bac39de881e8ca30e08c0ea083520c08bc3b",
+          "head": "a2b0f2f653ceb7ae5eaef5af0769e1a2a4822ea0",
+          "draft": true,
+          "merged": false,
+          "changed_files": 2,
+          "additions": 117,
+          "deletions": 0,
+          "blobs_match_previous": true,
+          "prior_mock_tests": 19,
+          "mock_tests_rerun": false,
+          "findings": [
+            "temporary credential can write environment secrets",
+            "no cleanup or revocation included",
+            "bypass not checked in workflow API",
+            "live non-main rejection and repository secret isolation not demonstrated"
+          ],
+          "recommendation": "First test with manually created public environment value, no privileged credential, positive and negative environment access tests. Reassess transport only after review and explicit authorization.",
+          "live_run": false,
+          "production_activation": false,
+          "changes_to_pr": false,
+          "main_changed": false
         }
       },
       "access_inventory_observation": {
