@@ -37,6 +37,8 @@ Fecha de corte vigente: 2026-12-31 (Perú). Esta memoria es documentación del p
 
 - Seguridad: captura del propietario confirma entorno truchapp-production creado y vacío; aún sin restricciones de ramas y con bypass marcado. Pendiente guardar bypass desactivado y regla Branch main exclusivamente. No migrar secretos todavía.
 
+- Seguridad: nueva captura confirma regla main guardada (1 rama, 0 etiquetas) y bypass visualmente desmarcado; confirmar guardado de protección al recargar. Entorno sin secretos. Siguiente: confirmar respaldo privado de clave original antes de migración; firma 4.0 bloqueada.
+
 ## Recuperar contexto en un chat nuevo
 1. Con GitHub conectado, abrir este archivo en la rama indicada y leer PROJECT_STATE.json.
 2. Leer DEVELOPMENT_RULES.md, ROADMAP.md, CHANGELOG.md, KNOWN_ISSUES.md, TEST_MATRIX.json, QUALITY_GATE.json, VERSION_CONTROL.md y TRANSFER.md.
