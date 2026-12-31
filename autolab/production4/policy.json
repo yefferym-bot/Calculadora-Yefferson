@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "repository": "yefferym-bot/Calculadora-Yefferson",
+  "repository_id": 1408084116,
+  "workflow_id": 475688344,
+  "candidate_branch": "autolab/master-4",
+  "trusted_harness_commit": null,
+  "trusted_actor_ids": [],
+  "base_recipe_sha256": "34a35c3c41786dff6485a5319b44ff01b441ae34ad1887ac144c62c6de7811ca",
+  "last_signed_version_code": 164,
+  "last_signed_version_name": "4.16.102",
+  "environment": "truchapp-production",
+  "key_isolation_verified": false,
+  "action_pins_reviewed": false,
+  "ledger_ready": false
+}
